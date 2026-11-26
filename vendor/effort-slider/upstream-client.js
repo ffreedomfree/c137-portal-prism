@@ -138,7 +138,13 @@ function getPrismRootAttr(doc, win, attr) {
 try { var d = doc || (win && win.document) || (typeof document !== "undefined" ? document : null), r = d && d.documentElement; return (r && r.getAttribute && r.getAttribute(attr)) || ""; } catch (e) { return ""; }
 }
 function isPrismMotionOff(doc, win) { return getPrismRootAttr(doc, win, "data-ag-cs-motion") === "off" || prefersReducedMotion(win); }
-function resolvePrismAccentTone(doc, win) { var ac = getPrismRootAttr(doc, win, "data-ag-cs-accent"); return ac === "mono" || ac === "amber" || ac === "iris" || ac === "cobalt" ? ac : "follow"; }
+function resolvePrismAccentTone(doc, win) {
+var ac = getPrismRootAttr(doc, win, "data-ag-cs-accent");
+if (ac === "mono" || ac === "amber" || ac === "iris" || ac === "cobalt" || ac === "portal") return ac;
+var pal = getPrismRootAttr(doc, win, "data-ag-cs-palette");
+if (pal === "portal") return "portal";
+return "follow";
+}
 function motionMode(win, explicitSettings, doc) { return isPrismMotionOff(doc, win) ? "quick" : (explicitSettings ? normalizeSettings(explicitSettings) : readSettings(win)).motion || "fast"; }
 function motionParamsForMode(mode) { return mode === "quick" ? MOTION_REDUCED : mode === "full" ? MOTION : MOTION_FAST; }
 // ── 诊断环形缓冲区 ──────────────────────────────────────────────────────────
@@ -321,7 +327,8 @@ var strength = typeof intensity === "number" ? clamp01(intensity) : 1;
 ctx.clearRect(0, 0, w, h);
 if (strength <= 0 || w <= 0) return;
 var keepRatio = strength >= 1 ? 1 : 0.25 + 0.75 * strength, alphaMul = 0.45 + 0.55 * strength;
-var wash = null, wKey = progress >= 1 ? w + "|" + (dark ? 1 : 0) : "";
+var isPortal = resolvePrismAccentTone(null, null) === "portal";
+var wash = null, wKey = progress >= 1 ? w + "|" + (dark ? 1 : 0) + "|" + (isPortal ? 1 : 0) : "";
 if (wKey && _ditherWashCache) {
 var _wc = _ditherWashCache.get(ctx);
 if (_wc && _wc.k === wKey) wash = _wc.g;
@@ -329,7 +336,11 @@ if (_wc && _wc.k === wKey) wash = _wc.g;
 if (!wash) {
 var k = 1 - progress, s1 = _mx(0, _mn(1, k - 0.08)), s2 = _mx(s1, _mn(1, k + 0.18));
 wash = ctx.createLinearGradient(0, 0, w, 0);
-var stops = dark
+var stops = isPortal
+? (dark
+? [[0, "rgba(11,125,56,0)"], [s1, "rgba(11,125,56,0)"], [s2, "rgba(38,224,78,0.36)"], [1, "rgba(57,255,20,0.72)"]]
+: [[0, "rgba(20,158,59,0)"], [s1, "rgba(20,158,59,0)"], [s2, "rgba(20,158,59,0.42)"], [1, "rgba(34,197,94,0.88)"]])
+: dark
 ? [[0, "rgba(112,78,162,0)"], [s1, "rgba(112,78,162,0)"], [s2, "rgba(118,84,169,0.3)"], [1, "rgba(116,84,170,0.75)"]]
 : [[0, "rgba(142,118,192,0)"], [s1, "rgba(142,118,192,0)"], [s2, "rgba(142,118,192,0.45)"], [1, "rgba(142,118,192,1)"]];
 for (var si = 0; si < 4; si += 1) wash.addColorStop(stops[si][0], stops[si][1]);
@@ -338,7 +349,7 @@ if (wKey && _ditherWashCache) _ditherWashCache.set(ctx, { k: wKey, g: wash });
 ctx.globalAlpha = strength;
 ctx.fillStyle = wash;
 ctx.fillRect(0, 0, w, h);
-var purple = dark ? "rgb(208,192,246)" : "rgb(150,130,205)";
+var purple = isPortal ? (dark ? "rgb(118,255,112)" : "rgb(20,158,59)") : (dark ? "rgb(208,192,246)" : "rgb(150,130,205)");
 var cell = h / 6 > 0 ? h / 6 : CLAUDE_CELL, cols = Math.ceil(w / cell), rows = 6, front = 1 - progress;
 var lmap = !dark ? getMergeMap(cols, rows) : null;
 var lightLut = !dark ? _getLightLut() : null;
@@ -394,7 +405,7 @@ ctx.fillStyle = purple;
 ctx.fillRect(x + 0.5, y + 0.5, size, size);
 if (wAmt > 0.03) {
 ctx.globalAlpha = _mn(1, (gridAlpha / alphaMul) * (0.1 + 0.72 * wAmt));
-ctx.fillStyle = "rgb(220, 204, 255)";
+ctx.fillStyle = isPortal ? "rgb(212, 255, 112)" : "rgb(220, 204, 255)";
 ctx.fillRect(x + 0.5, y + 0.5, size, size);
 }
 }
@@ -456,14 +467,15 @@ var TONE_PAL = {
 mono: ["#71717a", "#a1a1aa", "#d4d4d8", ""],
 amber: ["#b45309", "#d97706", "#f59e0b", "#f59e0b"],
 iris: ["#6d28d9", "#8b5cf6", "#a855f7", "#a78bfa"],
-cobalt: ["#1d4ed8", "#2563eb", "#0284c7", "#38bdf8"]
+cobalt: ["#1d4ed8", "#2563eb", "#0284c7", "#38bdf8"],
+portal: ["#0b7d38", "#2ce856", "#b7ff4a", "#7dff5e"]
 };
 function fillColorFor(pct, startOverride, endOverride, isClaude, accentOverride) {
 var p = clamp01(pct);
 var start = typeof startOverride === "number" && Number.isFinite(startOverride) ? startOverride : ENERGY_START;
 var end = typeof endOverride === "number" && Number.isFinite(endOverride) ? endOverride : ENERGY_END;
 var tone = accentOverride || resolvePrismAccentTone(null, null);
-var tp = tone === "mono" || (!isClaude && TONE_PAL[tone]) ? TONE_PAL[tone] : isClaude ? ["#71717a", "#a78bfa", "#704ea2"] : ["#4d93f8", "#9333ea", "#4c1d95"];
+var tp = tone === "mono" || tone === "portal" || (!isClaude && TONE_PAL[tone]) ? TONE_PAL[tone] : isClaude ? ["#71717a", "#a78bfa", "#704ea2"] : ["#4d93f8", "#9333ea", "#4c1d95"];
 if (p <= start + 1e-6) return tp[0];
 if (p <= end + 1e-6) return mixHex(tp[0], tp[1], (p - start) / Math.max(1e-6, end - start));
 return mixHex(tp[1], tp[2], (p - end) / Math.max(1e-6, 1 - end));
@@ -474,6 +486,7 @@ var start = typeof startOverride === "number" && Number.isFinite(startOverride) 
 var end = typeof endOverride === "number" && Number.isFinite(endOverride) ? endOverride : ENERGY_END;
 var tone = accentOverride || resolvePrismAccentTone(null, null), lg = "linear-gradient(90deg,";
 if (tone === "mono") return p <= 0.05 ? "rgba(161, 161, 170, 0.22)" : lg + " rgba(113, 113, 122, 0.45) 0%, " + fillColorFor(p, start, end, false, "mono") + " 100%)";
+if (tone === "portal") return p <= 0.05 ? "rgba(57, 255, 20, 0.18)" : lg + " #095c28 0%, #24e84c 58%, " + fillColorFor(p, start, end, false, "portal") + " 100%)";
 if (isClaude) return p <= 0.05 ? "rgba(142, 118, 192, 0.15)" : lg + " rgba(142, 118, 192, 0.25) 0%, " + fillColorFor(p, start, end, true, "follow") + " 100%)";
 if (TONE_PAL[tone]) return lg + " " + TONE_PAL[tone][0] + " 0%, " + fillColorFor(p, start, end, false, tone) + " 100%)";
 if (p <= start + 1e-6) return "#4d93f8";
@@ -487,14 +500,14 @@ var n = Number(count) || 0;
 if (n <= 1) return "";
 var tone = accentOverride || resolvePrismAccentTone(null, null);
 if (tone === "mono") return "";
-var tp = !isClaude && TONE_PAL[tone];
-var lo = isClaude ? "#94a3b8" : tp ? tp[1] : "#4d93f8";
-var hi = isClaude ? "#c4b5fd" : tp ? tp[3] : "#8b5cf6";
+var tp = (tone === "portal" || !isClaude) && TONE_PAL[tone];
+var lo = tone === "portal" ? tp[1] : isClaude ? "#94a3b8" : tp ? tp[1] : "#4d93f8";
+var hi = tone === "portal" ? tp[3] : isClaude ? "#c4b5fd" : tp ? tp[3] : "#8b5cf6";
 if (isMax || index === n - 1) return hi;
 var idx = typeof index === "number" && index >= 0 ? index : 0;
 var first = hasOffFirst ? 1 : 0;
 if (!tp && idx <= first) return lo;
-if (isClaude && n === 3 && idx === 1) return "#a78bfa";
+if (tone !== "portal" && isClaude && n === 3 && idx === 1) return "#a78bfa";
 return mixHex(lo, hi, clamp01((idx - first) / Math.max(1, n - 1 - first)));
 }
 // ── 样式表注入（对齐 dsh-codex-effort-slider 右向左星尘横穿 + 星云扫光 + Antigravity 面板适配） ──
@@ -903,11 +916,13 @@ return AG_EFFORT_LABELS[String(effortKey || "").toLowerCase()] || String(effortK
 var EFFORT_TITLE_I18N = { "zh-CN": "推理等级", "zh-TW": "推理等級", yue: "推理等級", en: "Reasoning Effort", ja: "推論レベル" };
 function resolveEffortTitle(doc, win) {
 var lang = getPrismRootAttr(doc, win, "data-ag-cs-lang") || "zh-CN";
+var isPortal = resolvePrismAccentTone(doc, win) === "portal";
+var base = EFFORT_TITLE_I18N[lang] || EFFORT_TITLE_I18N["zh-CN"];
 try {
 var ui = (win?.__agCsLocales || globalRoot?.__agCsLocales)?.getUiStrings?.(lang);
-if (ui?.effortTitle) return String(ui.effortTitle);
+if (ui?.effortTitle) base = String(ui.effortTitle);
 } catch {}
-return EFFORT_TITLE_I18N[lang] || EFFORT_TITLE_I18N["zh-CN"];
+return isPortal ? base + " · C-137" : base;
 }
 function _clrSibs(r) {
 for (var g of r?.querySelectorAll?.('[data-testid="model-selector-effort-group"]') || []) if (g?.nextElementSibling) delete g.nextElementSibling.__cesLastText;
