@@ -259,96 +259,103 @@
   const _MJ = '.....JJJJJJ.....';
   const _ML = '.....JW..WJ.....';
   const _ME = ['................', '.....HHHHHH.....', '....HHHHHHHH....', '....HSSBBSSH....'];
+  const _rF = (h, a, b, c, d, p = _RP, l = _RL) => F([...h, a, b, c, d, p, l]);
+  const _RL0 = '....SssBssBS....', _RG0 = '....SSSSgSSS....', _RS0 = '....SSSSSSSS....', _RY0 = '....yYYYYYYy....', _RY1 = '...SYYYYYYYYS...', _RB1 = '....PB....BP....', _RB2 = '......PBBP......', _RBB1 = '....BB....BB....', _RBB2 = '......BBBB......', _MJ1 = '....JW....WJ....', _MJ2 = '......JWWJ......';
   const RM_RICK_FRAMES = {
-    stand: F([..._RH, _RF, '....SSSSSSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
-    drool: F([..._RH, _RF, '....SSSSgSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
-    walkA: F([..._RH, _RF, '....SSSSSSSS....', '...SWWWCCWWw....', '....wWWCCWWWS...', _RP, '....PB....BP....']),
-    walkB: F([..._RH, _RF, '....SSSSgSSS....', '....wWWCCWWWS...', '...SWWWCCWWw....', _RP, '......PBBP......']),
-    portalGunA: F([..._RH, _RF, '....SSSSgSSS....', '....wWWCCWWWSg..', '...SWWWCCWWMMG..', _RP, _RL]),
-    portalGunB: F([..._RH, _RF, '....SSSSgSSS....', '....wWWCCWWWSG..', '...SWWWCCWWMMgG.', _RP, _RL]),
-    flask: F([..._RH, '....ShBShBSh....', '....SSSMMSSS....', '....wWWSMWWw....', '...SWWWCCWWw....', _RP, _RL]),
-    happy: F(['..H.H..H..H.H...', _RH[2], _RH[2], _RH[3], '..S.SeBSeBSe.S..', '...SWSSgSSWS....', _RC, _RC, _RP, '....PB....BP....']),
-    blink: F([..._RH, '....SssSSssS....', '....SSSSSSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
+    stand: _rF(_RH, _RF, _RS0, _RC, '...SWWWCCWWWS...'),
+    drool: _rF(_RH, _RF, _RG0, _RC, '...SWWWCCWWWS...'),
+    walkA: _rF(_RH, _RF, _RS0, '...SWWWCCWWw....', '....wWWCCWWWS...', _RP, _RB1),
+    walkB: _rF(_RH, _RF, _RG0, '....wWWCCWWWS...', '...SWWWCCWWw....', _RP, _RB2),
+    portalGunA: _rF(_RH, _RF, _RG0, '....wWWCCWWWSg..', '...SWWWCCWWMMG..'),
+    portalGunB: _rF(_RH, _RF, _RG0, '....wWWCCWWWSG..', '...SWWWCCWWMMgG.'),
+    flask: _rF(_RH, '....ShBShBSh....', '....SSSMMSSS....', '....wWWSMWWw....', '...SWWWCCWWw....'),
+    happy: F(['..H.H..H..H.H...', _RH[2], _RH[2], _RH[3], '..S.SeBSeBSe.S..', '...SWSSgSSWS....', _RC, _RC, _RP, _RB1]),
+    blink: _rF(_RH, '....SssSSssS....', _RS0, _RC, '...SWWWCCWWWS...'),
     squash: F(['................', '................', '..H.H.HHHH.H.H..', '..HHHHHHHHHHHH..', _RH[3], '...SSeBSeBSeS...', '...SWWWCCWWWS...', '...wWWWCCWWWw...', '...wWWPPPPWWw...', '....PBB..BBP....']),
-    peek: F([..._RH, _RF, '....SSSSgSSS....', '...SWWWCCWWWS...', '................', '................', '................'], 0, 2),
+    peek: F([..._RH, _RF, _RG0, '...SWWWCCWWWS...', '................', '................', '................'], 0, 2),
     sleep: F(['................', '................', _RH[0], _RH[1], _RH[3], '...SSssSSssSS...', '...wWWWCCWWWw...', '..wWWWWCCWWWWw..', '...wWWPPPPWWw...', '................']),
   };
   const RM_RICK_LOW = {
     ...RM_RICK_FRAMES,
-    stand: F([..._RH, '....SssBssBS....', '....SSSSgSSS....', '....wWWCCWWwMM..', '...SWWWCCWWSMm..', _RP, _RL]),
-    drool: F([..._RH, '....SssBssBS....', '....SSSgGgSS....', '....wWWCCWWwMM..', '...SWWWCCWWSMm..', _RP, _RL]),
-    walkA: F([..._RH, '....SssBssBS....', '....SSSSgSSS....', '...SWWWCCWWwMM..', '....wWWCCWWSMm..', _RP, '....PB....BP....']),
-    walkB: F([..._RH, '....SssBssBS....', '....SSSSgSSS....', '....wWWCCWWSMm..', '...SWWWCCWWwMM..', _RP, '......PBBP......']),
-    portalGunA: F([..._RH, '....ShBShBSh....', '....SSSMMgSS....', '....wWWSMWWw....', '...SWWWCCWWw....', _RP, _RL]),
-    portalGunB: F([..._RH, '....SssBssBS....', '....SSSgMMSS....', '....wWWSMWWw....', '...SWWWCCWWw....', _RP, _RL]),
+    stand: _rF(_RH, _RL0, _RG0, '....wWWCCWWwMM..', '...SWWWCCWWSMm..'),
+    drool: _rF(_RH, _RL0, '....SSSgGgSS....', '....wWWCCWWwMM..', '...SWWWCCWWSMm..'),
+    walkA: _rF(_RH, _RL0, _RG0, '...SWWWCCWWwMM..', '....wWWCCWWSMm..', _RP, _RB1),
+    walkB: _rF(_RH, _RL0, _RG0, '....wWWCCWWSMm..', '...SWWWCCWWwMM..', _RP, _RB2),
+    portalGunA: _rF(_RH, '....ShBShBSh....', '....SSSMMgSS....', '....wWWSMWWw....', '...SWWWCCWWw....'),
+    portalGunB: _rF(_RH, _RL0, '....SSSgMMSS....', '....wWWSMWWw....', '...SWWWCCWWw....'),
   };
+  const _RV0 = '...MggGMggGMS...', _RV1 = '...MGgGMGgGMS...', _RM0 = '..mMWWWCCWWMM...';
   const RM_RICK_HIGH = {
     ...RM_RICK_FRAMES,
-    stand: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '..gGWWWCCWWmm...', _RP, _RL]),
-    drool: F([..._RH, '...MGgGMGgGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '..gGWWWCCWWmm...', _RP, _RL]),
-    walkA: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '...SWWWCCWWmm...', _RP, '....PB....BP....']),
-    walkB: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '...SWWWCCWWmm...', '..mMWWWCCWWMM...', _RP, '......PBBP......']),
-    portalGunA: F([..._RH, '...MGgGMGgGMS...', '....SSSSgSSS....', '..mMWWWCCWWMMgG.', '...SWWWCCWWMMGG.', _RP, _RL]),
-    portalGunB: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMMGG.', '...SWWWCCWWMMgG.', _RP, _RL]),
-    happy: F(['..H.H..H..H.H...', _RH[2], _RH[2], _RH[3], '..mMggGMggGMm...', '...SWSSgSSWS....', '..mMWWWCCWWMM...', _RC, _RP, '....PB....BP....']),
-    peek: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '................', '................', '................'], 0, 2),
+    stand: _rF(_RH, _RV0, _RG0, _RM0, '..gGWWWCCWWmm...'),
+    drool: _rF(_RH, _RV1, _RG0, _RM0, '..gGWWWCCWWmm...'),
+    walkA: _rF(_RH, _RV0, _RG0, _RM0, '...SWWWCCWWmm...', _RP, _RB1),
+    walkB: _rF(_RH, _RV0, _RG0, '...SWWWCCWWmm...', _RM0, _RP, _RB2),
+    portalGunA: _rF(_RH, _RV1, _RG0, '..mMWWWCCWWMMgG.', '...SWWWCCWWMMGG.'),
+    portalGunB: _rF(_RH, _RV0, _RG0, '..mMWWWCCWWMMGG.', '...SWWWCCWWMMgG.'),
+    happy: F(['..H.H..H..H.H...', _RH[2], _RH[2], _RH[3], '..mMggGMggGMm...', '...SWSSgSSWS....', _RM0, _RC, _RP, _RB1]),
+    peek: F([..._RH, _RV0, _RG0, _RM0, '................', '................', '................'], 0, 2),
   };
+  const _PR0 = '....SrBSrBSS....', _PR1 = '....SRBSRBSS....', _PD0 = '..SDDDrgDDDDDS..';
   const RM_RICK_PRIME = {
-    stand: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', _PC, '..SDDDrgDDDDDS..', _PC, _PL]),
-    drool: F([..._PH, '....SRBSRBSS....', '....SSSSSSSS....', _PC, '..SDDDgrDDDDDS..', _PC, _PL]),
-    walkA: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '..SDDDrgDDDDK...', '...KDDDDDDDDDS..', _PC, '....BB....BB....']),
-    walkB: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '...KDDDDDDDDDS..', '..SDDDrgDDDDK...', _PC, '......BBBB......']),
-    portalGunA: F([..._PH, '....SRBSRBSS....', '....SSSSSSSS....', '...KDDDDDDDDgr..', '..SDDDrrDDDDMG..', _PC, _PL]),
-    portalGunB: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '...KDDDDDDDDGr..', '..SDDDrgDDDDMgG.', _PC, _PL]),
-    flask: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', _PC, '..SDDDrgDDDDDS..', _PC, _PL]),
-    happy: F([_PH[0], _PH[1], _PH[2], _PH[3], '..S.SRBSRBSS.S..', '...KDrSSrDK.....', _PC, '..SDDDrgDDDDDS..', _PC, '....BB....BB....']),
-    blink: F([..._PH, '....SssSSssS....', '....SSSSSSSS....', _PC, '..SDDDrgDDDDDS..', _PC, _PL]),
-    squash: F(['................', '................', _PH[1], _PH[2], _PH[3], '...SSrBSrBSSS...', '..KDDDDDDDDDDK..', '..SDDDrgDDDDDS..', '...KDDDDDDDDK...', '....BBB..BBB....']),
-    peek: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '..SDDDrgDDDDDS..', '................', '................', '................'], 0, 2),
-    sleep: F(['................', '................', _PH[0], _PH[1], _PH[3], '...SSssSSssSS...', '..KDDDDDDDDDDK..', '..DDDDDrgDDDDD..', '...KDDDDDDDDK...', '................']),
+    stand: _rF(_PH, _PR0, _RS0, _PC, _PD0, _PC, _PL),
+    drool: _rF(_PH, _PR1, _RS0, _PC, '..SDDDgrDDDDDS..', _PC, _PL),
+    walkA: _rF(_PH, _PR0, _RS0, '..SDDDrgDDDDK...', '...KDDDDDDDDDS..', _PC, _RBB1),
+    walkB: _rF(_PH, _PR0, _RS0, '...KDDDDDDDDDS..', '..SDDDrgDDDDK...', _PC, _RBB2),
+    portalGunA: _rF(_PH, _PR1, _RS0, '...KDDDDDDDDgr..', '..SDDDrrDDDDMG..', _PC, _PL),
+    portalGunB: _rF(_PH, _PR0, _RS0, '...KDDDDDDDDGr..', '..SDDDrgDDDDMgG.', _PC, _PL),
+    flask: _rF(_PH, _PR0, _RS0, _PC, _PD0, _PC, _PL),
+    happy: F([..._PH, '..S.SRBSRBSS.S..', '...KDrSSrDK.....', _PC, _PD0, _PC, _RBB1]),
+    blink: _rF(_PH, '....SssSSssS....', _RS0, _PC, _PD0, _PC, _PL),
+    squash: F(['................', '................', _PH[1], _PH[2], _PH[3], '...SSrBSrBSSS...', '..KDDDDDDDDDDK..', _PD0, _PC, '....BBB..BBB....']),
+    peek: F([..._PH, _PR0, _RS0, _PD0, '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', _PH[0], _PH[1], _PH[3], '...SSssSSssSS...', '..KDDDDDDDDDDK..', '..DDDDDrgDDDDD..', _PC, '................']),
   };
 
+  const _MS0 = '....SSSsSSSS....', _MS1 = '....SssSSssS....', _MD0 = '.....DDDDDD.....';
   const RM_MORTY_FRAMES = {
-    stand: F([..._MH, _RF, '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
-    walkA: F([..._MH, _RF, '....SSSsSSSS....', '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, '....JW....WJ....']),
-    walkB: F([..._MH, _RF, '....SSSsSSSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, '......JWWJ......']),
+    stand: _rF(_MH, _RF, _MS0, _RY0, _RY1, _MJ, _ML),
+    walkA: _rF(_MH, _RF, _MS0, '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, _MJ1),
+    walkB: _rF(_MH, _RF, _MS0, '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, _MJ2),
     panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], '...SSeBSeBSeS...', '....SSSBSSSS....', '...yYYYYYYYYy...', '....YYYYYYYY....', _MJ, _ML]),
-    panicB: F(['................', '.....HHHHHHc....', _MH[2], '...SHSSSSSSHS...', _RF, '....SSSBSSSS....', '....yYYYYYYy....', '....YYYYYYYY....', _MJ, '....JW....WJ....']),
-    happy: F([_MH[1], _MH[2], '...SHSSSSSSHS...', _RF, '....SSsSSsSS....', '...yYYYYYYYYy...', '....yYYYYYYy....', _MJ, '....JW....WJ....', '................']),
-    blink: F([..._MH, '....SssSSssS....', '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
-    squash: F(['................', '................', _MH[2], '...HHHHHHHHHH...', '...HSeBSeBSeH...', '...SSSBSSSSSS...', '...SYYYYYYYYS...', '...yYYYYYYYYy...', '....JJJJJJJJ....', '....JWW..WWJ....']),
-    peek: F([..._MH, _RF, '....SSSsSSSS....', '...SYYYYYYYYS...', '................', '................', '................'], 0, 2),
-    sleep: F(['................', '................', '................', _MH[1], _MH[2], '....SssSSssS....', '...yYYYYYYYYy...', '..yYYYYYYYYYYy..', '....JJJJJJJJ....', '................']),
+    panicB: F(['................', '.....HHHHHHc....', _MH[2], '...SHSSSSSSHS...', _RF, '....SSSBSSSS....', _RY0, '....YYYYYYYY....', _MJ, _MJ1]),
+    happy: F([_MH[1], _MH[2], '...SHSSSSSSHS...', _RF, '....SSsSSsSS....', '...yYYYYYYYYy...', _RY0, _MJ, _MJ1, '................']),
+    blink: _rF(_MH, _MS1, _MS0, _RY0, _RY1, _MJ, _ML),
+    squash: F(['................', '................', _MH[2], '...HHHHHHHHHH...', '...HSeBSeBSeH...', '...SSSBSSSSSS...', _RY1, '...yYYYYYYYYy...', '....JJJJJJJJ....', '....JWW..WWJ....']),
+    peek: F([..._MH, _RF, _MS0, _RY1, '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', '................', _MH[1], _MH[2], _MS1, '...yYYYYYYYYy...', '..yYYYYYYYYYYy..', '....JJJJJJJJ....', '................']),
   };
   const RM_MORTY_LOW = {
     ...RM_MORTY_FRAMES,
-    stand: F([..._MH, '....SssSSssS....', '....SSsBBsSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
-    walkA: F([..._MH, '....SssSSssS....', '....SSSsSSSS....', '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, '....JW....WJ....']),
-    walkB: F([..._MH, '....SssSSssS....', '....SSsBBsSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, '......JWWJ......']),
-    panicA: F([..._MH, '....SssSSssS....', '....SSsBBsSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
-    panicB: F([..._MH, '....SssSSssS....', '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+    stand: _rF(_MH, _MS1, '....SSsBBsSS....', _RY0, _RY1, _MJ, _ML),
+    walkA: _rF(_MH, _MS1, _MS0, '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, _MJ1),
+    walkB: _rF(_MH, _MS1, '....SSsBBsSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, _MJ2),
+    panicA: _rF(_MH, _MS1, '....SSsBBsSS....', _RY0, _RY1, _MJ, _ML),
+    panicB: _rF(_MH, _MS1, _MS0, _RY0, _RY1, _MJ, _ML),
   };
+  const _MG0 = '...MccGMccGMS...';
   const RM_MORTY_HIGH = {
     ...RM_MORTY_FRAMES,
-    stand: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
-    walkA: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, '....JW....WJ....']),
-    walkB: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, '......JWWJ......']),
-    panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], '...MggGMggGMS...', '....SSSBSSSS....', '...yYYYYYYYMgg..', '....YYYYYYYYS...', _MJ, _ML]),
-    panicB: F(['................', '.....HHHHHHc....', _MH[2], _MH[3], '...MccGMccGMS...', '....SSSBSSSS....', '...yYYYYYYYMGG..', '....YYYYYYYYS...', _MJ, '....JW....WJ....']),
-    happy: F([_MH[1], _MH[2], _MH[3], '...MggGMggGMS...', '....SSsSSsSS....', '...yYYYYYYYYy...', '....yYYYYYYy....', _MJ, '....JW....WJ....', '................']),
-    peek: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '...SYYYYYYYYS...', '................', '................', '................'], 0, 2),
+    stand: _rF(_MH, _MG0, _MS0, _RY0, _RY1, _MJ, _ML),
+    walkA: _rF(_MH, _MG0, _MS0, '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, _MJ1),
+    walkB: _rF(_MH, _MG0, _MS0, '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, _MJ2),
+    panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], _RV0, '....SSSBSSSS....', '...yYYYYYYYMgg..', '....YYYYYYYYS...', _MJ, _ML]),
+    panicB: F(['................', '.....HHHHHHc....', _MH[2], _MH[3], _MG0, '....SSSBSSSS....', '...yYYYYYYYMGG..', '....YYYYYYYYS...', _MJ, _MJ1]),
+    happy: F([_MH[1], _MH[2], _MH[3], _RV0, '....SSsSSsSS....', '...yYYYYYYYYy...', _RY0, _MJ, _MJ1, '................']),
+    peek: F([..._MH, _MG0, _MS0, _RY1, '................', '................', '................'], 0, 2),
   };
+  const _EM0 = '....SeBBBBSe....', _EM1 = '...yYYWrWYYy....', _EM2 = '...SYYYrYYYS....';
   const RM_MORTY_EVIL = {
-    stand: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '...yYYWrWYYy....', '...SYYYrYYYS....', '.....DDDDDD.....', _PL]),
-    walkA: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '...SYYWrWYYy....', '....yYYrYYYS....', '.....DDDDDD.....', '....BB....BB....']),
-    walkB: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '....yYYrYYYS....', '...SYYWrWYYy....', '.....DDDDDD.....', '......BBBB......']),
-    panicA: F(['....V......Y....', _ME[1], _ME[2], _ME[3], '....SYBBBBSe....', '....SSSsSSSS....', '...yYYWrWYYYV...', '...SYYYrYYYSY...', '.....DDDDDD.....', _PL]),
-    panicB: F(['......Y..V......', _ME[1], _ME[2], _ME[3], '....SeBBBBSe....', '....SSSsSSSS....', '...yYYWrWYYYY...', '...SYYYrYYYSV...', '.....DDDDDD.....', '....BB....BB....']),
-    happy: F([_ME[1], _ME[2], _ME[3], '....SYBBBBSe....', '....SSsSSsSS....', '...SYYWrWYYS....', '...yYYYrYYYy....', '.....DDDDDD.....', '....BB....BB....', '................']),
-    blink: F([..._ME, '....SssBBBss....', '....SSSsSSSS....', '...yYYWrWYYy....', '...SYYYrYYYS....', '.....DDDDDD.....', _PL]),
+    stand: _rF(_ME, _EM0, _MS0, _EM1, _EM2, _MD0, _PL),
+    walkA: _rF(_ME, _EM0, _MS0, '...SYYWrWYYy....', '....yYYrYYYS....', _MD0, _RBB1),
+    walkB: _rF(_ME, _EM0, _MS0, '....yYYrYYYS....', '...SYYWrWYYy....', _MD0, _RBB2),
+    panicA: F(['....V......Y....', _ME[1], _ME[2], _ME[3], '....SYBBBBSe....', _MS0, '...yYYWrWYYYV...', '...SYYYrYYYSY...', _MD0, _PL]),
+    panicB: F(['......Y..V......', _ME[1], _ME[2], _ME[3], _EM0, _MS0, '...yYYWrWYYYY...', '...SYYYrYYYSV...', _MD0, _RBB1]),
+    happy: F([_ME[1], _ME[2], _ME[3], '....SYBBBBSe....', '....SSsSSsSS....', '...SYYWrWYYS....', '...yYYYrYYYy....', _MD0, _RBB1, '................']),
+    blink: _rF(_ME, '....SssBBBss....', _MS0, _EM1, _EM2, _MD0, _PL),
     squash: F(['................', '................', _ME[2], '...HHHHHHHHHH...', '...HSeBBBBSeH...', '...SSSsSSSSSS...', '...SYYWrWYYS....', '...yYYYrYYYy....', '....DDDDDDDD....', '....BBB..BBB....']),
-    peek: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '...SYYYrYYYS....', '................', '................', '................'], 0, 2),
-    sleep: F(['................', '................', '................', _ME[1], _ME[3], '....SssBBBss....', '...yYYWrWYYy....', '..yYYYYrYYYYy...', '....DDDDDDDD....', '................']),
+    peek: F([..._ME, _EM0, _MS0, _EM2, '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', '................', _ME[1], _ME[3], '....SssBBBss....', _EM1, '..yYYYYrYYYYy...', '....DDDDDDDD....', '................']),
   };
 
   const _PR = ['......####......', '.....#L###s.....', '.....HHHHHH.....', '.....#eo#eo.....', '.....##oo##.....', '.....#L###s.....', '.....####Ls.....', '.....s####s.....'];
@@ -2607,6 +2614,13 @@
       spawnChromaBurst(getEntWorldCx(actors.cat), computeWorldFootY(actors.cat) - 16, isPrime ? 14 : 9, false, isPrime ? RM_EVIL_MORTY_HEX : RM_CHROMA_HEX);
       startClip(actors.clawd, 'happy', 850, { sym: 'spark' });
       startClip(actors.cat, 'happy', 750, { sym: 'spark' });
+      if (isPrime) {
+        later(1350, () => {
+          if (!disposed && mascotTheme === 'rickmorty' && effortTier === 'xhigh') {
+            runRickPrimePortalTeleport({ manual: false });
+          }
+        });
+      }
     };
 
     const getRestPositions = () => {
@@ -3855,7 +3869,11 @@
         const kIdle = !actors.cat.overridePose || now >= actors.cat.overrideUntil;
         const crabBusy = miniCrabs.some((mc) => mc.act);
 
-        if (miniPileEnabled && cIdle && kIdle && !crabBusy && Math.random() < 0.18) {
+        if (mascotTheme === 'rickmorty' && effortTier === 'xhigh' && cIdle && !portalTp && Math.random() < 0.3) {
+          if (runRickPrimePortalTeleport({ manual: false })) {
+            renderAllFrames(now);
+          }
+        } else if (miniPileEnabled && cIdle && kIdle && !crabBusy && Math.random() < 0.18) {
           const r = Math.random();
           if (r < 0.4 ? runCrabChase(false) : r < 0.8 ? runCrabRide(false) : (crabsWave(), true)) renderAllFrames(now);
         } else if (cIdle && kIdle && Math.random() < 0.3) {
@@ -4369,6 +4387,128 @@
       });
     };
 
+    // Rick Prime 传送枪全屏任意传送 + 悬停3秒自由落体
+    let portalTp = null, lastPortalTpAt = 0;
+    const cleanupPortalTeleport = (restoreVis = true) => {
+      const c = portalTp; portalTp = null;
+      if (c) {
+        if (c.raf && cAF) try { cAF(c.raf); } catch (_) {}
+        try { c.layer?.remove?.(); } catch (_) {}
+      }
+      if (restoreVis && actors.clawd?.el?.style) { actors.clawd.el.style.opacity = ''; actors.clawd.el.style.pointerEvents = ''; }
+    };
+    const runRickPrimePortalTeleport = (o = {}) => {
+      if (disposed || portalTp || reducedMotion || isHostSleeping() || isWindowBlurred() || isHostDetached() || yieldMode === 'peek') return false;
+      if (!o.force && (mascotTheme !== 'rickmorty' || effortTier !== 'xhigh')) return false;
+      const rk = actors.clawd;
+      if (!rk?.el || rk.dragging || rk.stackedOn) return false;
+      if (rk.ballisticActive) {
+        if (!o.manual && !o.force) return false;
+        rk.ballisticActive = false; rk.flying += 1; rk.y = 0;
+      }
+      const t0 = performance.now(), cd = o.force ? 0 : o.manual ? 1200 : 14000;
+      if (t0 - lastPortalTpAt < cd) return false;
+      const vw = Number(win?.innerWidth) || 0, vh = Number(win?.innerHeight) || 0;
+      const sR = rk.el.getBoundingClientRect?.(), stR = hostEl.getBoundingClientRect?.();
+      if (vw < 260 || vh < 240 || !doc?.body || !sR || sR.width <= 0 || !stR || stR.width <= 0) return false;
+      lastPortalTpAt = t0; markActivity();
+      const sx = sR.left, sy = sR.top, maxY = Math.max(118, Math.min(vh - 220, sy - 120));
+      let dx = o.x, dy = o.y;
+      if (typeof dx !== 'number' || typeof dy !== 'number') {
+        for (let i = 0; i < 6; i++) {
+          dx = Math.round(56 + Math.random() * Math.max(40, vw - 208));
+          dy = Math.round(58 + Math.random() * Math.max(40, maxY - 58));
+          if (Math.hypot(dx - sx, dy - sy) >= 110) break;
+        }
+      }
+      dx = Math.max(24, Math.min(vw - 110, dx)); dy = Math.max(32, Math.min(Math.max(80, sy - 80), dy));
+      const layer = doc.createElement('div');
+      layer.className = 'ag-rm-portal-tp-layer'; layer.setAttribute('data-ag-owned', '1'); layer.setAttribute('aria-hidden', 'true');
+      const mkV = (sz) => { const e = doc.createElement('div'); e.className = 'ag-rm-tp-vortex'; e.style.cssText = `width:${sz}px;height:${sz}px;opacity:0`; layer.appendChild(e); return e; };
+      const eV = mkV(72), dV = mkV(84), cV = mkV(76), uV = mkV(76), cv = doc.createElement('canvas');
+      const dpr = Math.max(1, Math.min(3, Number(win?.devicePixelRatio) || 1));
+      cv.className = 'ag-rm-tp-rick'; cv.width = Math.round(96 * dpr); cv.height = Math.round(84 * dpr); cv.style.opacity = '0';
+      layer.appendChild(cv); doc.body.appendChild(layer);
+      const tp = { layer, raf: 0, destX: dx, destY: dy, phase: 'aim' }; portalTp = tp;
+      const pos = (el, x, y, sc = 1, rot = 0, op = 1) => { el.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`; el.style.opacity = op.toFixed(3); };
+      let ldk = '';
+      const draw = (pose, pt) => {
+        const k = `${pose}|${pt % 4}`; if (k === ldk) return; ldk = k;
+        renderPixelLayers(cv, dpr, OX, OY, PX, RM_PALETTES.rick, [RM_RICK_PRIME[pose] || RM_RICK_PRIME.stand], { mirror: dx < sx });
+      };
+      startClip(rk, 'think', 520, { sym: 'spark' });
+      spawnChromaBurst(getEntWorldCx(rk), computeWorldFootY(rk) - 16, 14, false, RM_PRIME_CHROMA_HEX);
+      gaze(actors.cat, dx < sx ? 'left' : 'right', 3800, false, 'q');
+      recordInteraction('portal-teleport', 'clawd', t0);
+      const stay = typeof o.stayMs === 'number' && o.stayMs >= 0 ? o.stayMs : 3000;
+      const A = 240, WI = 440, WO = 720, SE = WO + stay;
+      let f0 = false, c0 = false, ct = 0, mode = 'd', cx = dx, cy = dy, vy = -1.8, lx = dx, pTs = t0;
+      const land = (ls) => {
+        if (portalTp !== tp) return;
+        const fx = clampActorX(lx - ls.left); cleanupPortalTeleport(true);
+        rk.x = fx; rk.y = -8; rk.rot = 0; applyActorTransform(rk, performance.now());
+        startBallistic(rk, 0, 5.4, { noSnap: true });
+        spawnChromaBurst(getEntWorldCx(rk), computeWorldFootY(rk) - 10, 16, false, RM_PRIME_CHROMA_HEX);
+        scatterCrabsNear(rk.x + 48); renderAllFrames(performance.now());
+      };
+      const step = (ts) => {
+        if (disposed || portalTp !== tp) return;
+        if (isWindowBlurred() || isHostSleeping()) { cleanupPortalTeleport(true); return; }
+        const el = ts - t0, dt = Math.min(2.2, Math.max(0.4, (ts - pTs) / 16.67)), at = Math.floor(el / 120); pTs = ts;
+        if (el < A) {
+          tp.phase = 'aim'; const p = Math.min(1, el / A); pos(eV, sx + 12, sy + 8, p * 1.12, 0, Math.min(1, p * 1.3));
+        } else if (el < WI) {
+          tp.phase = 'warp-in';
+          if (rk.el.style.opacity !== '0') { rk.el.style.opacity = '0'; rk.el.style.pointerEvents = 'none'; }
+          const p = (el - A) / (WI - A); pos(eV, sx + 12, sy + 8, 1.05 - p * 0.1, 0, 1);
+          draw('portalGunA', at); pos(cv, sx, sy, Math.max(0.12, 1 - p * 0.88), p * 240, 1 - p * 0.45);
+        } else if (el < WO) {
+          tp.phase = 'warp-out'; const p = (el - WI) / (WO - WI), ov = p < 0.7 ? (p / 0.7) * 1.18 : 1.18 - ((p - 0.7) / 0.3) * 0.18;
+          pos(eV, sx + 12, sy + 8, Math.max(0.05, 0.95 * (1 - p * 0.5)), 0, Math.max(0, 1 - p * 0.5));
+          pos(dV, dx + 6, dy + 2, Math.max(0.1, ov), 0, Math.min(1, p * 1.4));
+          draw(at % 2 ? 'portalGunB' : 'portalGunA', at); pos(cv, dx, dy, Math.max(0.15, ov), (1 - p) * -180, 1);
+        } else if (el < SE) {
+          tp.phase = 'stay'; const se = el - WO, rem = stay - se, ep = Math.min(1, se / 420);
+          pos(eV, sx + 12, sy + 8, Math.max(0.01, 0.5 * (1 - ep)), 0, Math.max(0, 0.5 * (1 - ep)));
+          let ds = 0.96 + Math.sin(se * 0.008) * 0.07, dop = 0.86;
+          if (rem < 260) { const cp = Math.max(0, rem / 260); ds = cp * 1.05; dop = cp; }
+          pos(dV, dx + 6, dy + 2, Math.max(0.01, ds), 0, dop);
+          draw(rem < 320 ? 'squash' : at % 7 === 0 ? 'portalGunA' : at % 3 === 0 ? 'drool' : 'stand', at);
+          pos(cv, dx, dy + Math.sin(se * 0.0058) * 4.5, 1, Math.sin(se * 0.004) * 2.5, 1);
+        } else {
+          tp.phase = 'fall'; pos(eV, -200, -200, 0.01, 0, 0); pos(dV, -200, -200, 0.01, 0, 0);
+          const ls = hostEl.getBoundingClientRect?.() || stR, ly = ls.bottom - 84;
+          if (!f0) {
+            f0 = true; cx = dx; cy = dy; vy = -1.8;
+            const onS = cx >= ls.left - 24 && cx <= ls.right - 72;
+            mode = onS ? 'd' : 'c'; lx = onS ? cx : Math.max(ls.left + 16, Math.min(ls.right - 104, ls.left + ls.width * 0.52));
+          }
+          if (mode === 'd') {
+            vy = Math.min(25, vy + 0.72 * dt); cy += vy * dt; draw(vy > 3 ? 'happy' : 'squash', at);
+            pos(cv, cx, cy, 1, Math.sin((el - SE) * 0.024) * 12, 1);
+            if (cy >= ly) { land(ls); return; }
+          } else if (mode === 'c') {
+            vy = Math.min(25, vy + 0.72 * dt); cy += vy * dt; const cY = Math.min(vh - 94, ly + 14);
+            if (cy >= cY - 70 && !c0) { c0 = true; ct = ts; }
+            if (c0) { const cp = Math.min(1, (ts - ct) / 140); pos(cV, cx + 10, cY + 16, Math.max(0.1, cp * 1.15), 0, Math.min(1, cp * 1.4)); }
+            draw('happy', at);
+            if (cy >= cY) { mode = 'u'; ct = ts; cx = lx; cy = Math.max(24, ly - 145); vy = 8.5; }
+            else pos(cv, cx, cy, 1, Math.sin((el - SE) * 0.025) * 14, 1);
+          } else {
+            const cp = Math.min(1, (ts - ct) / 280), cY = Math.min(vh - 94, ly + 14);
+            pos(cV, dx + 10, cY + 16, Math.max(0.01, 1 - cp), 0, Math.max(0, 1 - cp));
+            pos(uV, cx + 10, Math.max(18, ly - 150), Math.max(0.05, 1.05 - cp * 0.25), 0, cp < 0.7 ? 1 : Math.max(0, 1 - (cp - 0.7) / 0.3));
+            vy = Math.min(26, vy + 0.78 * dt); cy += vy * dt; draw('happy', at);
+            pos(cv, cx, cy, 1, Math.sin((el - SE) * 0.025) * 8, 1);
+            if (cy >= ly) { land(ls); return; }
+          }
+        }
+        tp.raf = rAF(step);
+      };
+      tp.raf = rAF(step);
+      return true;
+    };
+
     // ── 投喂彩蛋（右键=甜甜圈 / Alt+左键=热咖啡）：立即消气清 pokeCount 并解除 sulk ──
     const feedActor = (actor, item = 'donut') => {
       if (!actor || isMiniEnt(actor) || disposed) return false;
@@ -4618,11 +4758,21 @@
         feedActor(ent, 'donut');
       };
 
+      const onDblClick = (evt) => {
+        if (mini || ent.id !== 'clawd' || yieldMode === 'peek') return;
+        if (mascotTheme === 'rickmorty' && effortTier === 'xhigh') {
+          evt.preventDefault?.();
+          evt.stopPropagation?.();
+          runRickPrimePortalTeleport({ manual: true });
+        }
+      };
+
       ent.el.addEventListener('pointerdown', onDown);
       ent.el.addEventListener('pointermove', onMove);
       ent.el.addEventListener('pointerup', onUp);
       ent.el.addEventListener('pointercancel', onUp);
       if (!mini) ent.el.addEventListener('contextmenu', onContextMenu);
+      if (!mini && ent.id === 'clawd') ent.el.addEventListener('dblclick', onDblClick);
       cleanups.push(() => {
         clearTimeout(petTimer);
         ent.el.removeEventListener('pointerdown', onDown);
@@ -4630,6 +4780,7 @@
         ent.el.removeEventListener('pointerup', onUp);
         ent.el.removeEventListener('pointercancel', onUp);
         if (!mini) ent.el.removeEventListener('contextmenu', onContextMenu);
+        if (!mini && ent.id === 'clawd') ent.el.removeEventListener('dblclick', onDblClick);
       });
     };
 
@@ -5327,6 +5478,9 @@
 
         if (!changed) return;
 
+        if (mascotTheme !== 'rickmorty' || effortTier !== 'xhigh' || reducedMotion) {
+          cleanupPortalTeleport(true);
+        }
         if (effortTier !== prevEffortTier) {
           triggerEffortMorph(effortTier);
         }
@@ -5558,6 +5712,7 @@
           camp,
           mascotTheme,
           effortTier,
+          portalTeleporting: Boolean(portalTp),
           miniPileEnabled,
           reducedMotion,
           // 生态联动与按需渲染遥测只读诊断
@@ -5649,9 +5804,11 @@
         syncHeartbeat();
         if (!isVramSleepState() && !isWindowBlurred()) renderAllFrames(performance.now());
       },
+      triggerPortalTeleport: runRickPrimePortalTeleport,
       syncPowerState: syncPwr,
       dispose() {
         disposed = true;
+        cleanupPortalTeleport(true);
         rim.on = false;
         rim.s = 0;
         rimSig = '0';
