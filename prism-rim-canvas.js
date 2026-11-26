@@ -104,6 +104,23 @@
         [1, 'rgba(148,163,184,0)'],
       ],
     },
+    portal: {
+      dark: [
+        [0, 'rgba(232,255,200,0.98)'],
+        [0.24, '#39FF14'],
+        [0.52, '#7CE8FF'],
+        [0.78, '#F7D147'],
+        [0.94, '#9B59B6'],
+        [1, 'rgba(155,89,182,0)'],
+      ],
+      light: [
+        [0, '#0B7D38'],
+        [0.34, '#149E3B'],
+        [0.66, '#0284C7'],
+        [0.90, '#CA8A04'],
+        [1, 'rgba(202,138,4,0)'],
+      ],
+    },
   };
 
   const parseAmbientScale = (raw) =>
@@ -165,10 +182,11 @@
     function resolveRimToneKey(dark) {
       const html = getRootHtml();
       const rawTone = getAccentTone?.() || html?.getAttribute?.('data-ag-cs-accent') || 'follow';
-      if (rawTone === 'mono' || rawTone === 'cobalt' || rawTone === 'iris' || rawTone === 'amber') {
+      if (rawTone === 'mono' || rawTone === 'cobalt' || rawTone === 'iris' || rawTone === 'amber' || rawTone === 'portal') {
         return rawTone;
       }
       const pal = html?.getAttribute?.('data-ag-cs-palette') || 'obsidian';
+      if (pal === 'portal') return 'portal';
       if (pal === 'warm' || pal === 'claude') return 'warm';
       if (!dark && pal === 'obsidian' && html?.getAttribute?.('data-ag-cs-light-preset') === 'alabaster') return 'warm';
       return 'default';

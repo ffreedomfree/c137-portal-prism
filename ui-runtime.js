@@ -88,7 +88,7 @@
 
   const normalizeConfigShape = (rawCfg) => {
     const out = { ...(rawCfg || {}) };
-    out.palette = pickOf(out.palette === 'claude' ? 'warm' : out.palette, 'host|obsidian|warm', 'obsidian');
+    out.palette = pickOf(out.palette === 'claude' ? 'warm' : out.palette, 'host|obsidian|warm|portal', 'obsidian');
     out.lightPreset = out.lightPreset === 'alabaster' ? 'alabaster' : 'crystal';
     out.motionLevel = pickOf(out.motionLevel, 'off|subtle|standard|ultra', 'ultra');
     out.targetFps = pickOf(out.targetFps, '60|120|180|native', '180');
@@ -103,11 +103,11 @@
       out[sKey] = on ? 'on' : 'off';
     }
     out.placeholderStyle = out.promptStyle = (out.placeholderStyle ?? out.promptStyle) === 'host' ? 'host' : 'studio';
-    out.mascot = out.mascot === 'off' || out.mascot === false ? 'off' : out.mascot === 'minis' ? 'minis' : 'crab';
+    out.mascot = out.mascot === 'off' || out.mascot === false ? 'off' : out.mascot === 'minis' ? 'minis' : out.mascot === 'rickmorty' ? 'rickmorty' : 'crab';
     for (const k of ['sidebarCompact', 'codeLigatures']) out[k] = out[k] === true || out[k] === 'on';
     for (const k of ['sidebarNavFold', 'sidebarStudio', 'autoUpdate']) out[k] = out[k] === 'on' || out[k] === true ? 'on' : 'off';
     for (const k of ['smoothCaret', 'contextMenu']) out[k] = out[k] === undefined ? true : out[k] !== false && out[k] !== 'off';
-    out.accentTone = pickOf(out.accentTone, 'follow|cobalt|iris|amber|mono', 'follow');
+    out.accentTone = pickOf(out.accentTone, 'follow|cobalt|iris|amber|mono|portal', 'follow');
     out.cornerStyle = pickOf(out.cornerStyle, 'sharp|balanced|soft', 'balanced');
     out.scrollBottomMotion = out.scrollBottomMotion === 'instant' ? 'instant' : 'smooth';
     out.codeFont = pickOf(out.codeFont, 'default|jetbrains|cascadia|sfmono', 'default');
@@ -349,7 +349,7 @@
     return true;
   };
 
-  const getEffectivePalette = () => pickOf(cfg.palette === 'claude' ? 'warm' : cfg.palette, 'obsidian|warm|host', 'obsidian');
+  const getEffectivePalette = () => pickOf(cfg.palette === 'claude' ? 'warm' : cfg.palette, 'obsidian|warm|portal|host', 'obsidian');
   const getLightPreset = () => (cfg.lightPreset === 'alabaster' ? 'alabaster' : 'crystal');
   const getMotionLevel = () => pickOf(cfg.motionLevel, 'off|subtle|standard|ultra', 'ultra');
   const getTargetFps = () => pickOf(String(cfg.targetFps || ''), '60|120|180|native', '180');
@@ -360,7 +360,7 @@
   const getHostLocalizationMode = () => pickOf(cfg.hostLocalization, 'on|off', 'auto');
   const getThoughtTranslateMode = () => pickOf(cfg.thoughtTranslate, 'machine|ai', 'off');
   const getThoughtTriggerTiming = () => (cfg.thoughtTrigger === 'expand' ? 'expand' : 'preload');
-  const getAccentTone = () => pickOf(cfg.accentTone, 'cobalt|iris|amber|mono', 'follow');
+  const getAccentTone = () => pickOf(cfg.accentTone, 'cobalt|iris|amber|mono|portal', 'follow');
   const getCornerStyle = () => pickOf(cfg.cornerStyle, 'sharp|soft', 'balanced');
   const getCodeFont = () => pickOf(cfg.codeFont, 'jetbrains|cascadia|sfmono', 'default');
   const isCodeLigaturesEnabled = () => cfg.codeLigatures === true || cfg.codeLigatures === 'on';
@@ -376,6 +376,7 @@
     const acc = getAccentTone();
     if (acc !== 'follow') return acc;
     const pal = getEffectivePalette();
+    if (pal === 'portal') return 'portal';
     if (pal === 'warm') return 'warm';
     if (pal === 'obsidian' && !isDarkTheme() && getLightPreset() === 'alabaster') return 'warm';
     return 'default';
@@ -618,7 +619,8 @@
       yieldMode: nextYield,
       leapOffsetY: 0,
       popoverRightWidth: 0,
-      miniPileEnabled: cfg.mascot === 'minis',
+      miniPileEnabled: cfg.mascot === 'minis' || cfg.mascot === 'rickmorty',
+      mascotTheme: cfg.mascot === 'rickmorty' ? 'rickmorty' : 'default',
       orchestrator: isOrch,
       reducedMotion: motionReduced(),
     };
@@ -1307,7 +1309,12 @@
       syncCrabClearance(card, inputBox, mascotOn && isPrimary, isPrimary, cPlan.byCard.get(card) || null);
       const p = qs(card, 'div.relative.w-full p.pointer-events-none');
       if (p) {
-        if (cfg.composerRestyle !== false && cfg.placeholderStyle === 'studio') setAttrIfChanged(p, 'data-ag-cs-placeholder', ui.studioPlaceholder || 'How can I help you today?');
+        if (cfg.composerRestyle !== false && cfg.placeholderStyle === 'studio') {
+          const phText = getEffectivePalette() === 'portal'
+            ? (ui.portalPlaceholder || 'Dimension C-137 · Wubba Lubba Dub-Dub…')
+            : (ui.studioPlaceholder || 'How can I help you today?');
+          setAttrIfChanged(p, 'data-ag-cs-placeholder', phText);
+        }
         else if (ha(p, 'data-ag-cs-placeholder')) ra(p, 'data-ag-cs-placeholder');
       }
       const modelBtn = qs(card, '[data-testid="model-selector-trigger"]'), mInfo = modelGlyphCtl.syncModelGlyphOnButton(modelBtn);
@@ -1585,6 +1592,8 @@
     const palLabel =
       pal === 'host'
         ? ui.optHost || (isZh() ? '跟随主题' : 'Host')
+        : pal === 'portal'
+        ? ui.optPortal || (isZh() ? 'C-137 传送门' : 'C-137 Portal')
         : pal === 'warm'
         ? ui.optWarm || (isZh() ? 'Alabaster 暖岩' : 'Alabaster')
         : ui.optObsidian || (isZh() ? 'Obsidian 深空' : 'Obsidian');

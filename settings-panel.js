@@ -45,9 +45,9 @@
   const S_F = O.freeze(mkSp([true, false], false));
 
   const PRISM_SETTINGS_SCHEMA = O.freeze({
-    palette: mkSp(['obsidian', 'host', 'warm'], null, { claude: 'warm' }),
+    palette: mkSp(['obsidian', 'host', 'warm', 'portal'], null, { claude: 'warm' }),
     lightPreset: mkSp(['crystal', 'alabaster']),
-    accentTone: mkSp(['follow', 'cobalt', 'iris', 'amber', 'mono']),
+    accentTone: mkSp(['follow', 'cobalt', 'iris', 'amber', 'mono', 'portal']),
     cornerStyle: mkSp(['sharp', 'balanced', 'soft'], 'balanced'),
     ambientIntensity: mkSp(['0', '35', '70', '100'], '100'),
     motionLevel: mkSp(['off', 'subtle', 'standard', 'ultra'], 'ultra'),
@@ -64,7 +64,7 @@
     contextMenu: S_T,
     codeFont: mkSp(['default', 'jetbrains', 'cascadia', 'sfmono']),
     codeLigatures: S_F,
-    mascot: mkSp(['crab', 'minis', 'off'], null, { dual: 'crab' }),
+    mascot: mkSp(['crab', 'minis', 'rickmorty', 'off'], null, { dual: 'crab' }),
     sidebarRestyle: S_T,
     sidebarCompact: S_F,
     sidebarNavFold: mkSp(['off', 'on']),
@@ -82,6 +82,7 @@
   });
 
   const SCENE_PRESETS = O.freeze({
+    c137: O.freeze({ palette: 'portal', accentTone: 'portal', motionLevel: 'ultra', targetFps: '180', homeRipple: true, mascot: 'rickmorty', sidebarCompact: false, smoothCaret: true, ambientIntensity: '100' }),
     ultra: O.freeze({ motionLevel: 'ultra', targetFps: '180', homeRipple: true, mascot: 'crab', sidebarCompact: false, smoothCaret: true, ambientIntensity: '100' }),
     focus: O.freeze({ motionLevel: 'subtle', targetFps: '120', homeRipple: false, mascot: 'off', sidebarCompact: true, smoothCaret: true, ambientIntensity: '35' }),
     eco: O.freeze({ motionLevel: 'off', targetFps: '60', homeRipple: false, mascot: 'off', sidebarCompact: false, smoothCaret: false, ambientIntensity: '0' }),
@@ -257,10 +258,10 @@
   };
 
   const mascotLabels = (lang, ui) => {
-    if (lang === 'zh-TW' || lang === 'yue') return ['雙寵', '雙寵+三蟹', ui.offLabel || '關閉'];
-    if (lang === 'ja') return ['ペア', 'ペア+ミニ蟹', ui.offLabel || 'オフ'];
-    if (lang === 'en') return ['Dual', 'Dual+Crabs', ui.offLabel || 'Off'];
-    return ['双宠', '双宠+三蟹', ui.offLabel || '关闭'];
+    if (lang === 'zh-TW' || lang === 'yue') return ['雙寵', '雙寵+三蟹', 'Rick & Morty', ui.offLabel || '關閉'];
+    if (lang === 'ja') return ['ペア', 'ペア+ミニ蟹', 'Rick & Morty', ui.offLabel || 'オフ'];
+    if (lang === 'en') return ['Dual', 'Dual+Crabs', 'Rick & Morty', ui.offLabel || 'Off'];
+    return ['双宠', '双宠+三蟹', 'Rick & Morty', ui.offLabel || '关闭'];
   };
 
   const mountOrSyncSettingsSection = (ctx) => {
@@ -671,7 +672,7 @@
             ]
           ).map((o) => [o.id, o.label]);
 
-          const [mDual, mMinis, mOff] = mascotLabels(lang, ui);
+          const [mDual, mMinis, mRm, mOff] = mascotLabels(lang, ui);
           const U = (k, d = '') => ui[k] || d;
           const onOff = [[true, U('onLabel', 'On')], [false, U('offLabel', 'Off')]];
           const autoOnOff = [['auto', U('optAutoCoexist', 'Auto')], ['on', U('onLabel', 'On')], ['off', U('offLabel', 'Off')]];
@@ -682,9 +683,9 @@
 
           const rowDefs = {};
           for (const r of [
-            RS('palette', [['host', U('optHost')], ['warm', warmLbl], ['obsidian', U('optObsidian')]]),
+            RS('palette', [['host', U('optHost')], ['warm', warmLbl], ['obsidian', U('optObsidian')], ['portal', U('optPortal', 'C-137 传送门')]]),
             RS('lightPreset', [['crystal', U('optLightCrystal')], ['alabaster', U('optLightAlabaster')]]),
-            RS('accentTone', [['follow', U('optToneFollow')], ['cobalt', U('optToneCobalt')], ['iris', U('optToneIris')], ['amber', U('optToneAmber')], ['mono', U('optToneMono')]]),
+            RS('accentTone', [['follow', U('optToneFollow')], ['portal', U('optTonePortal', '传送液绿')], ['cobalt', U('optToneCobalt')], ['iris', U('optToneIris')], ['amber', U('optToneAmber')], ['mono', U('optToneMono')]]),
             RS('cornerStyle', [['sharp', U('optCornerSharp')], ['balanced', U('optCornerBalanced')], ['soft', U('optCornerSoft')]]),
             RS('ambientIntensity', [['0', U('optAmb0', '0%')], ['35', U('optAmb35', '35%')], ['70', U('optAmb70', '70%')], ['100', U('optAmb100', '100%')]]),
             RS('motionLevel', [['off', U('optMotionOff')], ['subtle', U('optMotionSubtle')], ['standard', U('optMotionStandard')], ['ultra', U('optMotionUltra')]]),
@@ -701,7 +702,7 @@
             R('contextMenu', 'rowContextMenuTitle', 'rowContextMenuDesc', onOff),
             RS('codeFont', [['default', U('optFontDefault')], ['jetbrains', 'JetBrains Mono'], ['cascadia', 'Cascadia Code'], ['sfmono', U('optFontSfmono', 'SF Mono')]]),
             RS('codeLigatures', onOff),
-            RS('mascot', [['crab', mDual], ['minis', mMinis], ['off', mOff]]),
+            RS('mascot', [['rickmorty', mRm], ['crab', mDual], ['minis', mMinis], ['off', mOff]]),
             RS('sidebarRestyle', onOff, 'Sidebar'),
             RS('sidebarCompact', onOff),
             R('sidebarNavFold', 'setSidebarNavFoldLabel', 'setSidebarNavFoldDesc', [['off', U('optSidebarNavFoldOff', 'Show All')], ['on', U('optSidebarNavFoldOn', 'Fold Extra')]]),
@@ -817,7 +818,7 @@
           const topDeck = mkEl('div', 'ag-cs-settings-topdeck');
           sa(topDeck, 'data-ag-cs-topdeck', '1');
           const presetPills = mkEl('div', 'ag-cs-preset-pills');
-          for (const [pid, plbl] of [['ultra', U('presetUltra', 'Full Optical')], ['focus', U('presetFocus', 'Deep Focus')], ['eco', U('presetEco', 'Silent Eco')]]) {
+          for (const [pid, plbl] of [['c137', U('presetC137', 'C-137 传送门')], ['ultra', U('presetUltra', 'Full Optical')], ['focus', U('presetFocus', 'Deep Focus')], ['eco', U('presetEco', 'Silent Eco')]]) {
             const pb = mkB('ag-cs-preset-btn', plbl, 'data-ag-cs-preset', pid);
             onClk(pb, () => {
               applyBatch({ ...SCENE_PRESETS[pid] });

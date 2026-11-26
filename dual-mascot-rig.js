@@ -132,11 +132,202 @@
     iris: ['221,214,254', '165,138,248', '91,33,182', '139,92,246'],
     amber: ['253,230,138', '242,184,75', '180,83,9', '245,158,11'],
     mono: ['236,242,248', '148,163,184', '51,65,85', '100,116,139'],
+    portal: ['183,255,74', '57,255,20', '20,158,59', '2,132,199'],
   };
 
   const F = (rows, ox = 0, oy = 0, extra = null) =>
     extra ? { rows, ox, oy, ...extra } : { rows, ox, oy };
   const rep = (s, n) => Array(n).fill(s);
+
+  // ── Rick & Morty · Dimension C-137 Full Pixel Cast (16x10+ grid, zero external assets) ──
+  const RM_CHROMA_HEX = ['#39FF14', '#B7FF4A', '#7CE8FF', '#F7D147', '#9B59B6'];
+  const RM_PALETTES = {
+    rick: {
+      ...SHARED_PROP_PALETTE,
+      H: '#9ADCEB',
+      h: '#69ACC0',
+      S: '#EED0B4',
+      s: '#D0AE8E',
+      W: '#F3F7F5',
+      w: '#C5D2CD',
+      C: '#74DFD8',
+      P: '#6B5B4A',
+      B: '#181C22',
+      e: '#FFFFFF',
+      g: '#39FF14',
+      G: '#C8FF5E',
+      d: '#0B7D38',
+      M: '#9CA7B5',
+      k: '#181C22',
+      '#': '#39FF14',
+    },
+    morty: {
+      ...SHARED_PROP_PALETTE,
+      H: '#845432',
+      h: '#5D391F',
+      S: '#F5D0A8',
+      s: '#D6AC82',
+      Y: '#F7D23B',
+      y: '#D5AE20',
+      J: '#3A68B0',
+      j: '#26487D',
+      W: '#F4F7FA',
+      B: '#181A1E',
+      e: '#FFFFFF',
+      c: '#7CE8FF',
+      g: '#39FF14',
+      G: '#C8FF5E',
+      d: '#0B7D38',
+      '#': '#F7D23B',
+    },
+    // Mini 1: Pickle Rick
+    cowboy: {
+      '#': '#47A83A',
+      s: '#296E21',
+      L: '#82E364',
+      H: '#9ADCEB',
+      e: '#FFFFFF',
+      o: '#181A1E',
+      g: '#39FF14',
+      G: '#D4FF66',
+      h: 'rgba(12, 24, 14, 0.22)',
+    },
+    // Mini 2: Mr. Meeseeks
+    shades: {
+      '#': '#55C4F0',
+      s: '#2E91BA',
+      O: '#F48C28',
+      e: '#FFFFFF',
+      o: '#181A1E',
+      G: '#D4FF66',
+      w: '#FFFFFF',
+      h: 'rgba(12, 24, 14, 0.22)',
+    },
+    // Mini 3: Butter Bot
+    wizard: {
+      '#': '#B4C0CC',
+      s: '#728091',
+      d: '#3E4856',
+      g: '#39FF14',
+      G: '#C8FF5E',
+      Y: '#F7D23B',
+      y: '#D9A81E',
+      o: '#181A1E',
+      h: 'rgba(12, 24, 14, 0.22)',
+    },
+  };
+
+  const RM_PORTAL_VORTEX = [
+    F(['.dGg.', 'dG#Gd', 'g#G#g', 'dGgGd', '.dgd.'], 13, 2, { rigid: true }),
+    F(['.gGd.', 'G#g#G', 'dGgGd', 'G#d#G', '.dGg.'], 13, 2, { rigid: true }),
+    F(['.dgg.', 'gGdGg', 'G#d#G', 'gG#Gg', '.gGd.'], 13, 2, { rigid: true }),
+    F(['.Gdg.', 'dG#Gd', 'g#g#g', 'dGdGd', '.dGg.'], 13, 2, { rigid: true }),
+  ];
+
+  const _RH = ['....H..H..H.....', '..H.HHHHHHHH.H..', '...HHHHHHHHHH...', '...HhhhhhhhhH...'];
+  const _RF = '....SeBSeBSe....';
+  const _RC = '....wWWCCWWw....';
+  const _RP = '....wWPPPPWw....';
+  const _RL = '.....PB..BP.....';
+  const _MH = ['................', '.....HHHHHH.....', '....HHHHHHHH....', '....HSSSSSSH....'];
+  const _MJ = '.....JJJJJJ.....';
+  const _ML = '.....JW..WJ.....';
+  const RM_RICK_FRAMES = {
+    stand: F([..._RH, _RF, '....SSSSSSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
+    drool: F([..._RH, _RF, '....SSSSgSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
+    walkA: F([..._RH, _RF, '....SSSSSSSS....', '...SWWWCCWWw....', '....wWWCCWWWS...', _RP, '....PB....BP....']),
+    walkB: F([..._RH, _RF, '....SSSSgSSS....', '....wWWCCWWWS...', '...SWWWCCWWw....', _RP, '......PBBP......']),
+    portalGunA: F([..._RH, _RF, '....SSSSgSSS....', '....wWWCCWWWSg..', '...SWWWCCWWMMG..', _RP, _RL]),
+    portalGunB: F([..._RH, _RF, '....SSSSgSSS....', '....wWWCCWWWSG..', '...SWWWCCWWMMgG.', _RP, _RL]),
+    flask: F([..._RH, '....ShBShBSh....', '....SSSMMSSS....', '....wWWSMWWw....', '...SWWWCCWWw....', _RP, _RL]),
+    happy: F(['..H.H..H..H.H...', _RH[2], _RH[2], _RH[3], '..S.SeBSeBSe.S..', '...SWSSgSSWS....', _RC, _RC, _RP, '....PB....BP....']),
+    blink: F([..._RH, '....SssSSssS....', '....SSSSSSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
+    squash: F(['................', '................', '..H.H.HHHH.H.H..', '..HHHHHHHHHHHH..', _RH[3], '...SSeBSeBSeS...', '...SWWWCCWWWS...', '...wWWWCCWWWw...', '...wWWPPPPWWw...', '....PBB..BBP....']),
+    peek: F([..._RH, _RF, '....SSSSgSSS....', '...SWWWCCWWWS...', '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', _RH[0], _RH[1], _RH[3], '...SSssSSssSS...', '...wWWWCCWWWw...', '..wWWWWCCWWWWw..', '...wWWPPPPWWw...', '................']),
+  };
+
+  const RM_MORTY_FRAMES = {
+    stand: F([..._MH, _RF, '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+    walkA: F([..._MH, _RF, '....SSSsSSSS....', '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, '....JW....WJ....']),
+    walkB: F([..._MH, _RF, '....SSSsSSSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, '......JWWJ......']),
+    panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], '...SSeBSeBSeS...', '....SSSBSSSS....', '...yYYYYYYYYy...', '....YYYYYYYY....', _MJ, _ML]),
+    panicB: F(['................', '.....HHHHHHc....', _MH[2], '...SHSSSSSSHS...', _RF, '....SSSBSSSS....', '....yYYYYYYy....', '....YYYYYYYY....', _MJ, '....JW....WJ....']),
+    happy: F([_MH[1], _MH[2], '...SHSSSSSSHS...', _RF, '....SSsSSsSS....', '...yYYYYYYYYy...', '....yYYYYYYy....', _MJ, '....JW....WJ....', '................']),
+    blink: F([..._MH, '....SssSSssS....', '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+    squash: F(['................', '................', _MH[2], '...HHHHHHHHHH...', '...HSeBSeBSeH...', '...SSSBSSSSSS...', '...SYYYYYYYYS...', '...yYYYYYYYYy...', '....JJJJJJJJ....', '....JWW..WWJ....']),
+    peek: F([..._MH, _RF, '....SSSsSSSS....', '...SYYYYYYYYS...', '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', '................', _MH[1], _MH[2], '....SssSSssS....', '...yYYYYYYYYy...', '..yYYYYYYYYYYy..', '....JJJJJJJJ....', '................']),
+  };
+
+  const _PR = ['......####......', '.....#L###s.....', '.....HHHHHH.....', '.....#eo#eo.....', '.....##oo##.....', '.....#L###s.....', '.....####Ls.....', '.....s####s.....'];
+  const _MS = ['.......OO.......', '.....######.....', '....########....', '....#eo##eo#....', '....###oo###....', '...s########s...', '....########....', '.....######.....'];
+  const _BB = ['................', '.....######.....', '....##dGgd##....', '....##dgGd##....', '.....######.....', '.......ss.......', '.....######.....', '....s######s....', '....dddddddd....'];
+  const RM_MINI_SPRITES = {
+    cowboy: F([..._PR, '......#..#......', '......s..s......']),
+    shades: F([..._MS, '.....##..##.....', '.....ss..ss.....']),
+    wizard: F([..._BB, '....d.d..d.d....']),
+  };
+  const RM_MINI_ANIM_FRAMES = {
+    cowboy: {
+      walkB: F([..._PR, '.....#....#.....', '.....s....s.....']),
+      trick: F([..._PR.slice(0, 4), '.....#oooo#.....', '.....#L###sgGG..', _PR[6], _PR[7], '......#..#......', '.....s....s.....']),
+    },
+    shades: {
+      walkB: F([..._MS.slice(0, 5), '....########....', '...s########s...', _MS[7], '....##....##....', '....ss....ss....']),
+      trick: F(['..G....OO....G..', _MS[1], '..s.########.s..', '...##eo##eo##...', '....##oooo##....', _MS[6], _MS[7], _MS[7], '....##....##....', '................']),
+    },
+    wizard: {
+      walkB: F([_BB[0], _BB[1], _BB[3], _BB[2], ..._BB.slice(4), '.....d.dd.d.....']),
+      trick: F(['...........YY...', '.....#####YYY...', '....##dGgd#yy...', _BB[3], '.....######s....', ..._BB.slice(5), '....d.d..d.d....']),
+    },
+  };
+
+  function buildRickMortyLayers(actorId, poseKey, tickIdx, opts = {}) {
+    const isRick = actorId === 'clawd';
+    const bank = isRick ? RM_RICK_FRAMES : RM_MORTY_FRAMES;
+    const shadow = opts.noShadow ? null : CLAWD_PARTS.shadow.w12;
+    const extraSym = opts.sym ? SYMS[opts.sym] : null;
+    const phase2 = tickIdx % 2;
+    const phase4 = tickIdx % 4;
+    const blink = opts.blinkStage === 'closed' || opts.blinkStage === 'half';
+
+    let sprite = bank.stand;
+    let portal = null;
+    const p = String(poseKey || 'idle');
+
+    if (p === 'peek') {
+      sprite = bank.peek;
+    } else if (p === 'squash' || p === 'flat') {
+      sprite = bank.squash;
+    } else if (p === 'sleep' || p === 'doze') {
+      sprite = bank.sleep;
+    } else if (p === 'walk' || p === 'run' || p === 'patrol') {
+      sprite = phase2 === 0 ? bank.walkA : bank.walkB;
+    } else if (p === 'happy' || p === 'celebrate' || p === 'jump' || p === 'wave' || p === 'dance') {
+      sprite = bank.happy;
+      if (isRick) portal = RM_PORTAL_VORTEX[phase4];
+    } else if (p === 'think' || p === 'code' || p === 'type' || p === 'typing' || p === 'work' || p === 'search' || p === 'readAlong' || p === 'laser' || p === 'magic') {
+      if (isRick) {
+        sprite = phase2 === 0 ? bank.portalGunA : bank.portalGunB;
+        portal = RM_PORTAL_VORTEX[phase4];
+      } else {
+        sprite = phase2 === 0 ? bank.panicA : bank.panicB;
+      }
+    } else if (p === 'coffee' || p === 'sip' || p === 'gaze' || p === 'sulk') {
+      sprite = isRick ? bank.flask : (phase2 === 0 ? bank.panicA : bank.stand);
+    } else {
+      if (blink) sprite = bank.blink;
+      else if (isRick && tickIdx % 8 >= 5) sprite = bank.drool;
+      else sprite = bank.stand;
+      if (isRick && opts.crystal) portal = RM_PORTAL_VORTEX[phase4];
+    }
+
+    if (opts.breath && p === 'idle') {
+      sprite = shiftFrame(sprite, 0, 1);
+    }
+    return [shadow, portal, sprite, extraSym].filter(Boolean);
+  }
 
   function mirrorFrame(fr, partW) {
     const w = Math.max(...fr.rows.map((r) => r.length));
@@ -1562,6 +1753,7 @@
     let leapOffsetY = Number(options.leapOffsetY || 0);
     let popoverRightWidth = Number(options.popoverRightWidth || 0);
     let miniPileEnabled = Boolean(options.miniPileEnabled);
+    let mascotTheme = options.mascotTheme === 'rickmorty' ? 'rickmorty' : 'default';
     let orchestrator = Boolean(options.orchestrator);
     let prismaticCoat = readChromaSaved();
     const sharedSessionGates =
@@ -2285,7 +2477,7 @@
           vy: Math.sin(ang) * spd - (gentle ? 0.8 : 1.1),
           life: 0,
           maxLife: gentle ? 6 : 11,
-          color: CHROMA_HEX[i % CHROMA_HEX.length],
+          color: (mascotTheme === 'rickmorty' ? RM_CHROMA_HEX : CHROMA_HEX)[i % CHROMA_HEX.length],
           size: gentle ? 3 : i % 3 === 0 ? 4 : 3,
         });
       }
@@ -2940,29 +3132,38 @@
         const forcedTwitch = ftk >= 0 && ftk < 4 && ftk !== 2 ? a.forceTwitchSide : null;
 
         const crystalActive = id === 'clawd' && orchestrator && !hasRider && !crabRiding();
-        const layers = buildClipLayers(a.kind, effectivePose, localTick, {
-          clipTick: inspectState ? inspectState.tick : Math.max(0, tickIdx - a.clipStartTick),
-          sym,
-          blinkStage: inspectState ? null : fx.blinkStage,
-          breath: inspectState ? false : fx.breath,
-          earTwitch: inspectState ? null : forcedTwitch || fx.earTwitch,
-          clawSnap: inspectState ? null : fx.clawSnap,
-          clipParam: a.clipParam,
-          reduced: reducedMotion,
-          crystal: crystalActive,
-          crystalBob: !reducedMotion && Math.floor(tickIdx / 6) % 2 === 1,
-          eyeScan: inspectState ? 0 : a.eyeScan || fx.glance,
-          noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || yieldMode === 'peek',
-          dir: a.faceDir || (a.vx < 0 || a.patrolDir < 0 ? 'left' : 'right'),
-        });
+        const isRmTheme = mascotTheme === 'rickmorty';
+        const layers = isRmTheme
+          ? buildRickMortyLayers(id, effectivePose, localTick, {
+              sym,
+              blinkStage: inspectState ? null : fx.blinkStage,
+              breath: inspectState ? false : fx.breath,
+              crystal: crystalActive,
+              noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || yieldMode === 'peek',
+            })
+          : buildClipLayers(a.kind, effectivePose, localTick, {
+              clipTick: inspectState ? inspectState.tick : Math.max(0, tickIdx - a.clipStartTick),
+              sym,
+              blinkStage: inspectState ? null : fx.blinkStage,
+              breath: inspectState ? false : fx.breath,
+              earTwitch: inspectState ? null : forcedTwitch || fx.earTwitch,
+              clawSnap: inspectState ? null : fx.clawSnap,
+              clipParam: a.clipParam,
+              reduced: reducedMotion,
+              crystal: crystalActive,
+              crystalBob: !reducedMotion && Math.floor(tickIdx / 6) % 2 === 1,
+              eyeScan: inspectState ? 0 : a.eyeScan || fx.glance,
+              noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || yieldMode === 'peek',
+              dir: a.faceDir || (a.vx < 0 || a.patrolDir < 0 ? 'left' : 'right'),
+            });
 
         const isChromaCat = id === 'cat' && prismaticCoat;
         const phaseBucket = isChromaCat ? Math.round(chromaPhase * 12) : 0;
         const earSparkPhase = isChromaCat ? Math.floor(tickIdx / 2) % 10 : -1;
         if (
-          isChromaCat &&
           !reducedMotion &&
-          (a.dragging || a.leap || a.y < -3 || (st && st.lift) || (effectivePose === 'walk' && now < a.overrideUntil))
+          ((isChromaCat && (a.dragging || a.leap || a.y < -3 || (st && st.lift) || (effectivePose === 'walk' && now < a.overrideUntil))) ||
+            (isRmTheme && id === 'clawd' && (streaming || a.leap || a.dragging) && tickIdx % 4 === 0))
         ) {
           spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 6, 1, true);
         }
@@ -2977,7 +3178,7 @@
           bLv = Math.round(rim.s * Math.max(0, 1 - Math.abs(dx) / 240) * Math.max(0, 1 - Math.abs(fy) / 48) * 12);
           if (bLv > 0) bDir = Math.max(-2, Math.min(2, Math.round(-dx / 55)));
         }
-        const tintState = `${a.kind}:${crystalActive ? 1 : 0}:${rulerOn ? 1 : 0}:${isChromaCat ? `p${phaseBucket}_${earSparkPhase}` : '0'}${bLv ? `:r${bLv}_${bDir}_${rim.t}_${rim.d ? 1 : 0}` : ''}`;
+        const tintState = `${a.kind}:${mascotTheme}:${crystalActive ? 1 : 0}:${rulerOn ? 1 : 0}:${isChromaCat ? `p${phaseBucket}_${earSparkPhase}` : '0'}${bLv ? `:r${bLv}_${bDir}_${rim.t}_${rim.d ? 1 : 0}` : ''}`;
         const snappedTy = Math.round(Number(nodOffset || 0) / PX) * PX;
         const frameIdx = computeLayersFrameIdx(layers);
         const rc = a.lastRender;
@@ -3061,7 +3262,8 @@
                   c2.restore();
                 }
               : null;
-          renderPixelLayers(a.canvas, dpr, OX, OY, PX, PALETTES[a.kind], layers, {
+          const activePal = isRmTheme ? (id === 'clawd' ? RM_PALETTES.rick : RM_PALETTES.morty) : PALETTES[a.kind];
+          renderPixelLayers(a.canvas, dpr, OX, OY, PX, activePal, layers, {
             ctx: a._ctx,
             mirror: flip,
             tyPx: snappedTy,
@@ -3099,7 +3301,9 @@
         }
         syncAllStackedFollowers();
         miniCrabs.forEach((mc, idx) => {
-          const anim = MINI_ANIM_FRAMES[mc.id];
+          const isRmMini = mascotTheme === 'rickmorty';
+          const miniBaseSprites = isRmMini ? RM_MINI_SPRITES : MINI_SPRITES;
+          const anim = (isRmMini ? RM_MINI_ANIM_FRAMES : MINI_ANIM_FRAMES)[mc.id];
           const moving = !reducedMotion && !dozing;
 
           // 自动搭便车超时后轻巧侧跳落地
@@ -3144,20 +3348,20 @@
           let sprite = mc.dragging
             ? tickIdx % 2 === 0
               ? anim.walkB
-              : MINI_SPRITES[mc.id]
+              : miniBaseSprites[mc.id]
             : mc.leap
               ? anim.trick
               : mc.stackedOn
                 ? cycle >= 20
                   ? anim.trick
-                  : MINI_SPRITES[mc.id]
+                  : miniBaseSprites[mc.id]
                 : inBump
                   ? anim.trick
                   : isTrick && !inPassHop
                     ? anim.trick
                     : moving && tickIdx % 4 >= 2
                       ? anim.walkB
-                      : MINI_SPRITES[mc.id];
+                      : miniBaseSprites[mc.id];
           if (tickIdx >= mc.nextBlink) {
             mc.blinkAt = tickIdx;
             mc.nextBlink = tickIdx + ticksIn(2600, 6500);
@@ -3219,10 +3423,10 @@
 
           const depth = mc.stackedOn ? getStackDepth(mc.id) : 0;
           const mz = mc.dragging ? '39' : depth > 0 ? String(25 + depth * 2) : '25';
-          const mKey = `${computeLayersFrameIdx([targetSprite])}|${targetMirror ? 1 : 0}|${targetTy}|${mc.canvas.width}`;
+          const mKey = `${mascotTheme}|${computeLayersFrameIdx([targetSprite])}|${targetMirror ? 1 : 0}|${targetTy}|${mc.canvas.width}`;
           if (mc.lastFrameKey !== mKey) {
             mc.lastFrameKey = mKey;
-            renderPixelLayers(mc.canvas, dpr, 2, 5, 2, PALETTES[mc.id], [targetSprite], {
+            renderPixelLayers(mc.canvas, dpr, 2, 5, 2, (isRmMini ? RM_PALETTES : PALETTES)[mc.id], [targetSprite], {
               ctx: mc._ctx,
               mirror: targetMirror,
               tyPx: targetTy,
@@ -4943,6 +5147,7 @@
         const prevYield = yieldMode;
         const prevLeapOffset = leapOffsetY;
         const prevMiniPile = miniPileEnabled;
+        const prevMascotTheme = mascotTheme;
         const prevOrch = orchestrator;
         const prevReduced = reducedMotion;
 
@@ -4954,6 +5159,7 @@
         if (next.leapOffsetY !== undefined) leapOffsetY = Number(next.leapOffsetY || 0);
         if (next.popoverRightWidth !== undefined) popoverRightWidth = Number(next.popoverRightWidth || 0);
         if (next.miniPileEnabled !== undefined) miniPileEnabled = Boolean(next.miniPileEnabled);
+        if (next.mascotTheme !== undefined) mascotTheme = next.mascotTheme === 'rickmorty' ? 'rickmorty' : 'default';
         if (next.orchestrator !== undefined) orchestrator = Boolean(next.orchestrator);
         if (next.reducedMotion !== undefined) {
           reducedMotion = Boolean(next.reducedMotion);
@@ -4970,6 +5176,7 @@
           leapOffsetY !== prevLeapOffset ||
           popoverRightWidth !== prevRight ||
           miniPileEnabled !== prevMiniPile ||
+          mascotTheme !== prevMascotTheme ||
           orchestrator !== prevOrch ||
           reducedMotion !== prevReduced;
 

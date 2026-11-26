@@ -47,10 +47,11 @@
         (typeof getAccentTone === 'function' ? getAccentTone() : null) ||
         html?.getAttribute?.('data-ag-cs-accent') ||
         'follow';
-      if (rawTone === 'mono' || rawTone === 'cobalt' || rawTone === 'iris' || rawTone === 'amber') {
+      if (rawTone === 'mono' || rawTone === 'cobalt' || rawTone === 'iris' || rawTone === 'amber' || rawTone === 'portal') {
         return rawTone;
       }
       const pal = html?.getAttribute?.('data-ag-cs-palette') || 'obsidian';
+      if (pal === 'portal') return 'portal';
       if (pal === 'warm' || pal === 'claude') return 'warm';
       if (!dark && pal === 'obsidian' && html?.getAttribute?.('data-ag-cs-light-preset') === 'alabaster') return 'warm';
       return 'default';
@@ -61,7 +62,9 @@
       const dark = isDarkTheme();
       const spec = resolveSpectrumMode(dark);
       const defaultWaveLight =
-        spec === 'mono'
+        spec === 'portal'
+          ? [20, 158, 59]
+          : spec === 'mono'
           ? [51, 65, 85]
           : spec === 'iris'
           ? [124, 58, 237]

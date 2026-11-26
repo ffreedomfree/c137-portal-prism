@@ -516,8 +516,13 @@
       }
       const lang = getLang();
       const name = getDisplayName();
-      const gMap = { 'zh-CN': '接下来做什么', 'zh-TW': '接下來做什麼', yue: '跟住想做啲咩', ja: '次は何をしますか' };
-      const target = gMap[lang] ? gMap[lang] + (name ? (lang === 'ja' ? '、' : '，') + name : '') + '？' : "What's up next" + (name ? ', ' + name : '') + '?';
+      const isPortal = getDoc()?.documentElement?.getAttribute?.('data-ag-cs-palette') === 'portal';
+      const gMap = isPortal
+        ? { 'zh-CN': 'Dimension C-137 · 开启哪条时间线', 'zh-TW': 'Dimension C-137 · 開啟哪條時間線', yue: 'Dimension C-137 · 開邊條時間線', ja: 'Dimension C-137 · どの次元へ行く' }
+        : { 'zh-CN': '接下来做什么', 'zh-TW': '接下來做什麼', yue: '跟住想做啲咩', ja: '次は何をしますか' };
+      const target = gMap[lang]
+        ? gMap[lang] + (name ? (lang === 'ja' ? '、' : '，') + name : '') + '？'
+        : (isPortal ? 'Dimension C-137 · Wubba Lubba Dub-Dub' : "What's up next") + (name ? ', ' + name : '') + (isPortal ? '!' : '?');
       setAttrIfChanged(h1, 'data-ag-no-i18n', '');
       if (h1.textContent !== target) {
         const prev = replacedGreetings.get(h1);

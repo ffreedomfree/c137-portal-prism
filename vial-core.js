@@ -534,6 +534,14 @@
         vec3 crit = mix(CRIT_DEEP, CRIT_SYS, smoothstep(0.0, 0.36, h));
         crit = mix(crit, CRIT_CONV, smoothstep(0.30, 0.76, h));
         crit = mix(crit, CRIT_TOOL, smoothstep(0.68, 1.00, h));
+        if (u_accent > 3.5) {
+          vec3 portalCrit = mix(vec3(0.280, 0.045, 0.360), vec3(0.760, 0.145, 0.860), smoothstep(0.0, 0.48, h));
+          portalCrit = mix(portalCrit, vec3(1.000, 0.280, 0.560), smoothstep(0.45, 1.00, h));
+          vec3 portalSea = mix(vec3(0.024, 0.175, 0.068), vec3(0.070, 0.620, 0.210), smoothstep(0.0, 0.38, h));
+          portalSea = mix(portalSea, vec3(0.224, 0.960, 0.140), smoothstep(0.32, 0.76, h));
+          portalSea = mix(portalSea, vec3(0.800, 1.000, 0.360), smoothstep(0.68, 1.00, h));
+          return mix(portalSea, portalCrit, u_critical);
+        }
         if (u_accent > 2.5) {
           vec3 monoSea = mix(vec3(0.110, 0.115, 0.128), vec3(0.310, 0.320, 0.345), smoothstep(0.0, 0.40, h));
           monoSea = mix(monoSea, vec3(0.580, 0.595, 0.625), smoothstep(0.34, 0.78, h));
@@ -563,6 +571,11 @@
       vec3 dayCrit = mix(DAY_VIOLET * 0.86, DAY_VIOLET, smoothstep(0.0, 0.34, h));
       dayCrit = mix(dayCrit, DAY_AMBER_RED, smoothstep(0.28, 0.80, h));
       dayCrit = mix(dayCrit, vec3(0.960, 0.560, 0.065), smoothstep(0.76, 1.00, h));
+      if (u_accent > 3.5) {
+        vec3 dayPortal = mix(vec3(0.043, 0.440, 0.180), vec3(0.082, 0.680, 0.255), smoothstep(0.0, 0.48, h));
+        dayPortal = mix(dayPortal, vec3(0.320, 0.860, 0.200), smoothstep(0.44, 1.00, h));
+        return mix(dayPortal, dayCrit, u_critical);
+      }
       if (u_accent > 2.5) {
         vec3 dayMono = mix(vec3(0.153, 0.153, 0.165), vec3(0.322, 0.322, 0.357), smoothstep(0.0, 0.50, h));
         dayMono = mix(dayMono, vec3(0.455, 0.455, 0.490), smoothstep(0.45, 1.00, h));
@@ -689,15 +702,22 @@
 
         vec3 ionBody;
         if (u_dark > 0.5) {
-          vec3 darkEdgeTint = mix(ION_DEEP * 0.84, CRIT_DEEP, u_critical);
+          vec3 baseEdge = u_accent > 3.5 ? vec3(0.018, 0.135, 0.052) : ION_DEEP * 0.84;
+          vec3 darkEdgeTint = mix(baseEdge, CRIT_DEEP, u_critical);
           vec3 deepBody = mix(darkEdgeTint, ionBase, 0.28 + 0.66 * nz);
-          ionBody = deepBody * (0.72 + 0.26 * nz) * (0.88 + 0.18 * field);
+          float portalBoost = u_accent > 3.5 ? (0.94 + 0.28 * field) : (0.88 + 0.18 * field);
+          ionBody = deepBody * (0.72 + 0.26 * nz) * portalBoost;
           float horizonCrown = exp(-depthPx / 7.5) * (0.35 + 0.65 * nz);
-          ionBody += surfTint * horizonCrown * 0.15;
+          ionBody += surfTint * horizonCrown * (u_accent > 3.5 ? 0.24 : 0.15);
+          if (u_accent > 3.5) {
+            float swirl = 0.5 + 0.5 * sin(dx * 0.26 + px.y * 0.11 - u_time * 3.1 + plasma * 4.5);
+            ionBody += vec3(0.18, 0.72, 0.14) * swirl * nz * (1.0 - u_critical) * 0.18;
+          }
           float subRim = smoothstep(2.4, 0.35, distIn) * smoothstep(-0.2, 0.5, distIn);
-          ionBody = mix(ionBody, mix(surfTint, ION_HAZE, 0.30), subRim * 0.38);
+          vec3 hazeCol = u_accent > 3.5 ? vec3(0.76, 1.00, 0.58) : ION_HAZE;
+          ionBody = mix(ionBody, mix(surfTint, hazeCol, 0.30), subRim * 0.38);
           float botScatter = exp(-pow(dx / 11.0, 2.0) - pow((px.y - (FLOOR_IN - 3.0)) / 3.6, 2.0));
-          ionBody += mix(ION_CONV, CRIT_CONV, u_critical) * botScatter * 0.16;
+          ionBody += mix(u_accent > 3.5 ? vec3(0.22, 0.96, 0.16) : ION_CONV, CRIT_CONV, u_critical) * botScatter * 0.18;
         } else {
           // 白昼饱满蓝宝石圆柱体积折射：边缘深邃皇家蓝，中心通透晴空蔚蓝，绝不泛白寡淡
           vec3 lightEdge = mix(DAY_ROYAL * 0.72, DAY_VIOLET * 0.68, u_critical);
@@ -863,8 +883,10 @@
       // 1.1px 精密高硼硅/冷晶微棱镜胶囊外轮廓
       float rimMask = smoothstep(1.65, 0.95, distOut) * smoothstep(-0.35, 0.35, distOut);
       float prismGrad = 0.5 + 0.5 * sin(px.y * 0.032 - u_time * 0.40 + dx * 0.04);
-      vec3 darkRimLeft = mix(vec3(0.72, 0.85, 0.98), mix(vec3(0.22, 0.48, 0.92), vec3(0.48, 0.56, 0.92), prismGrad), 0.30);
-      vec3 darkRimRight = vec3(0.20, 0.30, 0.46);
+      vec3 darkRimLeft = u_accent > 3.5
+        ? mix(vec3(0.68, 0.98, 0.72), mix(vec3(0.18, 0.88, 0.34), vec3(0.48, 0.92, 0.98), prismGrad), 0.38)
+        : mix(vec3(0.72, 0.85, 0.98), mix(vec3(0.22, 0.48, 0.92), vec3(0.48, 0.56, 0.92), prismGrad), 0.30);
+      vec3 darkRimRight = u_accent > 3.5 ? vec3(0.12, 0.38, 0.22) : vec3(0.20, 0.30, 0.46);
       vec3 lightRim = mix(DAY_RIM_REF, vec3(0.118, 0.161, 0.231), 0.52 + 0.25 * smoothstep(-0.6, 0.7, uOut));
       vec3 rimCol = u_dark > 0.5
         ? mix(darkRimLeft, darkRimRight, smoothstep(-0.6, 0.7, uOut))
@@ -872,13 +894,17 @@
       layerOver(col, alpha, rimCol, rimMask * mix(0.82, 0.84, u_dark));
 
       // 8. Mono 钛银单色纯化（消除蓝光/彩虹折射残留）+ 动态微米抖动防 8-bit 梯度色带
-      if (u_accent > 2.5 && u_critical < 0.5) {
+      if (u_accent > 2.5 && u_accent < 3.5 && u_critical < 0.5) {
         float monoLum = dot(col, vec3(0.299, 0.587, 0.114));
         col = mix(col, vec3(monoLum * 0.99, monoLum, monoLum * 1.01), 0.94);
       } else if (u_accent > 0.5 && u_dark <= 0.5 && u_critical < 0.5) {
-        // 白昼 iris / amber 模式下同步玻璃侧沿与液面刀锋色相
+        // 白昼 iris / amber / portal 模式下同步玻璃侧沿与液面刀锋色相
         float lum = dot(col, vec3(0.299, 0.587, 0.114));
-        vec3 toneTint = u_accent > 1.5 ? vec3(lum * 1.24, lum * 0.88, lum * 0.52) : vec3(lum * 0.96, lum * 0.78, lum * 1.28);
+        vec3 toneTint = u_accent > 3.5
+          ? vec3(lum * 0.62, lum * 1.24, lum * 0.72)
+          : u_accent > 1.5
+            ? vec3(lum * 1.24, lum * 0.88, lum * 0.52)
+            : vec3(lum * 0.96, lum * 0.78, lum * 1.28);
         col = mix(col, clamp(toneTint, 0.0, 1.0), 0.24 * (1.0 - step(surfBackY, px.y)));
       }
       float n1 = hash12(gl_FragCoord.xy + fract(u_time * 7.0) * 31.0);
@@ -1005,11 +1031,13 @@
       const rawTone = raw.accentTone || docEl?.getAttribute?.('data-ag-cs-accent') || 'follow';
       const rawPal = raw.palette || docEl?.getAttribute?.('data-ag-cs-palette') || 'obsidian';
       const effTone =
-        rawTone === 'iris' || rawTone === 'amber' || rawTone === 'mono' || rawTone === 'cobalt'
+        rawTone === 'iris' || rawTone === 'amber' || rawTone === 'mono' || rawTone === 'cobalt' || rawTone === 'portal'
           ? rawTone
-          : rawPal === 'warm'
-            ? 'amber'
-            : 'cobalt';
+          : rawPal === 'portal'
+            ? 'portal'
+            : rawPal === 'warm'
+              ? 'amber'
+              : 'cobalt';
       return {
         isDark: raw.isDark !== undefined ? Boolean(raw.isDark) : manualDark,
         lightPreset: raw.lightPreset || 'crystal',
@@ -1236,13 +1264,19 @@
 
       const tone = st.accentTone || 'cobalt';
       const activeCols =
-        tone === 'mono'
-          ? isDark ? ['#71717A', '#A1A1AA', '#E4E4E7'] : ['#3F3F46', '#52525B', '#71717A']
-          : tone === 'amber'
-            ? isDark ? ['#B45309', '#D97706', '#FBBF24'] : ['#92400E', '#B45309', '#D97706']
-            : tone === 'iris'
-              ? isDark ? ['#6D28D9', '#8B5CF6', '#C4B5FD'] : ['#5B21B6', '#7C3AED', '#9333EA']
-              : [isDark ? '#2A6EE8' : '#1D4ED8', isDark ? '#3186FF' : '#2563EB', isDark ? '#5CC6FC' : '#0284C7'];
+        tone === 'portal'
+          ? isDark ? ['#15A847', '#39FF14', '#C6FF5C'] : ['#0E7A32', '#149E3B', '#22C55E']
+          : tone === 'mono'
+            ? isDark ? ['#71717A', '#A1A1AA', '#E4E4E7'] : ['#3F3F46', '#52525B', '#71717A']
+            : tone === 'amber'
+              ? isDark ? ['#B45309', '#D97706', '#FBBF24'] : ['#92400E', '#B45309', '#D97706']
+              : tone === 'iris'
+                ? isDark ? ['#6D28D9', '#8B5CF6', '#C4B5FD'] : ['#5B21B6', '#7C3AED', '#9333EA']
+                : [isDark ? '#2A6EE8' : '#1D4ED8', isDark ? '#3186FF' : '#2563EB', isDark ? '#5CC6FC' : '#0284C7'];
+      if (tone === 'portal') {
+        ctx.fillStyle = isDark ? 'rgba(183, 255, 74, 0.85)' : 'rgba(20, 158, 59, 0.88)';
+        ctx.fillText('C-137', tickX + 1.0, TOP_OUT + 4.5);
+      }
       const majorSpecs = [
         { frac: 0.25, label: formatTickTokens(maxTok * 0.25), activeCol: activeCols[0] },
         { frac: 0.5, label: formatTickTokens(maxTok * 0.5), activeCol: activeCols[1] },
@@ -1379,6 +1413,17 @@
             liqGrad.addColorStop(0.0, 'rgba(124, 58, 237, 0.94)');
             liqGrad.addColorStop(0.52, 'rgba(234, 88, 12, 0.93)');
             liqGrad.addColorStop(1.0, 'rgba(245, 158, 11, 0.94)');
+          }
+        } else if (tone === 'portal') {
+          if (isDark) {
+            liqGrad.addColorStop(0.0, 'rgba(6, 46, 18, 0.94)');
+            liqGrad.addColorStop(0.45, 'rgba(20, 168, 63, 0.92)');
+            liqGrad.addColorStop(0.82, 'rgba(57, 255, 20, 0.92)');
+            liqGrad.addColorStop(1.0, 'rgba(204, 255, 92, 0.94)');
+          } else {
+            liqGrad.addColorStop(0.0, 'rgba(11, 112, 46, 0.94)');
+            liqGrad.addColorStop(0.52, 'rgba(20, 158, 59, 0.93)');
+            liqGrad.addColorStop(1.0, 'rgba(74, 222, 128, 0.94)');
           }
         } else if (tone === 'mono') {
           if (isDark) {
@@ -1657,7 +1702,7 @@
         gl.uniform1f(u.tilt, snap.tiltAngle);
         gl.uniform3fv(u.tint, tintVec);
         gl.uniform1f(u.camp, st.camp === 'claude' ? 1.0 : 0.0);
-        const accentNum = st.accentTone === 'mono' ? 3.0 : st.accentTone === 'amber' ? 2.0 : st.accentTone === 'iris' ? 1.0 : 0.0;
+        const accentNum = st.accentTone === 'portal' ? 4.0 : st.accentTone === 'mono' ? 3.0 : st.accentTone === 'amber' ? 2.0 : st.accentTone === 'iris' ? 1.0 : 0.0;
         if (u.accent !== null && u.accent !== undefined) gl.uniform1f(u.accent, accentNum);
         gl.uniform1f(u.critical, st.critical ? 1.0 : 0.0);
         gl.uniform1f(u.pendant, snap.streaming ? snap.pendantSize : 0.0);

@@ -21,6 +21,7 @@
 
   function resolveCrystalAccentCode(raw) {
     const k = String(raw || 'default').trim().toLowerCase();
+    if (k === 'portal' || k === 'c137' || k === 'rickmorty') return 6;
     if (k === 'mono' || k === 'monochrome') return 5;
     if (k === 'amber') return 4;
     if (k === 'iris') return 3;
@@ -36,6 +37,7 @@
     3: ['#6d28d9', '#8b5cf6', '#a58af8', '#ddd6fe'],
     4: ['#b45309', '#d97706', '#f2b84b', '#fde68a'],
     5: ['#94a3b8', '#cbd5e1', '#e2e8f0', '#f8fafc'],
+    6: ['#0b8a3e', '#39ff14', '#c6ff5c', '#7ce8ff'],
   };
 
   /**
@@ -216,6 +218,15 @@ float etchedLockMask(vec2 q, float halfStroke, float aa) {
 // 柯西四色光谱与强调色模式映射（0:四色 1:暖岩 2:钴蓝 3:鸢尾紫 4:琥珀金 5:纯银钛单色）
 vec3 cauchySpectrum(float t, float accent) {
   float u = clamp(t, 0.0, 1.0);
+  if (accent > 5.5) {
+    vec3 p0 = vec3(0.043, 0.541, 0.243);
+    vec3 p1 = vec3(0.224, 1.000, 0.078);
+    vec3 p2 = vec3(0.776, 1.000, 0.361);
+    vec3 p3 = vec3(0.486, 0.910, 1.000);
+    if (u < 0.3333) return mix(p0, p1, u * 3.0);
+    if (u < 0.6666) return mix(p1, p2, (u - 0.3333) * 3.0);
+    return mix(p2, p3, (u - 0.6666) * 3.0);
+  }
   if (accent > 4.5) {
     return mix(vec3(0.760, 0.800, 0.865), vec3(0.975, 0.985, 1.010), u);
   }
@@ -328,7 +339,7 @@ void main() {
   vec3 col = iceRamp(lum, isDark);
   // 中部清透区：随强调色自适应透射底韵（mono 为纯银灰透射，零彩色残留）
   float clearZone = (1.0 - crown) * (1.0 - pav) * smoothstep(0.30, 0.70, lum);
-  vec3 clearTint = u_accent > 4.5
+  vec3 clearTint = (u_accent > 4.5 && u_accent < 5.5)
     ? vec3(0.84, 0.87, 0.92)
     : (u_accent > 0.5 ? mix(vec3(0.82, 0.85, 0.90), cauchySpectrum(0.55, u_accent), 0.55) : vec3(0.72, 0.82, 0.97));
   col = mix(col, clearTint * (0.55 + 0.5 * lum), clearZone * (isDark > 0.5 ? 0.22 : 0.16) * (0.35 + 0.65 * u_ambient));
@@ -346,7 +357,7 @@ void main() {
       float d = (px.x + refrDir.x * 16.0) - cx * cssRes.x - px.y * (0.80 + 0.12 * fk);
       float band = exp(-d * d / 4.5);
       float vfade = 1.0 - smoothstep(0.55, 0.95, abs(yN));
-      vec3 tint = u_accent > 4.5
+      vec3 tint = (u_accent > 4.5 && u_accent < 5.5)
         ? vec3(0.86, 0.89, 0.94)
         : (u_accent > 0.5
           ? cauchySpectrum(d < 0.0 ? 0.28 : 0.72, u_accent)
@@ -387,14 +398,14 @@ void main() {
     float fireT = fract(h1 * 1.7 + dot(N.xy, Lp.xy) * 1.4 + 0.2);
     float fireMask = smoothstep(0.60, 0.95, dot(N, Lp)) * (0.30 + 0.70 * h2);
     vec3 fire = cauchySpectrum(fireT, u_accent);
-    float fireAmt = u_accent > 4.5 ? 0.18 : 0.38;
+    float fireAmt = (u_accent > 4.5 && u_accent < 5.5) ? 0.18 : 0.38;
     col = mix(col, col * mix(vec3(1.0), fire * 1.55, 0.40), fireMask * react * fireAmt);
 
     // 棱线分光：朝向指针光的棱在棱外侧展开极窄色散带（mono 下关闭彩色色散，仅留刀锋纯白亮棱）
     float eLit = pow(max(dot(Nb, Hp), 0.0), 9.0) * edgeGain;
     float fringeT = (pxD - 0.55) / 2.2;
     float fringeMask = smoothstep(0.0, 0.12, fringeT) * (1.0 - smoothstep(0.82, 1.0, fringeT));
-    float dispScale = u_accent > 4.5 ? 0.25 : 1.0;
+    float dispScale = (u_accent > 4.5 && u_accent < 5.5) ? 0.25 : 1.0;
     col += cauchySpectrum(fringeT, u_accent) * fringeMask * eLit * react * dispScale * (0.6 + 0.8 * spot) * (isDark > 0.5 ? 1.70 : 1.25);
     col += vec3(1.0) * blade * eLit * react * 0.55;
   }
@@ -412,7 +423,7 @@ void main() {
       float spikeX = exp(-rg.y * rg.y * 2.4) * exp(-sx * 0.24);
       float spikeY = exp(-rg.x * rg.x * 2.4) * exp(-sy * 0.40);
       float core = exp(-dot(g, g) * 0.42) + exp(-length(g) * 0.55) * 0.30;
-      float tipMix = u_accent > 4.5 ? 0.0 : 0.70;
+      float tipMix = (u_accent > 4.5 && u_accent < 5.5) ? 0.0 : 0.70;
       vec3 tipX = mix(vec3(1.0), cauchySpectrum(fract(sx * 0.085 + float(i) * 0.23), u_accent) * 1.25, smoothstep(2.5, 7.0, sx) * tipMix);
       vec3 tipY = mix(vec3(1.0), cauchySpectrum(fract(sy * 0.120 + float(i) * 0.31), u_accent) * 1.25, smoothstep(2.0, 5.0, sy) * tipMix);
       vec3 star = vec3(0.96, 0.98, 1.0) * core * 1.20 + tipX * spikeX * 0.78 + tipY * spikeY * 0.62;

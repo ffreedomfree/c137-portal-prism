@@ -152,6 +152,12 @@
       [203, 213, 225],
       [241, 245, 249],
     ],
+    6: [
+      [14, 156, 62],
+      [57, 255, 20],
+      [194, 255, 84],
+      [124, 232, 255],
+    ],
   };
   const GLYPH_SPECTRA_LIGHT = {
     0: SPECTRUM_LIGHT,
@@ -184,6 +190,12 @@
       [51, 65, 85],
       [71, 85, 105],
       [100, 116, 139],
+    ],
+    6: [
+      [11, 112, 46],
+      [20, 158, 59],
+      [2, 132, 199],
+      [180, 136, 12],
     ],
   };
   function spectrumRgb(t, out, dark = true, spectrumCode = 0) {
@@ -1527,6 +1539,9 @@ color = vec4(rgb * a, a);
     amber: 4,
     mono: 5,
     graphite: 5,
+    portal: 6,
+    c137: 6,
+    rickmorty: 6,
   });
 
   const HORIZON_SEMANTIC_MODES = Object.freeze({
@@ -1541,7 +1556,7 @@ color = vec4(rgb * a, a);
 
   function resolveHorizonSpectrumCode(mode) {
     if (typeof mode === 'number' && Number.isFinite(mode)) {
-      return Math.max(0, Math.min(5, Math.round(mode)));
+      return Math.max(0, Math.min(6, Math.round(mode)));
     }
     const key = String(mode || '').trim().toLowerCase();
     return Object.prototype.hasOwnProperty.call(HORIZON_SPECTRUM_MODES, key)
@@ -1576,6 +1591,7 @@ color = vec4(rgb * a, a);
         return HORIZON_SPECTRUM_MODES[accent];
       }
       const pal = String(html.getAttribute('data-ag-cs-palette') || '').trim().toLowerCase();
+      if (pal === 'portal') return 6;
       if (pal === 'warm' || pal === 'claude') return 1;
       if (!dark && String(html.getAttribute('data-ag-cs-light-preset') || '').trim().toLowerCase() === 'alabaster') {
         return 1;
@@ -1728,6 +1744,7 @@ return mix(DAY_CERULEAN, DAY_COBALT, f);
 }
 vec3 spectrumBaseDark(float spec, float ph) {
 float w = 0.5 + 0.5 * sin(ph * 6.2831853);
+if (spec > 5.5) return mix(vec3(0.055, 0.580, 0.220), vec3(0.224, 0.980, 0.145), w);
 if (spec > 4.5) return mix(MONO_DARK_LO, MONO_DARK_HI, w);
 if (spec > 3.5) return mix(vec3(0.820, 0.545, 0.200), SEM_AMBER_D, w);
 if (spec > 2.5) return mix(vec3(0.440, 0.360, 0.820), PRISM_IRIS, w);
@@ -1737,6 +1754,7 @@ return blueLoop(ph);
 }
 vec3 spectrumPrismDark(float spec, float ph) {
 float w = 0.5 + 0.5 * sin(ph * 6.2831853 + 1.1);
+if (spec > 5.5) return mix(vec3(0.760, 1.000, 0.320), vec3(0.486, 0.910, 1.000), w);
 if (spec > 4.5) return mix(MONO_DARK_LO, MONO_DARK_HI, w);
 if (spec > 3.5) return mix(SEM_AMBER_D, WARM_DARK_C, w);
 if (spec > 2.5) return mix(PRISM_IRIS, vec3(0.710, 0.560, 0.960), w);
@@ -1747,6 +1765,7 @@ return prismLoop(ph);
 vec3 spectrumInkLight(float spec, float ph, float washPhase) {
 float w = 0.5 + 0.5 * sin(ph * 6.2831853);
 float sw = 0.5 + 0.5 * sin(washPhase);
+if (spec > 5.5) return mix(vec3(0.078, 0.620, 0.231), mix(vec3(0.008, 0.518, 0.780), vec3(0.280, 0.780, 0.180), sw), 0.45 + 0.45 * w);
 if (spec > 4.5) return mix(MONO_LIGHT_LO, MONO_LIGHT_HI, 0.5 * (w + sw));
 if (spec > 3.5) return mix(DAY_AMBER, vec3(0.706, 0.325, 0.035), w);
 if (spec > 2.5) return mix(DAY_IRIS, vec3(0.310, 0.275, 0.898), w);
@@ -1808,7 +1827,7 @@ float surgeArc = 0.0;
 float surgeDy = 0.0;
 float chimeWave = 0.0;
 float chimePhase = 0.0;
-float effPrism = uSpectrum > 4.5 ? uPrism * 0.28 : uPrism;
+float effPrism = (uSpectrum > 4.5 && uSpectrum < 5.5) ? uPrism * 0.28 : uPrism;
 if (effPrism > 0.0001 || abs(uSurge) > 0.0001) {
 vec3 pCol = sm(spectrumPrismDark(uSpectrum, pPhase), 1.0, pPhase, semId, semW);
 if (effPrism > 0.0001) {
@@ -2007,6 +2026,12 @@ outColor = clamp(vec4(premulRgb, outAlpha), 0.0, 1.0);
       out[0] = dark ? 80 + 12 * w : 5 - 3 * w;
       out[1] = dark ? 190 + 8 * w : 150 - 18 * w;
       out[2] = dark ? 147 + 105 * w : 105 + 94 * w;
+      return out;
+    }
+    if (spectrumCode === 6) {
+      out[0] = dark ? 32 + 162 * w : 14 + 48 * w;
+      out[1] = dark ? 198 + 57 * w : 148 + 54 * w;
+      out[2] = dark ? 48 + 148 * w : 68 + 96 * w;
       return out;
     }
     if (spectrumCode === 5) {
