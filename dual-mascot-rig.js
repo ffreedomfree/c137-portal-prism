@@ -333,16 +333,17 @@
     panicA: _rF(_MH, _MS1, '....SSsBBsSS....', _RY0, _RY1, _MJ, _ML),
     panicB: _rF(_MH, _MS1, _MS0, _RY0, _RY1, _MJ, _ML),
   };
-  const _MG0 = '...MccGMccGMS...';
+  const _MG0 = '....yYYYYYYySg..', _MG1 = '...SYYYYYYMMG...';
   const RM_MORTY_HIGH = {
     ...RM_MORTY_FRAMES,
-    stand: _rF(_MH, _MG0, _MS0, _RY0, _RY1, _MJ, _ML),
-    walkA: _rF(_MH, _MG0, _MS0, '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, _MJ1),
-    walkB: _rF(_MH, _MG0, _MS0, '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, _MJ2),
-    panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], _RV0, '....SSSBSSSS....', '...yYYYYYYYMgg..', '....YYYYYYYYS...', _MJ, _ML]),
-    panicB: F(['................', '.....HHHHHHc....', _MH[2], _MH[3], _MG0, '....SSSBSSSS....', '...yYYYYYYYMGG..', '....YYYYYYYYS...', _MJ, _MJ1]),
-    happy: F([_MH[1], _MH[2], _MH[3], _RV0, '....SSsSSsSS....', '...yYYYYYYYYy...', _RY0, _MJ, _MJ1, '................']),
-    peek: F([..._MH, _MG0, _MS0, _RY1, '................', '................', '................'], 0, 2),
+    stand: _rF(_MH, _RF, _MS0, _MG0, _MG1, _MJ, _ML),
+    walkA: _rF(_MH, _RF, _MS0, '...SYYYYYYYySg..', '....yYYYYYMMG...', _MJ, _MJ1),
+    walkB: _rF(_MH, _RF, _MS0, '....yYYYYYYySG..', '...SYYYYYYMMg...', _MJ, _MJ2),
+    panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], '...SSeBSeBSeS...', '....SSSBSSSS....', '....yYYYYYYySG..', '...SYYYYYYMMgG..', _MJ, _ML]),
+    panicB: F(['................', '.....HHHHHHc....', _MH[2], '...SHSSSSSSHS...', _RF, '....SSSBSSSS....', '....yYYYYYYySg..', '...SYYYYYYMMGG..', _MJ, _MJ1]),
+    happy: F([_MH[1], _MH[2], '...SHSSSSSSHS...', _RF, '....SSsSSsSS....', '....yYYYYYYySG..', '...SYYYYYYMMgG..', _MJ, _MJ1, '................']),
+    blink: _rF(_MH, _MS1, _MS0, _MG0, _MG1, _MJ, _ML),
+    peek: F([..._MH, _RF, _MS0, _MG1, '................', '................', '................'], 0, 2),
   };
   const _EM0 = '....SeBBBBSe....', _EM1 = '...yYYWrWYYy....', _EM2 = '...SYYYrYYYS....';
   const RM_MORTY_EVIL = {
@@ -420,19 +421,24 @@
     } else if (p === 'happy' || p === 'celebrate' || p === 'jump' || p === 'wave' || p === 'dance') {
       sprite = bank.happy;
       if (isRick && eff !== 'low') portal = eff === 'xhigh' ? RM_PORTAL_BIG[phase4] : RM_PORTAL_VORTEX[phase4];
+      else if (!isRick && eff === 'high') portal = RM_PORTAL_VORTEX[phase4];
     } else if (p === 'think' || p === 'code' || p === 'type' || p === 'typing' || p === 'work' || p === 'search' || p === 'readAlong' || p === 'laser' || p === 'magic') {
       if (isRick) {
         sprite = phase2 === 0 ? bank.portalGunA : bank.portalGunB;
         if (eff !== 'low') portal = eff === 'xhigh' ? RM_PORTAL_BIG[phase4] : RM_PORTAL_VORTEX[phase4];
       } else {
         sprite = phase2 === 0 ? bank.panicA : bank.panicB;
+        if (eff === 'high') portal = RM_PORTAL_VORTEX[phase4];
       }
     } else if (p === 'coffee' || p === 'sip' || p === 'gaze' || p === 'sulk') {
       sprite = isRick ? bank.flask : (phase2 === 0 ? bank.panicA : bank.stand);
     } else {
       if (blink) sprite = bank.blink;
       else if (isRick && (eff === 'low' ? tickIdx % 4 >= 2 : tickIdx % 8 >= 5)) sprite = bank.drool;
-      else sprite = bank.stand;
+      else if (!isRick && eff === 'high' && tickIdx % 10 >= 6) {
+        sprite = phase2 === 0 ? bank.panicA : bank.panicB;
+        portal = RM_PORTAL_VORTEX[phase4];
+      } else sprite = bank.stand;
       if (isRick && eff === 'xhigh') portal = RM_PORTAL_BIG[phase4];
       else if (isRick && (opts.crystal || eff === 'high')) portal = RM_PORTAL_VORTEX[phase4];
     }
@@ -2614,9 +2620,9 @@
       spawnChromaBurst(getEntWorldCx(actors.cat), computeWorldFootY(actors.cat) - 16, isPrime ? 14 : 9, false, isPrime ? RM_EVIL_MORTY_HEX : RM_CHROMA_HEX);
       startClip(actors.clawd, 'happy', 850, { sym: 'spark' });
       startClip(actors.cat, 'happy', 750, { sym: 'spark' });
-      if (isPrime) {
-        later(1350, () => {
-          if (!disposed && mascotTheme === 'rickmorty' && effortTier === 'xhigh') {
+      if (isPrime || nextTier === 'high') {
+        later(1250, () => {
+          if (!disposed && mascotTheme === 'rickmorty' && (effortTier === 'xhigh' || effortTier === 'high')) {
             runRickPrimePortalTeleport({ manual: false });
           }
         });
@@ -3310,6 +3316,8 @@
             } else if (id === 'cat' && tickIdx % (streaming ? 4 : 8) === 0) {
               spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 10, 1, true, RM_EVIL_MORTY_HEX);
             }
+          } else if (isRmTheme && effortTier === 'high' && id === 'cat' && (streaming || tickIdx % 10 >= 6) && tickIdx % 4 === 0) {
+            spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 8, 1, true, RM_CHROMA_HEX);
           } else if (isRmTheme && id === 'clawd' && (streaming || a.leap || a.dragging) && tickIdx % 4 === 0) {
             spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 6, 1, true, RM_CHROMA_HEX);
           }
@@ -3869,7 +3877,7 @@
         const kIdle = !actors.cat.overridePose || now >= actors.cat.overrideUntil;
         const crabBusy = miniCrabs.some((mc) => mc.act);
 
-        if (mascotTheme === 'rickmorty' && effortTier === 'xhigh' && cIdle && !portalTp && Math.random() < 0.3) {
+        if (mascotTheme === 'rickmorty' && ((effortTier === 'xhigh' && cIdle) || (effortTier === 'high' && kIdle)) && !portalTp && Math.random() < 0.3) {
           if (runRickPrimePortalTeleport({ manual: false })) {
             renderAllFrames(now);
           }
@@ -4387,7 +4395,7 @@
       });
     };
 
-    // Rick Prime 传送枪全屏任意传送 + 悬停3秒自由落体
+    // Rick Prime(xhigh) / Portal-Gun Morty(high) 传送枪传送 + 悬停自由落体
     let portalTp = null, lastPortalTpAt = 0;
     const cleanupPortalTeleport = (restoreVis = true) => {
       const c = portalTp; portalTp = null;
@@ -4395,33 +4403,43 @@
         if (c.raf && cAF) try { cAF(c.raf); } catch (_) {}
         try { c.layer?.remove?.(); } catch (_) {}
       }
-      if (restoreVis && actors.clawd?.el?.style) { actors.clawd.el.style.opacity = ''; actors.clawd.el.style.pointerEvents = ''; }
+      if (restoreVis) {
+        for (const a of [actors.clawd, actors.cat]) {
+          if (a?.el?.style) { a.el.style.opacity = ''; a.el.style.pointerEvents = ''; }
+        }
+      }
     };
     const runRickPrimePortalTeleport = (o = {}) => {
       if (disposed || portalTp || reducedMotion || isHostSleeping() || isWindowBlurred() || isHostDetached() || yieldMode === 'peek') return false;
-      if (!o.force && (mascotTheme !== 'rickmorty' || effortTier !== 'xhigh')) return false;
-      const rk = actors.clawd;
+      const isMorty = o.actor === 'cat' || (!o.actor && effortTier === 'high');
+      if (!o.force && (mascotTheme !== 'rickmorty' || (isMorty ? effortTier !== 'high' : effortTier !== 'xhigh'))) return false;
+      const rk = isMorty ? actors.cat : actors.clawd;
+      const watcher = isMorty ? actors.clawd : actors.cat;
       if (!rk?.el || rk.dragging || rk.stackedOn) return false;
       if (rk.ballisticActive) {
         if (!o.manual && !o.force) return false;
         rk.ballisticActive = false; rk.flying += 1; rk.y = 0;
       }
-      const t0 = performance.now(), cd = o.force ? 0 : o.manual ? 1200 : 14000;
+      const t0 = performance.now(), cd = o.force ? 0 : o.manual ? 1200 : isMorty ? 12000 : 14000;
       if (t0 - lastPortalTpAt < cd) return false;
       const vw = Number(win?.innerWidth) || 0, vh = Number(win?.innerHeight) || 0;
       const sR = rk.el.getBoundingClientRect?.(), stR = hostEl.getBoundingClientRect?.();
       if (vw < 260 || vh < 240 || !doc?.body || !sR || sR.width <= 0 || !stR || stR.width <= 0) return false;
       lastPortalTpAt = t0; markActivity();
-      const sx = sR.left, sy = sR.top, maxY = Math.max(118, Math.min(vh - 220, sy - 120));
+      const sx = sR.left, sy = sR.top, maxY = Math.max(118, Math.min(vh - 220, sy - 110));
       let dx = o.x, dy = o.y;
       if (typeof dx !== 'number' || typeof dy !== 'number') {
         for (let i = 0; i < 6; i++) {
-          dx = Math.round(56 + Math.random() * Math.max(40, vw - 208));
-          dy = Math.round(58 + Math.random() * Math.max(40, maxY - 58));
-          if (Math.hypot(dx - sx, dy - sy) >= 110) break;
+          dx = isMorty
+            ? Math.round(Math.max(48, stR.left - 30) + Math.random() * Math.max(60, Math.min(vw - 140, stR.width + 40)))
+            : Math.round(56 + Math.random() * Math.max(40, vw - 208));
+          dy = isMorty
+            ? Math.round(Math.max(64, sy - 230) + Math.random() * Math.max(40, Math.min(130, sy - 120)))
+            : Math.round(58 + Math.random() * Math.max(40, maxY - 58));
+          if (Math.hypot(dx - sx, dy - sy) >= (isMorty ? 85 : 110)) break;
         }
       }
-      dx = Math.max(24, Math.min(vw - 110, dx)); dy = Math.max(32, Math.min(Math.max(80, sy - 80), dy));
+      dx = Math.max(24, Math.min(vw - 110, dx)); dy = Math.max(32, Math.min(Math.max(80, sy - 75), dy));
       const layer = doc.createElement('div');
       layer.className = 'ag-rm-portal-tp-layer'; layer.setAttribute('data-ag-owned', '1'); layer.setAttribute('aria-hidden', 'true');
       const mkV = (sz) => { const e = doc.createElement('div'); e.className = 'ag-rm-tp-vortex'; e.style.cssText = `width:${sz}px;height:${sz}px;opacity:0`; layer.appendChild(e); return e; };
@@ -4429,26 +4447,29 @@
       const dpr = Math.max(1, Math.min(3, Number(win?.devicePixelRatio) || 1));
       cv.className = 'ag-rm-tp-rick'; cv.width = Math.round(96 * dpr); cv.height = Math.round(84 * dpr); cv.style.opacity = '0';
       layer.appendChild(cv); doc.body.appendChild(layer);
-      const tp = { layer, raf: 0, destX: dx, destY: dy, phase: 'aim' }; portalTp = tp;
+      const tp = { layer, raf: 0, destX: dx, destY: dy, actor: rk.id, phase: 'aim' }; portalTp = tp;
       const pos = (el, x, y, sc = 1, rot = 0, op = 1) => { el.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`; el.style.opacity = op.toFixed(3); };
+      const bank = isMorty ? RM_MORTY_HIGH : RM_RICK_PRIME;
+      const pal = isMorty ? RM_PALETTES.morty : RM_PALETTES.rick;
+      const burstPal = isMorty ? RM_CHROMA_HEX : RM_PRIME_CHROMA_HEX;
       let ldk = '';
       const draw = (pose, pt) => {
         const k = `${pose}|${pt % 4}`; if (k === ldk) return; ldk = k;
-        renderPixelLayers(cv, dpr, OX, OY, PX, RM_PALETTES.rick, [RM_RICK_PRIME[pose] || RM_RICK_PRIME.stand], { mirror: dx < sx });
+        renderPixelLayers(cv, dpr, OX, OY, PX, pal, [bank[pose] || bank.stand], { mirror: dx < sx });
       };
-      startClip(rk, 'think', 520, { sym: 'spark' });
-      spawnChromaBurst(getEntWorldCx(rk), computeWorldFootY(rk) - 16, 14, false, RM_PRIME_CHROMA_HEX);
-      gaze(actors.cat, dx < sx ? 'left' : 'right', 3800, false, 'q');
-      recordInteraction('portal-teleport', 'clawd', t0);
-      const stay = typeof o.stayMs === 'number' && o.stayMs >= 0 ? o.stayMs : 3000;
+      startClip(rk, 'think', 520, { sym: isMorty ? 'sweat' : 'spark' });
+      spawnChromaBurst(getEntWorldCx(rk), computeWorldFootY(rk) - 16, 14, false, burstPal);
+      gaze(watcher, dx < sx ? 'left' : 'right', isMorty ? 2600 : 3800, false, isMorty ? 'vein' : 'q');
+      recordInteraction(isMorty ? 'morty-portal-play' : 'portal-teleport', rk.id, t0);
+      const stay = typeof o.stayMs === 'number' && o.stayMs >= 0 ? o.stayMs : (isMorty ? 1700 : 3000);
       const A = 240, WI = 440, WO = 720, SE = WO + stay;
       let f0 = false, c0 = false, ct = 0, mode = 'd', cx = dx, cy = dy, vy = -1.8, lx = dx, pTs = t0;
       const land = (ls) => {
         if (portalTp !== tp) return;
         const fx = clampActorX(lx - ls.left); cleanupPortalTeleport(true);
         rk.x = fx; rk.y = -8; rk.rot = 0; applyActorTransform(rk, performance.now());
-        startBallistic(rk, 0, 5.4, { noSnap: true });
-        spawnChromaBurst(getEntWorldCx(rk), computeWorldFootY(rk) - 10, 16, false, RM_PRIME_CHROMA_HEX);
+        startBallistic(rk, 0, isMorty ? 4.6 : 5.4, { noSnap: true });
+        spawnChromaBurst(getEntWorldCx(rk), computeWorldFootY(rk) - 10, 14, false, burstPal);
         scatterCrabsNear(rk.x + 48); renderAllFrames(performance.now());
       };
       const step = (ts) => {
@@ -4461,20 +4482,23 @@
           tp.phase = 'warp-in';
           if (rk.el.style.opacity !== '0') { rk.el.style.opacity = '0'; rk.el.style.pointerEvents = 'none'; }
           const p = (el - A) / (WI - A); pos(eV, sx + 12, sy + 8, 1.05 - p * 0.1, 0, 1);
-          draw('portalGunA', at); pos(cv, sx, sy, Math.max(0.12, 1 - p * 0.88), p * 240, 1 - p * 0.45);
+          draw(isMorty ? 'panicA' : 'portalGunA', at); pos(cv, sx, sy, Math.max(0.12, 1 - p * 0.88), p * 240, 1 - p * 0.45);
         } else if (el < WO) {
           tp.phase = 'warp-out'; const p = (el - WI) / (WO - WI), ov = p < 0.7 ? (p / 0.7) * 1.18 : 1.18 - ((p - 0.7) / 0.3) * 0.18;
           pos(eV, sx + 12, sy + 8, Math.max(0.05, 0.95 * (1 - p * 0.5)), 0, Math.max(0, 1 - p * 0.5));
           pos(dV, dx + 6, dy + 2, Math.max(0.1, ov), 0, Math.min(1, p * 1.4));
-          draw(at % 2 ? 'portalGunB' : 'portalGunA', at); pos(cv, dx, dy, Math.max(0.15, ov), (1 - p) * -180, 1);
+          draw(isMorty ? (at % 2 ? 'panicB' : 'panicA') : (at % 2 ? 'portalGunB' : 'portalGunA'), at); pos(cv, dx, dy, Math.max(0.15, ov), (1 - p) * -180, 1);
         } else if (el < SE) {
           tp.phase = 'stay'; const se = el - WO, rem = stay - se, ep = Math.min(1, se / 420);
           pos(eV, sx + 12, sy + 8, Math.max(0.01, 0.5 * (1 - ep)), 0, Math.max(0, 0.5 * (1 - ep)));
           let ds = 0.96 + Math.sin(se * 0.008) * 0.07, dop = 0.86;
           if (rem < 260) { const cp = Math.max(0, rem / 260); ds = cp * 1.05; dop = cp; }
           pos(dV, dx + 6, dy + 2, Math.max(0.01, ds), 0, dop);
-          draw(rem < 320 ? 'squash' : at % 7 === 0 ? 'portalGunA' : at % 3 === 0 ? 'drool' : 'stand', at);
-          pos(cv, dx, dy + Math.sin(se * 0.0058) * 4.5, 1, Math.sin(se * 0.004) * 2.5, 1);
+          const stayPose = isMorty
+            ? (rem < 320 ? 'squash' : at % 2 ? 'panicA' : 'panicB')
+            : (rem < 320 ? 'squash' : at % 7 === 0 ? 'portalGunA' : at % 3 === 0 ? 'drool' : 'stand');
+          draw(stayPose, at);
+          pos(cv, dx, dy + Math.sin(se * (isMorty ? 0.011 : 0.0058)) * (isMorty ? 6 : 4.5), 1, Math.sin(se * (isMorty ? 0.014 : 0.004)) * (isMorty ? 9 : 2.5), 1);
         } else {
           tp.phase = 'fall'; pos(eV, -200, -200, 0.01, 0, 0); pos(dV, -200, -200, 0.01, 0, 0);
           const ls = hostEl.getBoundingClientRect?.() || stR, ly = ls.bottom - 84;
@@ -4483,22 +4507,23 @@
             const onS = cx >= ls.left - 24 && cx <= ls.right - 72;
             mode = onS ? 'd' : 'c'; lx = onS ? cx : Math.max(ls.left + 16, Math.min(ls.right - 104, ls.left + ls.width * 0.52));
           }
+          const fallPose = isMorty ? (at % 2 ? 'panicA' : 'panicB') : (vy > 3 ? 'happy' : 'squash');
           if (mode === 'd') {
-            vy = Math.min(25, vy + 0.72 * dt); cy += vy * dt; draw(vy > 3 ? 'happy' : 'squash', at);
+            vy = Math.min(25, vy + 0.72 * dt); cy += vy * dt; draw(fallPose, at);
             pos(cv, cx, cy, 1, Math.sin((el - SE) * 0.024) * 12, 1);
             if (cy >= ly) { land(ls); return; }
           } else if (mode === 'c') {
             vy = Math.min(25, vy + 0.72 * dt); cy += vy * dt; const cY = Math.min(vh - 94, ly + 14);
             if (cy >= cY - 70 && !c0) { c0 = true; ct = ts; }
             if (c0) { const cp = Math.min(1, (ts - ct) / 140); pos(cV, cx + 10, cY + 16, Math.max(0.1, cp * 1.15), 0, Math.min(1, cp * 1.4)); }
-            draw('happy', at);
+            draw(fallPose, at);
             if (cy >= cY) { mode = 'u'; ct = ts; cx = lx; cy = Math.max(24, ly - 145); vy = 8.5; }
             else pos(cv, cx, cy, 1, Math.sin((el - SE) * 0.025) * 14, 1);
           } else {
             const cp = Math.min(1, (ts - ct) / 280), cY = Math.min(vh - 94, ly + 14);
             pos(cV, dx + 10, cY + 16, Math.max(0.01, 1 - cp), 0, Math.max(0, 1 - cp));
             pos(uV, cx + 10, Math.max(18, ly - 150), Math.max(0.05, 1.05 - cp * 0.25), 0, cp < 0.7 ? 1 : Math.max(0, 1 - (cp - 0.7) / 0.3));
-            vy = Math.min(26, vy + 0.78 * dt); cy += vy * dt; draw('happy', at);
+            vy = Math.min(26, vy + 0.78 * dt); cy += vy * dt; draw(fallPose, at);
             pos(cv, cx, cy, 1, Math.sin((el - SE) * 0.025) * 8, 1);
             if (cy >= ly) { land(ls); return; }
           }
@@ -4759,11 +4784,11 @@
       };
 
       const onDblClick = (evt) => {
-        if (mini || ent.id !== 'clawd' || yieldMode === 'peek') return;
-        if (mascotTheme === 'rickmorty' && effortTier === 'xhigh') {
+        if (mini || yieldMode === 'peek' || mascotTheme !== 'rickmorty') return;
+        if ((ent.id === 'clawd' && effortTier === 'xhigh') || (ent.id === 'cat' && effortTier === 'high')) {
           evt.preventDefault?.();
           evt.stopPropagation?.();
-          runRickPrimePortalTeleport({ manual: true });
+          runRickPrimePortalTeleport({ manual: true, actor: ent.id });
         }
       };
 
@@ -4771,16 +4796,20 @@
       ent.el.addEventListener('pointermove', onMove);
       ent.el.addEventListener('pointerup', onUp);
       ent.el.addEventListener('pointercancel', onUp);
-      if (!mini) ent.el.addEventListener('contextmenu', onContextMenu);
-      if (!mini && ent.id === 'clawd') ent.el.addEventListener('dblclick', onDblClick);
+      if (!mini) {
+        ent.el.addEventListener('contextmenu', onContextMenu);
+        ent.el.addEventListener('dblclick', onDblClick);
+      }
       cleanups.push(() => {
         clearTimeout(petTimer);
         ent.el.removeEventListener('pointerdown', onDown);
         ent.el.removeEventListener('pointermove', onMove);
         ent.el.removeEventListener('pointerup', onUp);
         ent.el.removeEventListener('pointercancel', onUp);
-        if (!mini) ent.el.removeEventListener('contextmenu', onContextMenu);
-        if (!mini && ent.id === 'clawd') ent.el.removeEventListener('dblclick', onDblClick);
+        if (!mini) {
+          ent.el.removeEventListener('contextmenu', onContextMenu);
+          ent.el.removeEventListener('dblclick', onDblClick);
+        }
       });
     };
 
@@ -5478,7 +5507,7 @@
 
         if (!changed) return;
 
-        if (mascotTheme !== 'rickmorty' || effortTier !== 'xhigh' || reducedMotion) {
+        if (mascotTheme !== 'rickmorty' || (effortTier !== 'xhigh' && effortTier !== 'high') || reducedMotion) {
           cleanupPortalTeleport(true);
         }
         if (effortTier !== prevEffortTier) {
