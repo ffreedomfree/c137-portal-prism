@@ -610,11 +610,25 @@
     const camp = modelInfo?.camp || 'gemini';
     const isOrch = !!(modelInfo?.isOrchestrator);
     const curTier = String(modelInfo?.tier || '').toLowerCase();
-    const streamTier = curTier === 'high' || curTier === 'xhigh' || isOrch ? 3 : 2;
+    const rawEff = html ? String(ga(html, 'data-ag-cs-effort-tier') || '').toLowerCase() : '';
+    const normEff = (t) => (t === 'xhigh' || t === 'max' ? 'xhigh' : t === 'high' ? 'high' : t === 'low' || t === 'minimal' || t === 'off' ? 'low' : 'medium');
+    const triggerLbl = String(qs(activeCard, '[data-testid="model-selector-trigger"]')?.textContent || '').toLowerCase();
+    const effortTier = /\bmax\b/.test(triggerLbl)
+      ? 'xhigh'
+      : /\boff\b/.test(triggerLbl)
+        ? 'low'
+        : curTier
+          ? normEff(curTier)
+          : rawEff && /^(low|medium|high|xhigh)$/.test(rawEff)
+            ? rawEff
+            : 'medium';
+    if (html) setAttrIfChanged(html, 'data-ag-cs-effort-tier', effortTier);
+    const streamTier = effortTier === 'high' || effortTier === 'xhigh' || isOrch ? 3 : 2;
     const nextState = {
       camp,
       streaming: !!(activeInfo?.isRunning),
       streamTier,
+      effortTier,
       hasError: !!(activeInfo?.hasError),
       yieldMode: nextYield,
       leapOffsetY: 0,
@@ -643,10 +657,10 @@
       notifyMascot('orchestrator', { on: isOrch });
     }
     msOrch = isOrch;
-    if (msLastTier !== undefined && msLastTier !== curTier && (curTier === 'high' || curTier === 'xhigh')) {
-      notifyMascot('effort-tier', { tier: curTier });
+    if (msLastTier !== undefined && msLastTier !== effortTier) {
+      notifyMascot('effort-tier', { tier: effortTier });
     }
-    msLastTier = curTier;
+    msLastTier = effortTier;
     const chatSleep = ga(html, 'data-ag-prism-mode') === 'chat';
     if (msLastHostSleep !== chatSleep) {
       msLastHostSleep = chatSleep;
@@ -3078,7 +3092,7 @@
       ).forEach((el) => el.remove());
       const html = de();
       if (html) {
-        for (const s of 'style|theme|palette|light-preset|motion|target-fps|telemetry|effort-slider|thought-translate|home|composer|logo-ink|sidebar|sidebar-compact|sidebar-collapsed|sb-fold|has-crab|model-menu|takeover-open|lang|cjk|accent|corners|code-font|ligatures|ambient|win-blur|scroll-bottom|resizing|mascot-drag'.split('|')) {
+        for (const s of 'style|theme|palette|light-preset|motion|target-fps|telemetry|effort-slider|effort-tier|thought-translate|home|composer|logo-ink|sidebar|sidebar-compact|sidebar-collapsed|sb-fold|has-crab|model-menu|takeover-open|lang|cjk|accent|corners|code-font|ligatures|ambient|win-blur|scroll-bottom|resizing|mascot-drag'.split('|')) {
           ra(html, 'data-ag-cs-' + s);
         }
         for (const s of '|thought-view|omni|link-target|sidebar-studio|sidebar-host-sync'.split('|')) {

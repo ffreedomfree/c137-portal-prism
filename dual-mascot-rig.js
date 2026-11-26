@@ -141,6 +141,12 @@
 
   // ── Rick & Morty · Dimension C-137 Full Pixel Cast (16x10+ grid, zero external assets) ──
   const RM_CHROMA_HEX = ['#39FF14', '#B7FF4A', '#7CE8FF', '#F7D147', '#9B59B6'];
+  const RM_PRIME_CHROMA_HEX = ['#FF3355', '#39FF14', '#B366FF', '#CCFF5E', '#FF8599'];
+  const RM_EVIL_MORTY_HEX = ['#F7D23B', '#B366FF', '#FF3355', '#FFE57F', '#9B59B6'];
+  const normRmEffort = (v) => {
+    const s = String(v || '').toLowerCase();
+    return s === 'xhigh' || s === 'max' ? 'xhigh' : s === 'high' ? 'high' : s === 'low' || s === 'minimal' || s === 'off' ? 'low' : 'medium';
+  };
   const RM_PALETTES = {
     rick: {
       ...SHARED_PROP_PALETTE,
@@ -153,11 +159,18 @@
       C: '#74DFD8',
       P: '#6B5B4A',
       B: '#181C22',
+      D: '#1F2430',
+      K: '#3B4254',
       e: '#FFFFFF',
       g: '#39FF14',
       G: '#C8FF5E',
       d: '#0B7D38',
+      r: '#FF3355',
+      R: '#FF8599',
       M: '#9CA7B5',
+      m: '#677487',
+      c: '#7CE8FF',
+      V: '#B366FF',
       k: '#181C22',
       '#': '#39FF14',
     },
@@ -173,11 +186,15 @@
       j: '#26487D',
       W: '#F4F7FA',
       B: '#181A1E',
+      D: '#1F2430',
       e: '#FFFFFF',
       c: '#7CE8FF',
       g: '#39FF14',
       G: '#C8FF5E',
       d: '#0B7D38',
+      r: '#FF3355',
+      M: '#9CA7B5',
+      V: '#B366FF',
       '#': '#F7D23B',
     },
     // Mini 1: Pickle Rick
@@ -223,15 +240,25 @@
     F(['.dgg.', 'gGdGg', 'G#d#G', 'gG#Gg', '.gGd.'], 13, 2, { rigid: true }),
     F(['.Gdg.', 'dG#Gd', 'g#g#g', 'dGdGd', '.dGg.'], 13, 2, { rigid: true }),
   ];
+  const RM_PORTAL_BIG = [
+    F(['..dGGd..', '.dGggGd.', 'dGgGGgGd', 'GgGddGgG', 'GgGddGgG', 'dGgGGgGd', '.dGggGd.', '..dGGd..'], 4, 1, { rigid: true }),
+    F(['..gGGd..', '.GgddGg.', 'gGdGGdGg', 'dGgGGgGd', 'dGgGGgGd', 'gGdGGdGg', '.GgddGg.', '..dGGg..'], 4, 1, { rigid: true }),
+    F(['..dggd..', '.gGdGgG.', 'GgGddGgG', 'dGggggGd', 'dGggggGd', 'GgGddGgG', '.GgGdGg.', '..dgGd..'], 4, 1, { rigid: true }),
+    F(['..GdgG..', '.dGgGgd.', 'gGggggGg', 'dGdGGdGd', 'dGdGGdGd', 'gGggggGg', '.dGgGgd.', '..Ggdg..'], 4, 1, { rigid: true }),
+  ];
 
   const _RH = ['....H..H..H.....', '..H.HHHHHHHH.H..', '...HHHHHHHHHH...', '...HhhhhhhhhH...'];
   const _RF = '....SeBSeBSe....';
   const _RC = '....wWWCCWWw....';
   const _RP = '....wWPPPPWw....';
   const _RL = '.....PB..BP.....';
+  const _PH = ['.....HHHHHH.....', '...HHHHHHHHHH...', '..HHHHHhhhhhH...', '....HhhhhhhH....'];
+  const _PC = '...KDDDDDDDDK...';
+  const _PL = '.....BB..BB.....';
   const _MH = ['................', '.....HHHHHH.....', '....HHHHHHHH....', '....HSSSSSSH....'];
   const _MJ = '.....JJJJJJ.....';
   const _ML = '.....JW..WJ.....';
+  const _ME = ['................', '.....HHHHHH.....', '....HHHHHHHH....', '....HSSBBSSH....'];
   const RM_RICK_FRAMES = {
     stand: F([..._RH, _RF, '....SSSSSSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
     drool: F([..._RH, _RF, '....SSSSgSSS....', _RC, '...SWWWCCWWWS...', _RP, _RL]),
@@ -246,6 +273,40 @@
     peek: F([..._RH, _RF, '....SSSSgSSS....', '...SWWWCCWWWS...', '................', '................', '................'], 0, 2),
     sleep: F(['................', '................', _RH[0], _RH[1], _RH[3], '...SSssSSssSS...', '...wWWWCCWWWw...', '..wWWWWCCWWWWw..', '...wWWPPPPWWw...', '................']),
   };
+  const RM_RICK_LOW = {
+    ...RM_RICK_FRAMES,
+    stand: F([..._RH, '....SssBssBS....', '....SSSSgSSS....', '....wWWCCWWwMM..', '...SWWWCCWWSMm..', _RP, _RL]),
+    drool: F([..._RH, '....SssBssBS....', '....SSSgGgSS....', '....wWWCCWWwMM..', '...SWWWCCWWSMm..', _RP, _RL]),
+    walkA: F([..._RH, '....SssBssBS....', '....SSSSgSSS....', '...SWWWCCWWwMM..', '....wWWCCWWSMm..', _RP, '....PB....BP....']),
+    walkB: F([..._RH, '....SssBssBS....', '....SSSSgSSS....', '....wWWCCWWSMm..', '...SWWWCCWWwMM..', _RP, '......PBBP......']),
+    portalGunA: F([..._RH, '....ShBShBSh....', '....SSSMMgSS....', '....wWWSMWWw....', '...SWWWCCWWw....', _RP, _RL]),
+    portalGunB: F([..._RH, '....SssBssBS....', '....SSSgMMSS....', '....wWWSMWWw....', '...SWWWCCWWw....', _RP, _RL]),
+  };
+  const RM_RICK_HIGH = {
+    ...RM_RICK_FRAMES,
+    stand: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '..gGWWWCCWWmm...', _RP, _RL]),
+    drool: F([..._RH, '...MGgGMGgGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '..gGWWWCCWWmm...', _RP, _RL]),
+    walkA: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '...SWWWCCWWmm...', _RP, '....PB....BP....']),
+    walkB: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '...SWWWCCWWmm...', '..mMWWWCCWWMM...', _RP, '......PBBP......']),
+    portalGunA: F([..._RH, '...MGgGMGgGMS...', '....SSSSgSSS....', '..mMWWWCCWWMMgG.', '...SWWWCCWWMMGG.', _RP, _RL]),
+    portalGunB: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMMGG.', '...SWWWCCWWMMgG.', _RP, _RL]),
+    happy: F(['..H.H..H..H.H...', _RH[2], _RH[2], _RH[3], '..mMggGMggGMm...', '...SWSSgSSWS....', '..mMWWWCCWWMM...', _RC, _RP, '....PB....BP....']),
+    peek: F([..._RH, '...MggGMggGMS...', '....SSSSgSSS....', '..mMWWWCCWWMM...', '................', '................', '................'], 0, 2),
+  };
+  const RM_RICK_PRIME = {
+    stand: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', _PC, '..SDDDrgDDDDDS..', _PC, _PL]),
+    drool: F([..._PH, '....SRBSRBSS....', '....SSSSSSSS....', _PC, '..SDDDgrDDDDDS..', _PC, _PL]),
+    walkA: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '..SDDDrgDDDDK...', '...KDDDDDDDDDS..', _PC, '....BB....BB....']),
+    walkB: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '...KDDDDDDDDDS..', '..SDDDrgDDDDK...', _PC, '......BBBB......']),
+    portalGunA: F([..._PH, '....SRBSRBSS....', '....SSSSSSSS....', '...KDDDDDDDDgr..', '..SDDDrrDDDDMG..', _PC, _PL]),
+    portalGunB: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '...KDDDDDDDDGr..', '..SDDDrgDDDDMgG.', _PC, _PL]),
+    flask: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', _PC, '..SDDDrgDDDDDS..', _PC, _PL]),
+    happy: F([_PH[0], _PH[1], _PH[2], _PH[3], '..S.SRBSRBSS.S..', '...KDrSSrDK.....', _PC, '..SDDDrgDDDDDS..', _PC, '....BB....BB....']),
+    blink: F([..._PH, '....SssSSssS....', '....SSSSSSSS....', _PC, '..SDDDrgDDDDDS..', _PC, _PL]),
+    squash: F(['................', '................', _PH[1], _PH[2], _PH[3], '...SSrBSrBSSS...', '..KDDDDDDDDDDK..', '..SDDDrgDDDDDS..', '...KDDDDDDDDK...', '....BBB..BBB....']),
+    peek: F([..._PH, '....SrBSrBSS....', '....SSSSSSSS....', '..SDDDrgDDDDDS..', '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', _PH[0], _PH[1], _PH[3], '...SSssSSssSS...', '..KDDDDDDDDDDK..', '..DDDDDrgDDDDD..', '...KDDDDDDDDK...', '................']),
+  };
 
   const RM_MORTY_FRAMES = {
     stand: F([..._MH, _RF, '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
@@ -258,6 +319,36 @@
     squash: F(['................', '................', _MH[2], '...HHHHHHHHHH...', '...HSeBSeBSeH...', '...SSSBSSSSSS...', '...SYYYYYYYYS...', '...yYYYYYYYYy...', '....JJJJJJJJ....', '....JWW..WWJ....']),
     peek: F([..._MH, _RF, '....SSSsSSSS....', '...SYYYYYYYYS...', '................', '................', '................'], 0, 2),
     sleep: F(['................', '................', '................', _MH[1], _MH[2], '....SssSSssS....', '...yYYYYYYYYy...', '..yYYYYYYYYYYy..', '....JJJJJJJJ....', '................']),
+  };
+  const RM_MORTY_LOW = {
+    ...RM_MORTY_FRAMES,
+    stand: F([..._MH, '....SssSSssS....', '....SSsBBsSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+    walkA: F([..._MH, '....SssSSssS....', '....SSSsSSSS....', '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, '....JW....WJ....']),
+    walkB: F([..._MH, '....SssSSssS....', '....SSsBBsSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, '......JWWJ......']),
+    panicA: F([..._MH, '....SssSSssS....', '....SSsBBsSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+    panicB: F([..._MH, '....SssSSssS....', '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+  };
+  const RM_MORTY_HIGH = {
+    ...RM_MORTY_FRAMES,
+    stand: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '....yYYYYYYy....', '...SYYYYYYYYS...', _MJ, _ML]),
+    walkA: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '...SYYYYYYYy....', '....yYYYYYYYS...', _MJ, '....JW....WJ....']),
+    walkB: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '....yYYYYYYYS...', '...SYYYYYYYy....', _MJ, '......JWWJ......']),
+    panicA: F(['...........c....', _MH[1], _MH[2], _MH[3], '...MggGMggGMS...', '....SSSBSSSS....', '...yYYYYYYYMgg..', '....YYYYYYYYS...', _MJ, _ML]),
+    panicB: F(['................', '.....HHHHHHc....', _MH[2], _MH[3], '...MccGMccGMS...', '....SSSBSSSS....', '...yYYYYYYYMGG..', '....YYYYYYYYS...', _MJ, '....JW....WJ....']),
+    happy: F([_MH[1], _MH[2], _MH[3], '...MggGMggGMS...', '....SSsSSsSS....', '...yYYYYYYYYy...', '....yYYYYYYy....', _MJ, '....JW....WJ....', '................']),
+    peek: F([..._MH, '...MccGMccGMS...', '....SSSsSSSS....', '...SYYYYYYYYS...', '................', '................', '................'], 0, 2),
+  };
+  const RM_MORTY_EVIL = {
+    stand: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '...yYYWrWYYy....', '...SYYYrYYYS....', '.....DDDDDD.....', _PL]),
+    walkA: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '...SYYWrWYYy....', '....yYYrYYYS....', '.....DDDDDD.....', '....BB....BB....']),
+    walkB: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '....yYYrYYYS....', '...SYYWrWYYy....', '.....DDDDDD.....', '......BBBB......']),
+    panicA: F(['....V......Y....', _ME[1], _ME[2], _ME[3], '....SYBBBBSe....', '....SSSsSSSS....', '...yYYWrWYYYV...', '...SYYYrYYYSY...', '.....DDDDDD.....', _PL]),
+    panicB: F(['......Y..V......', _ME[1], _ME[2], _ME[3], '....SeBBBBSe....', '....SSSsSSSS....', '...yYYWrWYYYY...', '...SYYYrYYYSV...', '.....DDDDDD.....', '....BB....BB....']),
+    happy: F([_ME[1], _ME[2], _ME[3], '....SYBBBBSe....', '....SSsSSsSS....', '...SYYWrWYYS....', '...yYYYrYYYy....', '.....DDDDDD.....', '....BB....BB....', '................']),
+    blink: F([..._ME, '....SssBBBss....', '....SSSsSSSS....', '...yYYWrWYYy....', '...SYYYrYYYS....', '.....DDDDDD.....', _PL]),
+    squash: F(['................', '................', _ME[2], '...HHHHHHHHHH...', '...HSeBBBBSeH...', '...SSSsSSSSSS...', '...SYYWrWYYS....', '...yYYYrYYYy....', '....DDDDDDDD....', '....BBB..BBB....']),
+    peek: F([..._ME, '....SeBBBBSe....', '....SSSsSSSS....', '...SYYYrYYYS....', '................', '................', '................'], 0, 2),
+    sleep: F(['................', '................', '................', _ME[1], _ME[3], '....SssBBBss....', '...yYYWrWYYy....', '..yYYYYrYYYYy...', '....DDDDDDDD....', '................']),
   };
 
   const _PR = ['......####......', '.....#L###s.....', '.....HHHHHH.....', '.....#eo#eo.....', '.....##oo##.....', '.....#L###s.....', '.....####Ls.....', '.....s####s.....'];
@@ -285,7 +376,22 @@
 
   function buildRickMortyLayers(actorId, poseKey, tickIdx, opts = {}) {
     const isRick = actorId === 'clawd';
-    const bank = isRick ? RM_RICK_FRAMES : RM_MORTY_FRAMES;
+    const eff = normRmEffort(opts.effortTier);
+    const bank = isRick
+      ? eff === 'xhigh'
+        ? RM_RICK_PRIME
+        : eff === 'high'
+          ? RM_RICK_HIGH
+          : eff === 'low'
+            ? RM_RICK_LOW
+            : RM_RICK_FRAMES
+      : eff === 'xhigh'
+        ? RM_MORTY_EVIL
+        : eff === 'high'
+          ? RM_MORTY_HIGH
+          : eff === 'low'
+            ? RM_MORTY_LOW
+            : RM_MORTY_FRAMES;
     const shadow = opts.noShadow ? null : CLAWD_PARTS.shadow.w12;
     const extraSym = opts.sym ? SYMS[opts.sym] : null;
     const phase2 = tickIdx % 2;
@@ -306,11 +412,11 @@
       sprite = phase2 === 0 ? bank.walkA : bank.walkB;
     } else if (p === 'happy' || p === 'celebrate' || p === 'jump' || p === 'wave' || p === 'dance') {
       sprite = bank.happy;
-      if (isRick) portal = RM_PORTAL_VORTEX[phase4];
+      if (isRick && eff !== 'low') portal = eff === 'xhigh' ? RM_PORTAL_BIG[phase4] : RM_PORTAL_VORTEX[phase4];
     } else if (p === 'think' || p === 'code' || p === 'type' || p === 'typing' || p === 'work' || p === 'search' || p === 'readAlong' || p === 'laser' || p === 'magic') {
       if (isRick) {
         sprite = phase2 === 0 ? bank.portalGunA : bank.portalGunB;
-        portal = RM_PORTAL_VORTEX[phase4];
+        if (eff !== 'low') portal = eff === 'xhigh' ? RM_PORTAL_BIG[phase4] : RM_PORTAL_VORTEX[phase4];
       } else {
         sprite = phase2 === 0 ? bank.panicA : bank.panicB;
       }
@@ -318,9 +424,14 @@
       sprite = isRick ? bank.flask : (phase2 === 0 ? bank.panicA : bank.stand);
     } else {
       if (blink) sprite = bank.blink;
-      else if (isRick && tickIdx % 8 >= 5) sprite = bank.drool;
+      else if (isRick && (eff === 'low' ? tickIdx % 4 >= 2 : tickIdx % 8 >= 5)) sprite = bank.drool;
       else sprite = bank.stand;
-      if (isRick && opts.crystal) portal = RM_PORTAL_VORTEX[phase4];
+      if (isRick && eff === 'xhigh') portal = RM_PORTAL_BIG[phase4];
+      else if (isRick && (opts.crystal || eff === 'high')) portal = RM_PORTAL_VORTEX[phase4];
+    }
+
+    if (isRick && eff === 'xhigh' && !portal && p !== 'sleep' && p !== 'doze' && p !== 'peek') {
+      portal = RM_PORTAL_BIG[phase4];
     }
 
     if (opts.breath && p === 'idle') {
@@ -1748,6 +1859,7 @@
     let camp = options.camp === 'claude' ? 'claude' : 'gemini';
     let streaming = Boolean(options.streaming);
     let streamTier = Number(options.streamTier || 2);
+    let effortTier = normRmEffort(options.effortTier);
     let hasError = Boolean(options.hasError);
     let yieldMode = options.yieldMode || 'none';
     let leapOffsetY = Number(options.leapOffsetY || 0);
@@ -2463,7 +2575,8 @@
       syncAllStackedFollowers();
     };
 
-    const spawnChromaBurst = (cx, cy, count = 12, gentle = false) => {
+    const spawnChromaBurst = (cx, cy, count = 12, gentle = false, palOverride = null) => {
+      const pal = palOverride || (mascotTheme === 'rickmorty' ? RM_CHROMA_HEX : CHROMA_HEX);
       for (let i = 0; i < count; i++) {
         if (chromaSparks.length >= 48) chromaSparks.shift();
         const ang = gentle
@@ -2477,10 +2590,23 @@
           vy: Math.sin(ang) * spd - (gentle ? 0.8 : 1.1),
           life: 0,
           maxLife: gentle ? 6 : 11,
-          color: (mascotTheme === 'rickmorty' ? RM_CHROMA_HEX : CHROMA_HEX)[i % CHROMA_HEX.length],
+          color: pal[i % pal.length],
           size: gentle ? 3 : i % 3 === 0 ? 4 : 3,
         });
       }
+    };
+    let lastMorphAt = 0;
+    const triggerEffortMorph = (nextTier) => {
+      if (mascotTheme !== 'rickmorty' || reducedMotion) return;
+      const now = performance.now();
+      if (now - lastMorphAt < 180) return;
+      lastMorphAt = now;
+      markActivity();
+      const isPrime = nextTier === 'xhigh';
+      spawnChromaBurst(getEntWorldCx(actors.clawd), computeWorldFootY(actors.clawd) - 16, isPrime ? 18 : 12, false, isPrime ? RM_PRIME_CHROMA_HEX : RM_CHROMA_HEX);
+      spawnChromaBurst(getEntWorldCx(actors.cat), computeWorldFootY(actors.cat) - 16, isPrime ? 14 : 9, false, isPrime ? RM_EVIL_MORTY_HEX : RM_CHROMA_HEX);
+      startClip(actors.clawd, 'happy', 850, { sym: 'spark' });
+      startClip(actors.cat, 'happy', 750, { sym: 'spark' });
     };
 
     const getRestPositions = () => {
@@ -3136,6 +3262,7 @@
         const layers = isRmTheme
           ? buildRickMortyLayers(id, effectivePose, localTick, {
               sym,
+              effortTier,
               blinkStage: inspectState ? null : fx.blinkStage,
               breath: inspectState ? false : fx.breath,
               crystal: crystalActive,
@@ -3160,12 +3287,18 @@
         const isChromaCat = id === 'cat' && prismaticCoat;
         const phaseBucket = isChromaCat ? Math.round(chromaPhase * 12) : 0;
         const earSparkPhase = isChromaCat ? Math.floor(tickIdx / 2) % 10 : -1;
-        if (
-          !reducedMotion &&
-          ((isChromaCat && (a.dragging || a.leap || a.y < -3 || (st && st.lift) || (effectivePose === 'walk' && now < a.overrideUntil))) ||
-            (isRmTheme && id === 'clawd' && (streaming || a.leap || a.dragging) && tickIdx % 4 === 0))
-        ) {
-          spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 6, 1, true);
+        if (!reducedMotion && !dozing) {
+          if (isChromaCat && (a.dragging || a.leap || a.y < -3 || (st && st.lift) || (effectivePose === 'walk' && now < a.overrideUntil))) {
+            spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 6, 1, true);
+          } else if (isRmTheme && effortTier === 'xhigh') {
+            if (id === 'clawd' && tickIdx % (streaming ? 3 : 6) === 0) {
+              spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 10, 1, true, RM_PRIME_CHROMA_HEX);
+            } else if (id === 'cat' && tickIdx % (streaming ? 4 : 8) === 0) {
+              spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 10, 1, true, RM_EVIL_MORTY_HEX);
+            }
+          } else if (isRmTheme && id === 'clawd' && (streaming || a.leap || a.dragging) && tickIdx % 4 === 0) {
+            spawnChromaBurst(getEntWorldCx(a), computeWorldFootY(a) - 6, 1, true, RM_CHROMA_HEX);
+          }
         }
 
         const flip = inspectState ? inspectState.mirror : Boolean(a.mirror);
@@ -3178,7 +3311,7 @@
           bLv = Math.round(rim.s * Math.max(0, 1 - Math.abs(dx) / 240) * Math.max(0, 1 - Math.abs(fy) / 48) * 12);
           if (bLv > 0) bDir = Math.max(-2, Math.min(2, Math.round(-dx / 55)));
         }
-        const tintState = `${a.kind}:${mascotTheme}:${crystalActive ? 1 : 0}:${rulerOn ? 1 : 0}:${isChromaCat ? `p${phaseBucket}_${earSparkPhase}` : '0'}${bLv ? `:r${bLv}_${bDir}_${rim.t}_${rim.d ? 1 : 0}` : ''}`;
+        const tintState = `${a.kind}:${mascotTheme}:${effortTier}:${crystalActive ? 1 : 0}:${rulerOn ? 1 : 0}:${isChromaCat ? `p${phaseBucket}_${earSparkPhase}` : '0'}${bLv ? `:r${bLv}_${bDir}_${rim.t}_${rim.d ? 1 : 0}` : ''}`;
         const snappedTy = Math.round(Number(nodOffset || 0) / PX) * PX;
         const frameIdx = computeLayersFrameIdx(layers);
         const rc = a.lastRender;
@@ -4918,7 +5051,16 @@
       },
       'effort-tier'(p) {
         const tier = String(p?.tier || '').toLowerCase();
-        if (tier === 'high' || tier === 'xhigh') {
+        const nextTier = normRmEffort(tier);
+        const tierChanged = nextTier !== effortTier;
+        if (tierChanged) effortTier = nextTier;
+        if (mascotTheme === 'rickmorty') {
+          triggerEffortMorph(effortTier);
+          if (tierChanged) renderAllFrames(performance.now());
+          if (tier === 'high' || tier === 'xhigh') {
+            recordInteraction('effort-tier:' + tier, leaderActor().id, performance.now());
+          }
+        } else if (tier === 'high' || tier === 'xhigh') {
           const leader = leaderActor();
           startClip(leader, 'slashBoost', 2200, { sym: 'spark' });
           if (!reducedMotion) spawnChromaBurst(getEntWorldCx(leader), computeWorldFootY(leader) - 16, 6, true);
@@ -5143,6 +5285,7 @@
         const prevCamp = camp;
         const prevStreaming = streaming;
         const prevStreamTier = streamTier;
+        const prevEffortTier = effortTier;
         const prevHasError = hasError;
         const prevYield = yieldMode;
         const prevLeapOffset = leapOffsetY;
@@ -5154,6 +5297,7 @@
         if (next.camp !== undefined) camp = next.camp === 'claude' ? 'claude' : 'gemini';
         if (next.streaming !== undefined) streaming = Boolean(next.streaming);
         if (next.streamTier !== undefined) streamTier = Number(next.streamTier || 2);
+        if (next.effortTier !== undefined) effortTier = normRmEffort(next.effortTier);
         if (next.hasError !== undefined) hasError = Boolean(next.hasError);
         if (next.yieldMode !== undefined) yieldMode = next.yieldMode || 'none';
         if (next.leapOffsetY !== undefined) leapOffsetY = Number(next.leapOffsetY || 0);
@@ -5171,6 +5315,7 @@
           camp !== prevCamp ||
           streaming !== prevStreaming ||
           streamTier !== prevStreamTier ||
+          effortTier !== prevEffortTier ||
           hasError !== prevHasError ||
           yieldMode !== prevYield ||
           leapOffsetY !== prevLeapOffset ||
@@ -5181,6 +5326,10 @@
           reducedMotion !== prevReduced;
 
         if (!changed) return;
+
+        if (effortTier !== prevEffortTier) {
+          triggerEffortMorph(effortTier);
+        }
 
         if (camp !== prevCamp) {
           // 挂载后阵营实际变化：自动播放领衔交接（站位交换在其内部完成）
@@ -5407,6 +5556,8 @@
         const now = performance.now();
         return {
           camp,
+          mascotTheme,
+          effortTier,
           miniPileEnabled,
           reducedMotion,
           // 生态联动与按需渲染遥测只读诊断

@@ -1662,6 +1662,9 @@ else _recEff(_effMap, profile.baseName, profile.currentEffort);
 }
 var count = profile.levels.length, idx = profile.currentIndex, isMax = !profile.locked && count > 1 && idx === count - 1 && !isOffLevel(profile.currentLabel);
 var _sa = (el, k, v) => { if (el && el.getAttribute(k) !== v) el.setAttribute(k, v); };
+var _ce = String((profile.locked && profile.modelOption && parseModelLabel(profile.modelOption.label)?.effort) || profile.currentEffort || "").toLowerCase();
+var _et = (_ce === "xhigh" || _ce === "max") ? "xhigh" : _ce === "high" ? "high" : (_ce === "off" || _ce === "minimal" || _ce === "low") ? "low" : "medium";
+if (doc && doc.documentElement) _sa(doc.documentElement, "data-ag-cs-effort-tier", _et);
 var triggerBtn = findAntigravityTrigger(doc);
 if (triggerBtn) {
 if (profile.isOrchestrator && profile.orchestratorTunable) _sa(triggerBtn, "data-ces-orch-b", profile.isClaude ? "claude" : "gemini");
