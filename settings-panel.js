@@ -798,6 +798,10 @@
                   }
                 }
                 saveSetting(r.key, val);
+                if (r.key === 'mascot') {
+                  const cb = qs(sec, '[data-ag-rm-cameo-bar]');
+                  if (cb) cb.style.display = val === 'rickmorty' ? '' : 'none';
+                }
                 if (r.key === 'thoughtTranslate') {
                   mountThoughtUiIfReady();
                   getThoughtUiHandle()?.onModeSwitched?.(val);
@@ -812,7 +816,28 @@
               });
               ap(group, b);
             }
-            return ap(row, ap(mkEl('div', 'py-2'), textCol, ap(mkEl('div', 'shrink-0'), group)));
+            ap(row, ap(mkEl('div', 'py-2'), textCol, ap(mkEl('div', 'shrink-0'), group)));
+            if (r.key === 'mascot') {
+              const bar = mkEl('div', 'ag-rm-cameo-bar');
+              sa(bar, 'data-ag-rm-cameo-bar', '1');
+              const sel = mkEl('select', 'ag-rm-cameo-sel');
+              const list = getWin()?.__agPrism?.listCameoScenes?.() || G.__agRmCameoTheater?.SCENES || [];
+              for (const sc of list) {
+                const op = mkEl('option', '', sc.name);
+                op.value = sc.id;
+                ap(sel, op);
+              }
+              const bPlay = mkB('ag-rm-cameo-btn', '▶ 播放');
+              const bRand = mkB('ag-rm-cameo-btn', '🎲 随机');
+              const bHour = mkB('ag-rm-cameo-btn', '⏰ 1h庆典');
+              onClk(bPlay, () => { try { getWin()?.__agPrism?.playCameoScene?.(sel.value); } catch {} });
+              onClk(bRand, () => { try { getWin()?.__agPrism?.playCameoScene?.(); } catch {} });
+              onClk(bHour, () => { try { getWin()?.__agPrism?.playCameoScene?.('hourly', { hours: 1 }); } catch {} });
+              ap(bar, sel, bPlay, bRand, bHour);
+              if (effVal('mascot', lang) !== 'rickmorty') bar.style.display = 'none';
+              ap(row, bar);
+            }
+            return row;
           };
 
           const topDeck = mkEl('div', 'ag-cs-settings-topdeck');

@@ -514,9 +514,31 @@
 
   // ── Official Dual Mascot Stage ─────────────────────────────────────────
   let msRoot = null, msRig = null, msAnc = null, msOrch = null, msLastTier, msLastHostSleep = false, msActAt = 0;
+  let rmTheater = null;
+  const ensureRmTheater = () => {
+    if (rmTheater || destroyed) return rmTheater;
+    const mod = GT.__agRmCameoTheater || W.__agRmCameoTheater;
+    if (mod?.mount) {
+      try {
+        rmTheater = mod.mount({
+          win: W,
+          doc: D,
+          getStage: () => msRoot,
+          getCfg: () => cfg,
+          isReduced: () => motionReduced(),
+          isSleeping: () => ga(de(), 'data-ag-prism-mode') === 'chat' || ga(de(), 'data-ag-cs-win-blur') === '1',
+          onSceneCue: (ev, p) => { try { msRig?.notify?.(ev, p || {}); } catch {} },
+        });
+      } catch {
+        rmTheater = null;
+      }
+    }
+    return rmTheater;
+  };
 
   const notifyMascot = (eventName, payload) => {
     try { msRig?.notify?.(eventName, payload || {}); } catch {}
+    try { rmTheater?.onEvent?.(eventName, payload || {}); } catch {}
   };
 
   const getLightweightActiveInfo = (card) => {
@@ -550,6 +572,8 @@
       crabRemoveAttrTimer = 0;
     }
     try { msRig?.dispose?.(); } catch {}
+    try { rmTheater?.dispose?.(); } catch {}
+    rmTheater = null;
     msRoot?.[K_PE]?.removeChild(msRoot);
     ra(msAnc, 'data-ag-cs-crab-anchor');
     if (ha(de(), 'data-ag-cs-has-crab')) ra(de(), 'data-ag-cs-has-crab');
@@ -652,6 +676,8 @@
         try { msRig?.syncPowerState?.(); } catch {}
       }
     }
+    if (cfg.mascot === 'rickmorty') ensureRmTheater();
+    else if (rmTheater) { try { rmTheater.dispose(); } catch {} rmTheater = null; }
 
     if (msOrch !== null && msOrch !== isOrch) {
       notifyMascot('orchestrator', { on: isOrch });
@@ -3057,6 +3083,15 @@
     suppressEntryMotion(ms) {
       streamChoreoCtl.suppressEntryMotion?.(ms);
     },
+    playCameoScene(id, opts) {
+      return ensureRmTheater()?.play?.(id, opts) || false;
+    },
+    listCameoScenes() {
+      return ensureRmTheater()?.list?.() || (GT.__agRmCameoTheater || W.__agRmCameoTheater)?.SCENES || [];
+    },
+    getCameoState() {
+      return rmTheater?.getState?.() || null;
+    },
     destroy() {
       teardownCore();
       for (const k of ['__agPrismTelemetry', '__agPrismEffortSlider', '__agPrismThought', '__agPrismOmni', '__agPrismSidebar']) {
@@ -3087,7 +3122,7 @@
       for (const a of ['data-has-sep', 'data-pv-warn']) qa(D, `[${a}]`).forEach((el) => ra(el, a));
       qa(
         D,
-        '#ag-prism-settings-v101-css, #ag-prism-omni-css, #ag-prism-motion-off-css, .ag-omni-dock, .ag-omni-menu, .ag-prism-omni-menu, .ag-prism-omni-pane, .ag-cs-ctx-menu, .ag-cs-ctx-toast, .ag-cs-sb-more-wrap, [data-ag-prism-omni-owned="1"], .ag-cs-liftoff-veil, .ag-cs-sidebar-glide-pill, .ag-cs-pill-glide, .ag-cs-conv-aura-host, .ag-cs-conv-glow, .ag-cs-prism-rim-cv, .ag-cs-code-fold-btn, .ag-cs-nav-outline-popover, .ag-cs-model-glyph, .ag-cs-panel-row-glyph, [data-testid="orchestrator-effort-bar"], .ag-cs-thinking-spark, .ag-cs-orbital-backdrop, .ag-cs-perf-backdrop, .ag-v2-habitat-prop, .ag-rm-portal-tp-layer, #' +
+        '#ag-prism-settings-v101-css, #ag-prism-omni-css, #ag-prism-motion-off-css, .ag-omni-dock, .ag-omni-menu, .ag-prism-omni-menu, .ag-prism-omni-pane, .ag-cs-ctx-menu, .ag-cs-ctx-toast, .ag-cs-sb-more-wrap, [data-ag-prism-omni-owned="1"], .ag-cs-liftoff-veil, .ag-cs-sidebar-glide-pill, .ag-cs-pill-glide, .ag-cs-conv-aura-host, .ag-cs-conv-glow, .ag-cs-prism-rim-cv, .ag-cs-code-fold-btn, .ag-cs-nav-outline-popover, .ag-cs-model-glyph, .ag-cs-panel-row-glyph, [data-testid="orchestrator-effort-bar"], .ag-cs-thinking-spark, .ag-cs-orbital-backdrop, .ag-cs-perf-backdrop, .ag-v2-habitat-prop, .ag-rm-portal-tp-layer, .ag-rm-cameo-layer, #' +
           SETTINGS_SEC_ID
       ).forEach((el) => el.remove());
       const html = de();

@@ -4893,6 +4893,7 @@ const RUNTIME_PARTS = [
   'conv-aura.js',
   'smooth-caret.js',
   'dual-mascot-rig.js',
+  'rm-cameo-theater.js',
   'vial-core.js',
   'pulse-vial-bridge.js',
   'vendor/pulse-dashboard/inline-fallback.js',
