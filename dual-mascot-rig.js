@@ -2661,7 +2661,7 @@
       if (isPrime || nextTier === 'high') {
         later(1250, () => {
           if (!disposed && mascotTheme === 'rickmorty' && (effortTier === 'xhigh' || effortTier === 'high')) {
-            runRickPrimePortalTeleport({ manual: false });
+            runRickPrimePortalTeleport({ manual: false, tierSwitch: true });
           }
         });
       }
@@ -3915,7 +3915,7 @@
         const kIdle = !actors.cat.overridePose || now >= actors.cat.overrideUntil;
         const crabBusy = miniCrabs.some((mc) => mc.act);
 
-        if (mascotTheme === 'rickmorty' && ((effortTier === 'xhigh' && cIdle) || (effortTier === 'high' && kIdle)) && !portalTp && Math.random() < 0.3) {
+        if (mascotTheme === 'rickmorty' && ((effortTier === 'xhigh' && cIdle) || (effortTier === 'high' && kIdle)) && !portalTp && Math.random() < 0.07) {
           if (runRickPrimePortalTeleport({ manual: false })) {
             renderAllFrames(now);
           }
@@ -4458,7 +4458,7 @@
         if (!o.manual && !o.force) return false;
         rk.ballisticActive = false; rk.flying += 1; rk.y = 0;
       }
-      const t0 = performance.now(), cd = o.force ? 0 : o.manual ? 1200 : isMorty ? 12000 : 14000;
+      const t0 = performance.now(), cd = o.force ? 0 : o.manual ? 1500 : o.tierSwitch ? 45000 : isMorty ? 90000 : 95000;
       if (t0 - lastPortalTpAt < cd) return false;
       const vw = Number(win?.innerWidth) || 0, vh = Number(win?.innerHeight) || 0;
       const sR = rk.el.getBoundingClientRect?.(), stR = hostEl.getBoundingClientRect?.();

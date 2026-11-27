@@ -364,6 +364,7 @@
     let idleTimer = 0;
     let workTimer = 0;
     let lastPlayAt = 0;
+    let lastCromulonAt = 0;
     let lastActivityAt = Date.now();
     let recentSends = [];
     let birdToggle = false;
@@ -433,7 +434,7 @@
     };
 
     const nextShuffledId = () => {
-      const base = SCENES.filter((s) => s.id !== 'hourly').map((s) => s.id);
+      const base = SCENES.filter((s) => s.id !== 'hourly' && (s.id !== 'cromulon' || Date.now() - lastCromulonAt >= 600000)).map((s) => s.id);
       if (!shuffleBag.length) {
         shuffleBag = base.slice();
         for (let i = shuffleBag.length - 1; i > 0; i--) {
@@ -444,13 +445,17 @@
       // Time-of-day weighting
       const hr = new Date().getHours();
       if ((hr >= 8 && hr <= 10) || (hr >= 18 && hr <= 20)) {
-        if (Math.random() < 0.35) return 'cruiser';
+        if (Math.random() < 0.30) return 'cruiser';
       } else if (hr >= 13 && hr < 18) {
-        if (Math.random() < 0.22) return 'summerbeth';
+        if (Math.random() < 0.20) return 'summerbeth';
       } else if (hr >= 22 || hr < 5) {
-        if (Math.random() < 0.25) return 'snowball';
+        if (Math.random() < 0.22) return 'snowball';
       }
-      return shuffleBag.pop();
+      let pick = shuffleBag.pop();
+      if (pick === 'cromulon' && Date.now() - lastCromulonAt < 600000) {
+        pick = shuffleBag.pop() || 'cruiser';
+      }
+      return pick;
     };
 
     const play = (sceneId, playOpts = {}) => {
@@ -482,6 +487,7 @@
       const cur = { id, layer, raf: 0, timers: new Set() };
       active = cur;
       lastPlayAt = Date.now();
+      if (id === 'cromulon' || id === 'hourly') lastCromulonAt = lastPlayAt;
 
       const mkCv = () => {
         const c = doc.createElement('canvas');
@@ -895,11 +901,11 @@
       clearTimeout(idleTimer);
       idleTimer = 0;
       if (disposed) return;
-      const wait = delayMs ?? (45000 + Math.round(Math.random() * 45000));
+      const wait = delayMs ?? (120000 + Math.round(Math.random() * 90000));
       idleTimer = setTimeout(() => {
         idleTimer = 0;
         if (disposed) return;
-        if (isRmActive() && !active && !isReduced() && !isSleeping() && !doc?.hidden && Date.now() - lastPlayAt > 35000) {
+        if (isRmActive() && !active && !isReduced() && !isSleeping() && !doc?.hidden && Date.now() - lastPlayAt > 85000) {
           play(null, { force: false });
         }
         scheduleIdle();
@@ -926,28 +932,28 @@
       lastActivityAt = Date.now();
       if (!isRmActive() || active || isReduced() || isSleeping() || doc?.hidden) return;
       const since = Date.now() - lastPlayAt;
-      if (evName === 'streamDone' && payload.error && since > 18000 && Math.random() < 0.65) {
+      if (evName === 'streamDone' && payload.error && since > 60000 && Math.random() < 0.45) {
         play('cthulhu');
-      } else if ((evName === 'complete' || evName === 'aura-complete') && since > 28000 && Math.random() < 0.35) {
-        play(Math.random() < 0.55 ? 'poopybutthole' : 'cromulon');
+      } else if ((evName === 'complete' || evName === 'aura-complete') && since > 90000 && Math.random() < 0.14) {
+        play('poopybutthole');
       } else if (evName === 'send') {
         const now = Date.now();
         recentSends = recentSends.filter((t) => now - t < 90000);
         recentSends.push(now);
-        if (recentSends.length >= 3 && since > 25000 && Math.random() < 0.45) {
+        if (recentSends.length >= 4 && since > 75000 && Math.random() < 0.30) {
           recentSends = [];
           play('meeseeks');
         }
-      } else if (evName === 'slash-cmd' && /teamwork|swarm/i.test(String(payload.cmd || '')) && since > 15000) {
+      } else if (evName === 'slash-cmd' && /teamwork|swarm/i.test(String(payload.cmd || '')) && since > 60000) {
         play('meeseeks');
-      } else if ((evName === 'files-changed' || evName === 'code-copied') && since > 35000 && Math.random() < 0.25) {
+      } else if ((evName === 'files-changed' || evName === 'code-copied') && since > 90000 && Math.random() < 0.15) {
         play('pickle');
-      } else if (evName === 'model-shift' && since > 30000 && Math.random() < 0.22) {
+      } else if (evName === 'model-shift' && since > 90000 && Math.random() < 0.14) {
         play('birdperson');
       }
     };
 
-    scheduleIdle(22000);
+    scheduleIdle(75000);
 
     return {
       play: (id, o) => play(id, { force: true, ...(o || {}) }),
