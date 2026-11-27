@@ -1625,6 +1625,153 @@
       ctx.restore();
     };
 
+    const drawMicroverseBattery = (ctx, st) => {
+      if (st.accentTone !== 'portal' && st.palette !== 'portal') return;
+      const isDark = Boolean(st.isDark);
+      const isCrit = Boolean(st.critical);
+      const surfY = phys.getSurfacePixelY();
+      const rr = (x, y, w, h, r) => {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      };
+      const metalGrad = (x0, x1) => {
+        const g = ctx.createLinearGradient(x0, 0, x1, 0);
+        if (isDark) {
+          g.addColorStop(0.0, '#1B232E');
+          g.addColorStop(0.22, '#627388');
+          g.addColorStop(0.42, '#BCCAD9');
+          g.addColorStop(0.68, '#465466');
+          g.addColorStop(1.0, '#141B24');
+        } else {
+          g.addColorStop(0.0, '#475569');
+          g.addColorStop(0.24, '#94A3B8');
+          g.addColorStop(0.44, '#E2E8F0');
+          g.addColorStop(0.72, '#64748B');
+          g.addColorStop(1.0, '#334155');
+        }
+        return g;
+      };
+      const glowCol = isCrit ? '#FF4D79' : '#39FF14';
+      const coreCol = isCrit ? '#FFD6E2' : '#EEFFAA';
+
+      ctx.save();
+
+      // 1. Live vertical plasma arc pulsing inside the Microverse chamber
+      if (surfY < FLOOR_IN - 14) {
+        const botY = FLOOR_IN - 6;
+        const topY = Math.max(TOP_IN + 12, surfY + 5);
+        const span = botY - topY;
+        const steps = Math.max(4, Math.min(10, Math.round(span / 16)));
+        const traceArc = () => {
+          ctx.beginPath();
+          ctx.moveTo(TUBE_X, botY);
+          for (let i = 1; i < steps; i++) {
+            const frac = i / steps;
+            const py = botY - span * frac;
+            const env = Math.sin(frac * Math.PI);
+            const jitter = reduceMotion
+              ? Math.sin(i * 2.1) * 2.2 * env
+              : (Math.sin(py * 0.19 + elapsedTime * 11.5) * 4.4 + Math.cos(py * 0.37 - elapsedTime * 7.2) * 2.1) * env;
+            ctx.lineTo(TUBE_X + jitter, py);
+          }
+          ctx.lineTo(TUBE_X, topY);
+        };
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        traceArc();
+        ctx.strokeStyle = isCrit ? 'rgba(255, 77, 121, 0.38)' : 'rgba(57, 255, 20, 0.36)';
+        ctx.lineWidth = 4.2;
+        ctx.stroke();
+        traceArc();
+        ctx.strokeStyle = coreCol;
+        ctx.lineWidth = 1.35;
+        ctx.stroke();
+
+        // Cathode emitter glow dot
+        ctx.fillStyle = coreCol;
+        ctx.beginPath();
+        ctx.arc(TUBE_X, botY, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Dual metallic containment bands around the glass cylinder
+      const bx0 = TUBE_X - TUBE_OUT_R - 2.2;
+      const bw = (TUBE_OUT_R + 2.2) * 2;
+      const bandGrad = metalGrad(bx0, bx0 + bw);
+      for (const by of [74, 138]) {
+        rr(bx0, by, bw, 4.2, 1.8);
+        ctx.fillStyle = bandGrad;
+        ctx.fill();
+        ctx.strokeStyle = isDark ? 'rgba(57, 255, 20, 0.28)' : 'rgba(15, 23, 42, 0.25)';
+        ctx.lineWidth = 0.65;
+        ctx.stroke();
+        // Side bolts
+        ctx.fillStyle = isDark ? '#D8E3EE' : '#F8FAFC';
+        ctx.fillRect(bx0 + 2.2, by + 1.4, 1.5, 1.5);
+        ctx.fillRect(bx0 + bw - 3.7, by + 1.4, 1.5, 1.5);
+      }
+
+      // 3. Top positive terminal post + heavy containment cap
+      const capX = TUBE_X - 24;
+      const capW = 48;
+      const capGrad = metalGrad(capX, capX + capW);
+      rr(TUBE_X - 7.5, 4, 15, 9.5, 2.2);
+      ctx.fillStyle = metalGrad(TUBE_X - 7.5, TUBE_X + 7.5);
+      ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.28)';
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+
+      rr(capX, 12.5, capW, 14.5, 4);
+      ctx.fillStyle = capGrad;
+      ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.32)';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      // Top glowing status strip
+      ctx.fillStyle = '#07120A';
+      rr(TUBE_X - 13, 17.5, 26, 4.5, 2);
+      ctx.fill();
+      ctx.fillStyle = glowCol;
+      rr(TUBE_X - 11, 18.7, 22, 2.1, 1);
+      ctx.fill();
+
+      // 4. Bottom cathode base cap + MICROVERSE laser stamp
+      rr(capX, 186, capW, 15.5, 4);
+      ctx.fillStyle = capGrad;
+      ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.32)';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      // Glowing energy seam
+      ctx.fillStyle = glowCol;
+      ctx.globalAlpha = isDark ? 0.85 : 0.75;
+      ctx.fillRect(capX + 6, 190.5, capW - 12, 1.6);
+      ctx.globalAlpha = 1;
+      // Base bevel feet
+      ctx.fillStyle = isDark ? '#0E151E' : '#334155';
+      ctx.fillRect(capX + 5, 201.5, 9, 2.5);
+      ctx.fillRect(capX + capW - 14, 201.5, 9, 2.5);
+
+      ctx.font = '700 7.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isCrit ? '#FF6B9A' : isDark ? '#7DFF5E' : '#0B7D38';
+      ctx.fillText('MICROVERSE', TUBE_X, 213);
+
+      ctx.restore();
+    };
+
     const stepInternal = (dtSec, isInitBoot) => {
       if (!ctx2d) return;
       const dt = Math.max(0.001, Math.min(MAX_FRAME_DT, Number(dtSec || 0.016)));
@@ -1723,6 +1870,7 @@
         drawFallback2D(ctx2d, st);
       }
 
+      drawMicroverseBattery(ctx2d, st);
       drawScaleMarks(ctx2d, st, snap.fill);
       renderedSig = buildVisualSig(st);
       dirtyRender = false;
