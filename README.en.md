@@ -18,6 +18,12 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-22c55e?style=flat-square" alt="License: GPL-3.0" /></a>
 </p>
 
+<br />
+
+<img src="docs/media/c137-hero-evolution.gif" width="840" alt="Dimension C-137 4-Tier Evolution & Rick Prime Portal Gun Teleport" />
+
+*Live engine capture: 4-tier reasoning effort morphing (`Low → Medium → High → Extra High`) into **Rick Prime + Evil Morty** with full-viewport Portal Gun teleportation, 3-second mid-air hover, and gravity drop*
+
 </div>
 
 > **Non-Affiliation & Fan-Made Disclaimer**
@@ -26,17 +32,44 @@
 > - **Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.**
 > - All Rick & Morty themed pixel sprites, props, and animations are 100% hand-coded non-commercial fan-made artwork with zero external assets. *Rick and Morty* characters and trademarks belong to Adult Swim / Warner Bros. Discovery.
 
-## Highlights
+## Highlights & Live Gallery
 
 - **4-Tier Reasoning Effort × Synced Rick & Morty Evolution**:
   - `Off / Minimal / Low`: Drunk Flask Rick + Sleepy Morty
   - `Medium`: Classic Scientist C-137 Rick + Classic Nervous Morty
   - `High`: Cyber-Visor Rick + **Portal-Gun Morty** (double-click Morty to watch him accidentally warp himself into mid-air while Rick gets annoyed!)
   - `XHigh / Max`: **Rick Prime** (black jacket, crimson eyes, 8×8 swirling portal) + **Evil Morty** (eyepatch, yellow presidential suit & red tie). Double-click Rick Prime to fire his Portal Gun and warp anywhere on screen, hover for 3 seconds, and gravity-drop back onto the composer!
-- **Rick's House & Garage Habitat**: Pixel-art Smith Family House with glowing neon-green garage lab right on the composer edge (day & night lighting, 0fps idle).
-- **Microverse Battery 512K Physical Vial & C-137 Lab Dashboard**: Metallic caps, dual containment bands, live plasma arc inside WebGL2 sloshing Portal Fluid, 4-tile KPI grid (Speed/Peak, TTFT, Cache Hit, Model/Tool ratio), 3-layer interactive context breakdown legend, and all-pools quota overview (Gemini + Claude 5h & weekly).
+
+<p align="center">
+  <img src="docs/media/c137-morty-misfire.gif" width="760" alt="High-Tier Portal-Gun Morty Accidental Misfire" /><br />
+  <sub>▲ High-tier Portal-Gun Morty accidentally warping himself mid-air while Cyber-Rick gets an angry vein</sub>
+</p>
+
+- **Microverse Battery 512K Physical Vial & C-137 Lab Dashboard**: Brushed metallic caps, dual containment bands, live plasma arc inside WebGL2 sloshing Portal Fluid, 4-tile KPI grid (Speed/Peak, TTFT, Cache Hit, Model/Tool ratio), 3-layer interactive context breakdown legend, and all-pools quota overview (Gemini + Claude 5h & weekly).
+
+<p align="center">
+  <img src="docs/media/c137-microverse-vial.gif" width="540" alt="Microverse Battery WebGL2 Portal Fluid & Lab Dashboard" /><br />
+  <sub>▲ Rick's Microverse Battery (WebGL2 sloshing fluid + crackling plasma arc) & 460px Lab Telemetry Dashboard</sub>
+</p>
+
 - **10 Classic Cameo Scenes + 1-Hour Focus Celebration** (`rm-cameo-theater.js`): Space Cruiser commute, Cthulhu chasing Jerry into the garage, Cromulon giant head, Meeseeks Box overload, Birdperson & Hulk-Squanchy, Snowball mech patrol, Mr. Poopybutthole, Rat-Suit Pickle Rick vs Sewer Rats, Summer joyriding & Beth with wine, Multiverse Portal Traffic Jam, and an automatic 60-minute active-work celebration — plus an in-settings **Scene Preview Bar** to play any scene on demand!
-- **Full Workbench Capabilities Preserved**: Dual-mode Thought Translator, Chinese host localization, Omni file/link viewer & inline Git diff, reasoning effort portal slider, and 0fps idle power saving.
+
+<p align="center">
+  <img src="docs/media/c137-cameo-classics.gif" width="800" alt="Classic Cameos: Space Cruiser, Cthulhu Chase, Pickle Rick, Cromulon" /><br />
+  <sub>▲ Cameo Theater Part 1: Space Cruiser · Cthulhu Chase · Pickle Rick · SHOW ME WHAT YOU GOT!</sub>
+</p>
+
+<p align="center">
+  <img src="docs/media/c137-cameo-chaos.gif" width="800" alt="Chaos Cameos & 1-Hour Focus Celebration" /><br />
+  <sub>▲ Cameo Theater Part 2: Meeseeks Box Overload · Snowball Mech · Portal Traffic Jam · 1-Hour Focus Party</sub>
+</p>
+
+- **Dimension C-137 Home Studio & Full Workbench Preserved**: Spinning portal emblem, WebGL2 portal-spectrum glyph ripple (0fps idle sleep), dual-mode Thought Translator, Chinese host localization, Omni file/link viewer & inline Git diff, and reasoning effort portal slider.
+
+<p align="center">
+  <img src="docs/media/c137-home-studio.gif" width="760" alt="Dimension C-137 Home Studio Portal Ripple" /><br />
+  <sub>▲ Dimension C-137 Home Studio with real WebGL2 neon-green glyph ripple & spinning portal emblem</sub>
+</p>
 
 ## Quick Start
 

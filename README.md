@@ -19,6 +19,12 @@
   <a href="./NOTICE"><img src="https://img.shields.io/badge/Attribution-NOTICE-8b5cf6?style=flat-square" alt="Attribution" /></a>
 </p>
 
+<br />
+
+<img src="docs/media/c137-hero-evolution.gif" width="840" alt="Dimension C-137 4阶推理进化与 Rick Prime 传送枪全屏瞬移演示" />
+
+*▲ 实机渲染：随推理等级从 `Low → Medium → High → Extra High` 触发传送门闪光进化至 **Rick Prime + Evil Morty**，并发射传送枪在屏幕任意位置悬停 3 秒后自由落体砸回输入框*
+
 </div>
 
 > **非官方社区衍生与免责声明 (Non-Affiliation & Fan-Made Disclaimer)**
@@ -46,6 +52,11 @@
 - **常驻迷你三宠**：酸黄瓜瑞克（Pickle Rick，激光彩蛋）、Mr. Meeseeks、黄油机器人（Butter Bot）同台玩叠叠乐！
 - **Smith 一家的房子 & Rick 车库**：对话框右上角微缩像素建筑（白天蓝天反光窗 + 深夜暖黄亮灯窗，车库门缝透出荧光绿实验室灯光，0fps 零性能开销）。
 
+<p align="center">
+  <img src="docs/media/c137-morty-misfire.gif" width="760" alt="High 档位偷拿传送枪 Morty 误射把自己传飞彩蛋" /><br />
+  <sub>▲ <code>High</code> 档位专属彩蛋：偷拿传送枪的 Morty 手滑把自己传到半空慌张摔下，一旁的赛博 Rick 气冒青筋</sub>
+</p>
+
 ### 2. ⚡ 微型宇宙电池（Microverse Battery）& C-137 实验室仪表盘
 - **512K 物理晃液微型宇宙电池**：基于 WebGL2 浅水波物理流体 + 2D 精绘钛灰正负极柱、双道金属束缚环、舱内实时跃动等离子电弧与 `MICROVERSE` 激光铭文；拖拽标题栏可真实晃动能量液，≥85% 自动切红过载告警。
 - **宽幅 C-137 实验室仪表盘（460px）**：
@@ -54,8 +65,24 @@
   - **双模型池一屏全览**：Gemini（5h + 周限）与 Claude / GPT（5h + 周限）同屏并排，免切换 Tab；
   - **专注计时 & 子代理条**：联动显示 Swarm/子代理拆分与 `⚡ C-137 专注 Xm/60m` 进度。
 
+<p align="center">
+  <img src="docs/media/c137-microverse-vial.gif" width="540" alt="微型宇宙电池 WebGL2 晃液电弧与 C-137 实验室监控面板" /><br />
+  <sub>▲ WebGL2 物理传送液实时晃动 + 舱内等离子电弧 + 460px 实验室 KPI 瓷砖 & 双模型池额度全览</sub>
+</p>
+
 ### 3. 🎬 10 个经典像素剧场 + 满 1 小时维度庆典（支持一键点播）
 独立封装在 [rm-cameo-theater.js](./rm-cameo-theater.js) 中（14 套像素新角色，平时 **0 DOM / 0 VRAM / 0fps**，每 2–3.5 分钟低频随机演一场，不打扰编码）：
+
+<p align="center">
+  <img src="docs/media/c137-cameo-classics.gif" width="800" alt="经典像素剧场合集：飞碟通勤、触手怪追杀 Jerry、酸黄瓜瑞克、Cromulon 巨型浮头" /><br />
+  <sub>▲ 剧场合集 Part 1：🛸 飞碟通勤上班 · 🐙 触手怪追杀 Jerry · 🥒 酸黄瓜瑞克激战下水道 · 🗿 SHOW ME WHAT YOU GOT!</sub>
+</p>
+
+<p align="center">
+  <img src="docs/media/c137-cameo-chaos.gif" width="800" alt="多元宇宙混乱剧场与满1小时专注庆典：Meeseeks 盒子、机甲雪球、传送门大塞车、1小时维度庆典" /><br />
+  <sub>▲ 剧场合集 Part 2：🔵 失控的 Meeseeks 盒子 · 🐕 机甲雪球巡逻 · 🌌 多元宇宙传送门大塞车 · ⏰ 工作满 1 小时维度庆典</sub>
+</p>
+
 1. **🛸 飞碟通勤上班**：Space Cruiser 滑入停靠 Rick 车库闪灯再起飞（早晚通勤高频）
 2. **🐙 触手怪追杀 Jerry**：Jerry 狂奔钻进房子，车库射出绿激光赶跑克苏鲁怪兽（报错时高频）
 3. **🗿 SHOW ME WHAT YOU GOT!**：Cromulon 巨型浮头降临（独立 10 分钟稀有冷却），触发双宠共舞
@@ -70,10 +97,15 @@
 
 > 💡 打开 **设置 → 外观 → 交互（桌面宠）**，下方内置 **C-137 剧场点播台**，可下拉选择全部 11 个场景一键播放或随机预览！
 
-### 4. 🌀 传送门滑条 & 全界面深浅配色
+### 4. 🌀 传送门滑条 & C-137 首页能量波纹
 - **推理等级滑条**：深绿实验室轨道 + 荧光绿传送液能量流 + 冰蓝/荧光绿/鹅黄星尘 + **旋转 `conic-gradient` 传送门旋钮**（Gemini & Claude 双适配）。
-- **C-137 全界面光学皮肤**：深/浅双模支持、旋转传送门 Logo、发光输入框脉冲光晕，随时可在设置中切回原版深空黑曜 / 暖炭玄岩 / 白昼冷晶 / 暖白画册。
+- **C-137 首页 WebGL2 能量波纹与全界面皮肤**：旋转传送门 Logo + 荧光绿字符能量波纹场 + 发光输入框脉冲光晕，支持深/浅双模，随时可在设置中切回原版深空黑曜 / 暖炭玄岩 / 白昼冷晶 / 暖白画册。
 - **完整保留原版全能工作台**：思考过程翻译（机翻 / OpenAI 兼容 AI 流式翻译）、Antigravity 界面中文汉化、Omni 大文件检视台与行内 Diff、长代码块折叠、会话导轨大纲与 `/btw` 右键快捷菜单。
+
+<p align="center">
+  <img src="docs/media/c137-home-studio.gif" width="760" alt="Dimension C-137 首页旋转传送门与 WebGL2 字符能量波纹" /><br />
+  <sub>▲ Dimension C-137 Home Studio：旋转传送门徽章 + WebGL2 霓虹绿能量波纹（静置自动 0fps 休眠）</sub>
+</p>
 
 ---
 

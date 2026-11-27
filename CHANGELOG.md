@@ -5,6 +5,23 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 本项目遵循语义化版本（SemVer）规范，记录各正式版本的新增功能、架构变更、安全加固与缺陷修复。
 
+## [1.0.7-c137.1] - 2026-11-27
+
+> **Dimension C-137 · Portal Prism 首个独立社区衍生版**（基于 `RMvdesi/obsidian-prism v1.0.7`，遵循 `GPL-3.0-only` 开源协议），完整保留上游全能工作台能力（思考过程双模翻译、中文界面汉化、Omni 大文件检视台、行内 Diff、推理滑块与双模型配额监测），并深度定制 Rick & Morty（维度 C-137）全套零依赖光学界面与像素宇宙。
+
+### Dimension C-137 Highlights / 维度 C-137 专属定制
+
+- **4 阶推理等级 × Rick & Morty 同步进化 + 传送枪全屏瞬移**：
+  - `Low`（微醺酒壶 Rick + 犯困 Morty）→ `Medium`（经典科学家 C-137）→ `High`（赛博目镜 Rick + **偷拿传送枪 Morty**，双击触发手滑误射彩蛋）→ `XHigh / Max`（**Rick Prime + Evil Morty**，双击或待机触发**传送枪全屏随机瞬移 → 悬停 3 秒 → 自由落体砸回输入框**，支持落空应急传送门接住）。
+  - 新增对话框右上角 **Smith 一家的房子 & Rick 车库**（昼夜灯光联动，0fps 静置）与 **酸黄瓜瑞克 / Mr. Meeseeks / 黄油机器人** 常驻迷你三宠。
+- **微型宇宙电池（Microverse Battery）512K 物理舱 & 460px 实验室仪表盘**：
+  - 将上下文物理晃液管重塑为 Rick 的微型宇宙电池（金属正负极柱、双道束缚环、WebGL2 物理晃液 + 舱内跃动等离子电弧、`MICROVERSE` 铭文）。
+  - 扩展至 460px 实验室仪表盘：2×2 实时 KPI 瓷砖、3 类上下文构成交互图例（悬停联动高亮电池液层）、Gemini + Claude 双模型池一屏全览与 `C-137 专注 Xm/60m` 计时条。
+- **10 个经典像素剧场 + 满 1 小时专注维度庆典（`rm-cameo-theater.js`）**：
+  - 含飞碟通勤、触手怪追杀 Jerry、Cromulon 巨型浮头（独立 10 分钟稀有冷却）、失控 Meeseeks 盒子、鸟人 / 史酷奇、机甲雪球、便便洞先生、酸黄瓜瑞克战甲、Summer 飙飞碟 & Beth、多元宇宙传送门大塞车，以及每 60 分钟自动触发的维度庆典；并在设置面板内置 **C-137 剧场点播台**。
+- **开箱即用 C-137 默认配置与独立发布隔离**：
+  - 首次安装默认启用 `palette: "portal"` / `accentTone: "portal"` / `mascot: "rickmorty"`；自动更新指向独立仓库 `ffreedomfree/c137-portal-prism`；补充 6 段实机渲染展示动图至双语 README。
+
 ## [1.0.7] - 2026-11-24
 
 > **Obsidian Prism `v1.0.7` 正式版**汇总了自 `v1.0.6` 以来的全部 Beta 阶段迭代与最终收口打磨，涵盖 **Smoked Obsidian 视觉大重塑与桌面双宠光学交互**、**7 通道按需架构与 45x 冷启动提速**、**思考过程与新会话标题自动翻译 / 一键诊断**、**100% 双语 Windows & macOS 安装器与更新持久性根治**、**10 个社区 PR 融合**以及**全量 CodeQL 安全告警清零**。
