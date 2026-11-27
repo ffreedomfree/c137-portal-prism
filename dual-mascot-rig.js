@@ -232,6 +232,44 @@
       o: '#181A1E',
       h: 'rgba(12, 24, 14, 0.22)',
     },
+    // Bonus Mini 4 (High+): Space Beth
+    spacebeth: {
+      Y: '#F7D23B',
+      y: '#C89B1C',
+      S: '#F4CEAA',
+      W: '#EEF3F7',
+      M: '#9AA8B8',
+      m: '#627080',
+      R: '#E63946',
+      r: '#A41623',
+      D: '#242B38',
+      d: '#151A22',
+      e: '#FFFFFF',
+      o: '#181A1E',
+      c: '#7CE8FF',
+      g: '#39FF14',
+      G: '#D4FF66',
+      h: 'rgba(12, 24, 14, 0.22)',
+    },
+    // Bonus Mini 5 (XHigh/Max): Birdperson / Phoenixperson
+    birdperson: {
+      B: '#8C5E3C',
+      b: '#5C3A21',
+      S: '#E7B98A',
+      Y: '#F7C948',
+      y: '#C9961A',
+      D: '#252B36',
+      d: '#141820',
+      M: '#7E8C9E',
+      m: '#4B5566',
+      r: '#FF3355',
+      R: '#FF8599',
+      g: '#39FF14',
+      G: '#D4FF66',
+      e: '#FFFFFF',
+      o: '#181A1E',
+      h: 'rgba(12, 24, 14, 0.22)',
+    },
   };
 
   const RM_PORTAL_VORTEX = [
@@ -362,10 +400,32 @@
   const _PR = ['......####......', '.....#L###s.....', '.....HHHHHH.....', '.....#eo#eo.....', '.....##oo##.....', '.....#L###s.....', '.....####Ls.....', '.....s####s.....'];
   const _MS = ['.......OO.......', '.....######.....', '....########....', '....#eo##eo#....', '....###oo###....', '...s########s...', '....########....', '.....######.....'];
   const _BB = ['................', '.....######.....', '....##dGgd##....', '....##dgGd##....', '.....######.....', '.......ss.......', '.....######.....', '....s######s....', '....dddddddd....'];
+  const _SB = [
+    '.....YYYYY......',
+    '....YYYYYYy.....',
+    '....YSSSSSYy....',
+    '....YeoSeoY.....',
+    '...rRWWWWWWr....',
+    '..rRWWcMWWWgG...',
+    '..rRMWWWWWm.....',
+    '...rDDDDDD......',
+  ];
+  const _BP = [
+    '.....bBBBb......',
+    '....BBBBBBB.....',
+    '....BSSSSSB.....',
+    '....SrSYRSr.....',
+    '.BB.MDDgDDM.BB..',
+    'BBBBmDDgDDmBBBB.',
+    '.bBB.DDDDD.BBb..',
+    '.....DD.DD......',
+  ];
   const RM_MINI_SPRITES = {
     cowboy: F([..._PR, '......#..#......', '......s..s......']),
     shades: F([..._MS, '.....##..##.....', '.....ss..ss.....']),
     wizard: F([..._BB, '....d.d..d.d....']),
+    spacebeth: F([..._SB, '.....DD..DD.....', '.....dd..dd.....']),
+    birdperson: F([..._BP, '.....dd.dd......', '....dd...dd.....']),
   };
   const RM_MINI_ANIM_FRAMES = {
     cowboy: {
@@ -379,6 +439,14 @@
     wizard: {
       walkB: F([_BB[0], _BB[1], _BB[3], _BB[2], ..._BB.slice(4), '.....d.dd.d.....']),
       trick: F(['...........YY...', '.....#####YYY...', '....##dGgd#yy...', _BB[3], '.....######s....', ..._BB.slice(5), '....d.d..d.d....']),
+    },
+    spacebeth: {
+      walkB: F([_SB[0], _SB[1], _SB[2], _SB[3], '..rRWWWWWWWr....', '.rRWWcMWWWgG....', '..rRMWWWWWm.....', '...rDDDDDD......', '....DD....DD....', '....dd....dd....']),
+      trick: F([_SB[0], _SB[1], _SB[2], _SB[3], '...rRWWWWWWr.G..', '..rRWWcMWWWgcGG.', '..rRMWWWWWm..c..', '...rDDDDDD......', '.....DD..DD.....', '.....dd..dd.....']),
+    },
+    birdperson: {
+      walkB: F([_BP[0], _BP[1], _BP[2], _BP[3], 'BBBBmDDgDDmBBBB.', '.bBB.MDDgDDM.BB.', '.....DDDDD......', '.....DD.DD......', '....dd...dd.....', '.....dd.dd......']),
+      trick: F(['.B...bBBBb...B..', 'BB..BBBBBBB..BB.', 'BBb.BSSSSSB.bBB.', '.bB.SRSYRSR.Bb..', '..B.MDDGDDM.B...', '....mDDgDDm.....', '.....DDDDD......', '.....DD.DD......', '.....dd.dd......', '................']),
     },
   };
 
@@ -1831,6 +1899,8 @@
       { id: 'cowboy', x: 16, dir: 1 },
       { id: 'shades', x: 76, dir: -1 },
       { id: 'wizard', x: 136, dir: 1 },
+      { id: 'spacebeth', x: 196, dir: -1, rmTier: 'high' },
+      { id: 'birdperson', x: 256, dir: 1, rmTier: 'xhigh' },
     ];
     miniCrabs.forEach((mc, idx) => {
       mc.kind = 'mini';
@@ -1849,7 +1919,7 @@
       mc.flying = 0;
       mc.leap = null;
       mc.perchUntil = 0;
-      mc.speed = [1.05, 0.86, 1.18][idx] || 1.0;
+      mc.speed = [1.05, 0.86, 1.18, 1.02, 0.94][idx] || 1.0;
       mc.bumpUntilTick = -1;
       mc.passHopUntilTick = -1;
       mc.cooldownTick = -1;
@@ -1860,6 +1930,7 @@
       mc.lastDomZ = null;
       mc.lastDomRot = 0;
       mc.lastFrameKey = null;
+      mc._wasActive = !mc.rmTier;
     });
 
     const rAF =
@@ -1902,6 +1973,8 @@
     let effortTier = normRmEffort(options.effortTier);
     let hasError = Boolean(options.hasError);
     let yieldMode = options.yieldMode || 'none';
+    let fullPeek = Boolean(options.fullPeek);
+    const isClippedPeek = () => yieldMode === 'peek' && !fullPeek && hostEl?.getAttribute?.('data-ag-mascot-full-peek') !== '1';
     let leapOffsetY = Number(options.leapOffsetY || 0);
     let popoverRightWidth = Number(options.popoverRightWidth || 0);
     let miniPileEnabled = Boolean(options.miniPileEnabled);
@@ -1970,18 +2043,20 @@
     miniCrabs.forEach((mc) => {
       const cv = markNoTrOwned(doc.createElement('canvas'));
       cv.className = 'ag-v2-mini-crab-canvas';
-      cv.width = Math.round(40 * dpr);
-      cv.height = Math.round(32 * dpr);
+      const eagerAlloc = !mc.rmTier;
+      cv.width = eagerAlloc ? Math.round(40 * dpr) : 0;
+      cv.height = eagerAlloc ? Math.round(32 * dpr) : 0;
       cv.dataset.miniCrab = mc.id;
       if (cv.style) {
         cv.style.pointerEvents = 'auto';
         cv.style.cursor = 'grab';
         cv.style.touchAction = 'none';
         cv.style.transformOrigin = '20px 26px';
+        if (!eagerAlloc) cv.style.display = 'none';
       }
       miniGroupEl.appendChild(cv);
       mc.canvas = cv;
-      mc._ctx = typeof cv.getContext === 'function' ? (cv._ctx = cv.getContext('2d')) : null;
+      mc._ctx = eagerAlloc && typeof cv.getContext === 'function' ? (cv._ctx = cv.getContext('2d')) : null;
       mc.el = cv;
     });
     hostEl.appendChild(miniGroupEl);
@@ -2133,9 +2208,10 @@
         if (a?.lastRender) a.lastRender.poseKey = null;
       }
       miniCrabs.forEach((mc) => {
+        const keepAlloc = !mc.rmTier || isMiniActive(mc);
         if (mc.canvas) {
-          mc.canvas.width = Math.round(40 * dpr);
-          mc.canvas.height = Math.round(32 * dpr);
+          mc.canvas.width = keepAlloc ? Math.round(40 * dpr) : 0;
+          mc.canvas.height = keepAlloc ? Math.round(32 * dpr) : 0;
         }
         mc.lastFrameKey = null;
       });
@@ -2143,13 +2219,22 @@
       return true;
     };
 
-    // ── 5 宠统一图腾塔拓扑、抽底重力补位与地面刚体防重叠核心 ─────────────────
+    // ── 5~7 宠统一图腾塔拓扑、抽底重力补位与地面刚体防重叠核心 ─────────────────
     const miniById = new Map(miniCrabs.map((m) => [m.id, m]));
     const getEnt = (id) => (id === 'cat' || id === 'clawd' ? actors[id] : miniById.get(id) || null);
     const isMiniEnt = (ent) => Boolean(ent && ent.kind === 'mini');
+    const isMiniActive = (mc) => {
+      if (!mc || !miniPileEnabled) return false;
+      if (!mc.rmTier) return true;
+      if (mascotTheme !== 'rickmorty') return false;
+      if (mc.rmTier === 'high') return effortTier === 'high' || effortTier === 'xhigh';
+      if (mc.rmTier === 'xhigh') return effortTier === 'xhigh';
+      return false;
+    };
+    const activeMiniCrabs = () => miniCrabs.filter(isMiniActive);
     const entHalfW = (ent) => (isMiniEnt(ent) ? 13 : 22);
     const mountStepH = (holderId) => (holderId === 'cat' || holderId === 'clawd' ? 26 : 16);
-    const allActiveEnts = () => (miniPileEnabled ? [actors.cat, actors.clawd, ...miniCrabs] : [actors.cat, actors.clawd]);
+    const allActiveEnts = () => (miniPileEnabled ? [actors.cat, actors.clawd, ...activeMiniCrabs()] : [actors.cat, actors.clawd]);
     const maxTowerDepthAllowed = () => (miniPileEnabled ? 5 : 2);
 
     const syncStageDpr = () => {
@@ -2165,9 +2250,10 @@
         a.lastRender.poseKey = null;
       }
       miniCrabs.forEach((mc) => {
+        const keepAlloc = !mc.rmTier || isMiniActive(mc);
         if (mc.canvas) {
-          mc.canvas.width = Math.round(40 * dpr);
-          mc.canvas.height = Math.round(32 * dpr);
+          mc.canvas.width = keepAlloc ? Math.round(40 * dpr) : 0;
+          mc.canvas.height = keepAlloc ? Math.round(32 * dpr) : 0;
         }
         mc.lastFrameKey = null;
       });
@@ -2646,6 +2732,70 @@
         });
       }
     };
+    const syncBonusMinis = (announce = false) => {
+      const safeRight = Math.max(88, (stageBoundsX().maxX || 680) - 56);
+      for (const mc of miniCrabs) {
+        if (!mc.rmTier) continue;
+        const nowActive = isMiniActive(mc);
+        const wasActive = Boolean(mc._wasActive);
+        mc._wasActive = nowActive;
+        if (mc.el?.style) mc.el.style.display = nowActive ? '' : 'none';
+        if (nowActive) {
+          if (mc.canvas && (!mc.canvas.width || !mc.canvas.height)) {
+            mc.canvas.width = Math.round(40 * dpr);
+            mc.canvas.height = Math.round(32 * dpr);
+          }
+          if (!mc._ctx && mc.canvas && typeof mc.canvas.getContext === 'function') {
+            mc._ctx = mc.canvas._ctx = mc.canvas.getContext('2d');
+          }
+        } else if (mc.canvas && (mc.canvas.width || mc.canvas.height)) {
+          mc.canvas.width = 0;
+          mc.canvas.height = 0;
+          mc.lastFrameKey = null;
+        }
+        if (nowActive && !wasActive) {
+          const spawnX = Math.min(safeRight, Math.max(18, mc.x));
+          mc.px = spawnX;
+          mc.lastX = spawnX;
+          mc.stackedOn = null;
+          mc.act = null;
+          mc.leap = null;
+          mc.rot = 0;
+          mc.lastFrameKey = null;
+          if (announce && !reducedMotion) {
+            const pal = mc.id === 'birdperson' ? RM_PRIME_CHROMA_HEX : RM_CHROMA_HEX;
+            spawnChromaBurst(12 + spawnX + 20, -14, mc.id === 'birdperson' ? 16 : 12, false, pal);
+            mc.y = -20;
+            startMiniBallistic(mc, (mc.dir || 1) * 0.9, 0.5, { noSnap: true });
+          } else {
+            mc.y = 0;
+          }
+        } else if (!nowActive && wasActive) {
+          if (announce && !reducedMotion) {
+            const pal = mc.id === 'birdperson' ? RM_PRIME_CHROMA_HEX : RM_CHROMA_HEX;
+            spawnChromaBurst(12 + mc.lastX + 20, -10, 9, false, pal);
+          }
+          // Dismount any entity stacked on top of the departing bonus companion
+          for (const e of [actors.cat, actors.clawd, ...miniCrabs]) {
+            if (e && e.stackedOn === mc.id) {
+              e.stackedOn = null;
+              e.y = 0;
+              e.vy = 0;
+            }
+          }
+          mc.stackedOn = null;
+          mc.act = null;
+          mc.leap = null;
+          mc.dragging = false;
+          mc.ballisticActive = false;
+          mc.y = 0;
+          mc.vx = 0;
+          mc.vy = 0;
+          mc.rot = 0;
+        }
+      }
+    };
+
     let lastMorphAt = 0;
     const triggerEffortMorph = (nextTier) => {
       if (mascotTheme !== 'rickmorty' || reducedMotion) return;
@@ -2746,7 +2896,7 @@
         actor.faceDir = null;
         actor.clipParam = null;
       }
-      if (yieldMode === 'peek') return 'peek';
+      if (isClippedPeek()) return 'peek';
       const isLeader = (camp === 'claude' && actor.id === 'clawd') || (camp !== 'claude' && actor.id === 'cat');
       if (hasError && isLeader) return 'angry';
       if (streaming) {
@@ -2826,16 +2976,17 @@
 
     const applyActorTransform = (actor, now = performance.now()) => {
       if (!actor.el) return;
+      const clippedPeek = isClippedPeek();
       let yPx = actor.y;
-      if (actor.stackedOn) {
+      if (clippedPeek && !actor.dragging) {
+        yPx = 1;
+      } else if (actor.stackedOn) {
         const root = getTowerRoot(actor.id);
         const worldCx = getEntWorldCx(root || actor);
         actor.x = clampActorX(worldCx - 48);
         yPx = computeWorldFootY(actor) + (yieldMode === 'leap' ? -leapOffsetY : 0);
       } else if (yieldMode === 'leap' && !actor.dragging && actor.y === 0) {
         yPx -= leapOffsetY;
-      } else if (yieldMode === 'peek' && !actor.dragging) {
-        yPx += 1;
       }
       const direct = syncDirectMotionDomAttr(actor, actor.el);
       const depth = actor.stackedOn ? getStackDepth(actor.id) : 0;
@@ -2968,7 +3119,7 @@
       return ph < 4 ? 'dozeZ0' : ph < 8 ? 'dozeZ1' : ph < 12 ? 'dozeZ2' : null;
     };
     const crabRiding = () =>
-      miniPileEnabled && miniCrabs.some((mc) => mc.act && mc.act.type === 'ride' && tickIdx >= mc.act.start);
+      miniPileEnabled && activeMiniCrabs().some((mc) => mc.act && mc.act.type === 'ride' && tickIdx >= mc.act.start);
 
     // 迷你蟹分段路径求值：返回 { x, y, sprite, mirror, hopPx }；未激活或结束返回 null
     const miniActPose = (mc, baseSprite, anim) => {
@@ -2996,7 +3147,7 @@
       const y = seg.y0 + (seg.y1 - seg.y0) * k - (seg.arc || 0) * Math.sin(Math.PI * k);
       if (seg.x1 !== seg.x0) mc.mirror = seg.x1 < seg.x0;
       else if (seg.face) mc.mirror = seg.face < 0;
-      const still = MINI_SPRITES[mc.id];
+      const still = (mascotTheme === 'rickmorty' ? RM_MINI_SPRITES : MINI_SPRITES)[mc.id] || MINI_SPRITES[mc.id];
       const blinking = tickIdx - mc.blinkAt >= 0 && tickIdx - mc.blinkAt < 2;
       let sprite;
       if (seg.sprite === 'walk') sprite = tickIdx % 2 ? anim.walkB : still;
@@ -3018,16 +3169,16 @@
     const crabSafeX = (x) => Math.min(clampActorX(9999) - 132, Math.max(2, Math.round(x)));
     const crabMaxX = () => Math.max(40, readStageWidth() - 52);
     const nearestFreeCrab = (hx) =>
-      miniCrabs
+      activeMiniCrabs()
         .filter((mc) => !mc.act || tickIdx - mc.act.start < 0)
         .sort((m1, m2) => Math.abs(crabHostCenter(m1) - hx) - Math.abs(crabHostCenter(m2) - hx))[0] || null;
     const actorFree = (a, now) =>
       !a.dragging && !a.ballisticActive && !a.stackedOn && !a.seq && a.y === 0 && !(a.overridePose === 'dangle' && now < a.overrideUntil);
 
-    // 迎宾：三蟹集体挥手（复用 trick 帧，错峰 2 拍起手）
+    // 迎宾：迷你伙伴集体挥手（复用 trick 帧，错峰 2 拍起手）
     const crabsWave = () => {
       if (!miniPileEnabled) return;
-      miniCrabs.forEach((mc, idx) => {
+      activeMiniCrabs().forEach((mc, idx) => {
         if (mc.act && mc.act.type === 'ride') return;
         const x = crabSafeX(mc.lastX);
         mc.act = {
@@ -3041,7 +3192,7 @@
     // 抛掷落地砸在蟹附近：受惊跳开 → 定住 → 慢慢走回原位
     const scatterCrabsNear = (hx) => {
       if (!miniPileEnabled || reducedMotion) return;
-      miniCrabs.forEach((mc, idx) => {
+      activeMiniCrabs().forEach((mc, idx) => {
         if (mc.act && mc.act.type === 'ride') return;
         const d = crabHostCenter(mc) - hx;
         if (Math.abs(d) >= 64) return;
@@ -3311,7 +3462,8 @@
         let sqH = inspectState ? inspectState.sqH : st ? st.sqH : 0;
         if (!inspectState && !st && hasRider && pose !== 'idle') sqH = -1;
         a.lastSq = { w: sqW, h: sqH };
-        const clipBottomY = yieldMode === 'peek' && !a.dragging && !inspectState ? (OY + 8) * PX : undefined;
+        const clippedPeek = isClippedPeek();
+        const clipBottomY = clippedPeek && !a.dragging && !inspectState ? (OY + 8) * PX : undefined;
         const ftk = tickIdx - a.forceTwitchStart;
         const forcedTwitch = ftk >= 0 && ftk < 4 && ftk !== 2 ? a.forceTwitchSide : null;
 
@@ -3324,7 +3476,7 @@
               blinkStage: inspectState ? null : fx.blinkStage,
               breath: inspectState ? false : fx.breath,
               crystal: crystalActive,
-              noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || yieldMode === 'peek',
+              noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || clippedPeek,
             })
           : buildClipLayers(a.kind, effectivePose, localTick, {
               clipTick: inspectState ? inspectState.tick : Math.max(0, tickIdx - a.clipStartTick),
@@ -3338,7 +3490,7 @@
               crystal: crystalActive,
               crystalBob: !reducedMotion && Math.floor(tickIdx / 6) % 2 === 1,
               eyeScan: inspectState ? 0 : a.eyeScan || fx.glance,
-              noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || yieldMode === 'peek',
+              noShadow: a.dragging || a.y < -2 || Boolean(a.stackedOn) || clippedPeek,
               dir: a.faceDir || (a.vx < 0 || a.patrolDir < 0 ? 'left' : 'right'),
             });
 
@@ -3438,7 +3590,7 @@
                   const p = RIM_PALS[rim.t] || RIM_PALS.default;
                   const o = rim.d ? 0 : 2;
                   const lv = (bLv / 12) * (rim.d ? 1 : 0.65);
-                  const by = (oyG + (yieldMode === 'peek' && !a.dragging ? 8 : 10)) * pxS;
+                  const by = (oyG + (clippedPeek && !a.dragging ? 8 : 10)) * pxS;
                   const gx = (oxG + 8) * pxS + bDir * 9;
                   const paint = (yy, r, h, s0, s1) => {
                     const g = c2.createRadialGradient(gx, yy, 0, gx, yy, r);
@@ -3479,9 +3631,14 @@
       }
       if (miniPileEnabled) {
         const safeRight = Math.max(48, (stageBoundsX().maxX || 680) - 48);
+        const actMinis = activeMiniCrabs();
+        miniCrabs.forEach((mc) => {
+          const on = isMiniActive(mc);
+          if (mc.el?.style) mc.el.style.display = on ? '' : 'none';
+        });
         if (!reducedMotion && !dozing && lastCrabStepTick !== tickIdx) {
           lastCrabStepTick = tickIdx;
-          const freeCorridorCrabs = miniCrabs.filter((mc) => !mc.dragging && !mc.ballisticActive && !mc.stackedOn && !mc.leap && mc.y === 0);
+          const freeCorridorCrabs = actMinis.filter((mc) => !mc.dragging && !mc.ballisticActive && !mc.stackedOn && !mc.leap && mc.y === 0);
           const crabEvs = stepMiniCrabCorridor(freeCorridorCrabs, {
             minX: 2,
             maxX: safeRight,
@@ -3493,7 +3650,7 @@
           }
         }
         syncAllStackedFollowers();
-        miniCrabs.forEach((mc, idx) => {
+        actMinis.forEach((mc, idx) => {
           const isRmMini = mascotTheme === 'rickmorty';
           const miniBaseSprites = isRmMini ? RM_MINI_SPRITES : MINI_SPRITES;
           const anim = (isRmMini ? RM_MINI_ANIM_FRAMES : MINI_ANIM_FRAMES)[mc.id];
@@ -3644,13 +3801,13 @@
           ? 'cat'
           : actors.clawd.dragging
             ? 'clawd'
-            : (miniCrabs.find((m) => m.dragging) || {}).id || null
+            : (activeMiniCrabs().find((m) => m.dragging) || {}).id || null
       );
       // 二次刷新被防重叠微调后的 DOM transform（若未变则自动命中缓存 0 写入）
       applyActorTransform(actors.cat, now);
       applyActorTransform(actors.clawd, now);
       if (miniPileEnabled) {
-        for (const mc of miniCrabs) {
+        for (const mc of activeMiniCrabs()) {
           if (!mc.dragging && !mc.ballisticActive && !mc.stackedOn && !mc.act && !mc.leap && mc.y === 0) {
             syncDirectMotionDomAttr(mc, mc.canvas);
             const tx = Math.round(mc.px);
@@ -4749,7 +4906,7 @@
             }
           }
           if (miniPileEnabled && ent.y > -16 && Math.abs(ent.vx) > 1.4 && canTriggerPair('dragCrab', now, 800)) {
-            if (miniCrabs.some((mc) => !mc.act && !mc.stackedOn && Math.abs(crabHostCenter(mc) - (ent.x + 48)) < 32)) {
+            if (activeMiniCrabs().some((mc) => !mc.act && !mc.stackedOn && Math.abs(crabHostCenter(mc) - (ent.x + 48)) < 32)) {
               scatterCrabsNear(ent.x + 48);
               recordInteraction('crabScatter', ent.id, now);
               scheduleDragRender();
@@ -5105,7 +5262,7 @@
         for (const a of [clawd, cat]) {
           if (a.dragging || a.ballisticActive || a.stackedOn || a.leap || a.y !== 0) continue;
           const aWalk = resolvePoseFor(a, now) === 'walk' && now < a.overrideUntil;
-          for (const mc of miniCrabs) {
+          for (const mc of activeMiniCrabs()) {
             if (mc.dragging || mc.ballisticActive || mc.stackedOn || mc.leap || mc.act || mc.y !== 0) continue;
             const d = getEntWorldCx(mc) - getEntWorldCx(a);
             if (Math.abs(d) < 40 && canTriggerPair(`obs:${a.id}:${mc.id}`, now, 1600)) {
@@ -5216,10 +5373,11 @@
         startClip(partner, 'salute', 2600, { sym: 'spark' });
         if (miniPileEnabled) {
           const mid = Math.round(readStageWidth() * 0.45);
-          miniCrabs.forEach((mc, idx) => {
+          const waveMinis = activeMiniCrabs();
+          waveMinis.forEach((mc, idx) => {
             if (mc.act && mc.act.type === 'ride') return;
             const x0 = crabSafeX(mc.lastX);
-            const tx = crabSafeX(mid + (idx - 1) * 28);
+            const tx = crabSafeX(mid + (idx - (waveMinis.length - 1) / 2) * 28);
             mc.act = {
               type: 'wave',
               start: tickIdx + 1,
@@ -5273,6 +5431,7 @@
         const tierChanged = nextTier !== effortTier;
         if (tierChanged) effortTier = nextTier;
         if (mascotTheme === 'rickmorty') {
+          syncBonusMinis(tierChanged);
           triggerEffortMorph(effortTier);
           if (tierChanged) renderAllFrames(performance.now());
           if (tier === 'high' || tier === 'xhigh') {
@@ -5472,12 +5631,30 @@
 
     const syncPeekInteractivity = () => {
       const isPeek = yieldMode === 'peek';
+      const clipped = isClippedPeek();
       if (hostEl) {
         if (isPeek) hostEl.setAttribute?.('data-ag-mascot-peek', '1');
         else hostEl.removeAttribute?.('data-ag-mascot-peek');
+        if (isPeek && fullPeek) hostEl.setAttribute?.('data-ag-mascot-full-peek', '1');
+        else hostEl.removeAttribute?.('data-ag-mascot-full-peek');
       }
       if (isPeek) {
         dragReleaseHooks.forEach((fn) => { try { fn(); } catch (_) {} });
+      }
+      if (clipped) {
+        // Ground any stacked riders & clear active override clips when entering clipped peek so peeking heads never float in mid-air
+        for (const e of [actors.cat, actors.clawd, ...miniCrabs]) {
+          if (!e) continue;
+          if (e.stackedOn) {
+            e.stackedOn = null;
+            e.y = 0;
+            e.vy = 0;
+          }
+          if (e.overridePose) {
+            e.overridePose = null;
+            e.overrideUntil = 0;
+          }
+        }
       }
       for (const a of [actors.cat, actors.clawd]) {
         if (!a?.el) continue;
@@ -5493,6 +5670,7 @@
       }
     };
 
+    syncBonusMinis(false);
     syncPeekInteractivity();
     renderAllFrames(performance.now());
     syncHeartbeat();
@@ -5506,6 +5684,7 @@
         const prevEffortTier = effortTier;
         const prevHasError = hasError;
         const prevYield = yieldMode;
+        const prevFullPeek = fullPeek;
         const prevLeapOffset = leapOffsetY;
         const prevMiniPile = miniPileEnabled;
         const prevMascotTheme = mascotTheme;
@@ -5518,6 +5697,7 @@
         if (next.effortTier !== undefined) effortTier = normRmEffort(next.effortTier);
         if (next.hasError !== undefined) hasError = Boolean(next.hasError);
         if (next.yieldMode !== undefined) yieldMode = next.yieldMode || 'none';
+        if (next.fullPeek !== undefined) fullPeek = Boolean(next.fullPeek);
         if (next.leapOffsetY !== undefined) leapOffsetY = Number(next.leapOffsetY || 0);
         if (next.popoverRightWidth !== undefined) popoverRightWidth = Number(next.popoverRightWidth || 0);
         if (next.miniPileEnabled !== undefined) miniPileEnabled = Boolean(next.miniPileEnabled);
@@ -5536,6 +5716,7 @@
           effortTier !== prevEffortTier ||
           hasError !== prevHasError ||
           yieldMode !== prevYield ||
+          fullPeek !== prevFullPeek ||
           leapOffsetY !== prevLeapOffset ||
           popoverRightWidth !== prevRight ||
           miniPileEnabled !== prevMiniPile ||
@@ -5551,6 +5732,9 @@
         if (mascotTheme !== prevMascotTheme) {
           renderHabitatProp(true);
         }
+        if (effortTier !== prevEffortTier || mascotTheme !== prevMascotTheme || miniPileEnabled !== prevMiniPile) {
+          syncBonusMinis(effortTier !== prevEffortTier);
+        }
         if (effortTier !== prevEffortTier) {
           triggerEffortMorph(effortTier);
         }
@@ -5563,7 +5747,7 @@
         } else if (popoverRightWidth !== prevRight || miniPileEnabled !== prevMiniPile) {
           resetHomePositions(popoverRightWidth !== prevRight);
         }
-        if (yieldMode !== prevYield || leapOffsetY !== prevLeapOffset) {
+        if (yieldMode !== prevYield || fullPeek !== prevFullPeek || leapOffsetY !== prevLeapOffset) {
           syncPeekInteractivity();
         }
         if (reducedMotion !== prevReduced || streaming !== prevStreaming) {
@@ -5810,7 +5994,7 @@
             domTransformSkips: perfStats.domTransformSkips,
           },
           lastInteraction: { ...lastInteraction },
-          minis: miniCrabs.map((mc) => ({
+          minis: activeMiniCrabs().map((mc) => ({
             id: mc.id,
             act: mc.act && tickIdx >= mc.act.start ? mc.act.type : null,
             x: Math.round(mc.lastX),

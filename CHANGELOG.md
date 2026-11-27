@@ -5,6 +5,19 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 本项目遵循语义化版本（SemVer）规范，记录各正式版本的新增功能、架构变更、安全加固与缺陷修复。
 
+## [1.0.7-c137.2] - 2026-11-27
+
+### Escalating 5→6→7 Squad & Model Menu Full-Body Preview / 5→6→7 阶梯召唤援军与模型菜单全员围观进化
+
+- **高算力推理档位动态召唤新伙伴（`dual-mascot-rig.js`）**：
+  - 默认 `Low / Medium` 保持 5 宠基础小队（Rick + Morty + 酸黄瓜瑞克 + Mr. Meeseeks + 黄油机器人）；
+  - 切入 **`High`** 档时通过绿色传送粒子空降第 6 宠 **🔫 太空贝丝（Space Beth）**（金发红披风 + 银白战甲 + 激光步枪脉冲彩蛋）；
+  - 切入 **`XHigh / Max`** 档时再通过猩红/荧光绿传送粒子空降第 7 宠 **🦅🔥 鸟人·凤凰人（Birdperson / Phoenixperson）**（宽幅展翼铁羽 + 猩红战术目镜 + 展翅滑翔彩蛋），组成 7 宠满编小队！
+  - 采用懒加载 Canvas 与显存 `0×0` 即时回收：未召唤时零额外 VRAM 开销，退场时自动安全卸下骑乘叠叠乐角色，杜绝悬空残留。
+- **修复打开模型选择菜单隐藏 3 只小宠与叠叠乐悬空断头 Bug（`style.css` / `ui-runtime.js` / `dual-mascot-rig.js`）**：
+  - 打开模型选择菜单时启用 `data-ag-mascot-full-peek="1"`：在保持 `z-index: 8` 与 `pointer-events: none` 全穿透不挡点击的同时，全部 5~7 只宠物完整站立显示，拖动 C-137 推理滑条可实时围观换装与援军空降。
+  - 问答卡 / 排队卡 / 斜杠菜单触发常规 `peek` 探头避让时，自动落地并清除覆盖姿态，彻底消除叠叠乐状态下的半空断头穿帮。
+
 ## [1.0.7-c137.1] - 2026-11-27
 
 > **Dimension C-137 · Portal Prism 首个独立社区衍生版**（基于 `RMvdesi/obsidian-prism v1.0.7`，遵循 `GPL-3.0-only` 开源协议），完整保留上游全能工作台能力（思考过程双模翻译、中文界面汉化、Omni 大文件检视台、行内 Diff、推理滑块与双模型配额监测），并深度定制 Rick & Morty（维度 C-137）全套零依赖光学界面与像素宇宙。

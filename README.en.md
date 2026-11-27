@@ -6,7 +6,7 @@
 
 **Rick & Morty (Dimension C-137) Optical UI Theme & Full Workbench Suite for Google Antigravity**
 
-4-Tier Evolving Pixel Mascots · Microverse Battery 512K Vial · Portal Gun Teleport · 10+1 Cameo Theaters · Thought Translator · Host Localization · Omni Viewer
+4-Tier Evolution & 5→6→7 Escalating Squad (Space Beth + Birdperson) · Microverse Battery 512K Vial · Portal Gun Teleport · 10+1 Cameos · Thought Translator · Omni Viewer
 
 [**简体中文**](./README.md) · [**English**](./README.en.md) · [**Issues**](https://github.com/ffreedomfree/c137-portal-prism/issues) · [**Upstream (Obsidian Prism)**](https://github.com/RMvdesi/obsidian-prism)
 
@@ -22,7 +22,7 @@
 
 <img src="docs/media/c137-hero-evolution.gif" width="840" alt="Dimension C-137 4-Tier Evolution & Rick Prime Portal Gun Teleport" />
 
-*Live engine capture: 4-tier reasoning effort morphing (`Low → Medium → High → Extra High`) into **Rick Prime + Evil Morty** with full-viewport Portal Gun teleportation, 3-second mid-air hover, and gravity drop*
+*Live engine capture: 4-tier reasoning effort morphing (`Low → Medium → High → Extra High`) with an escalating **5 → 6 (+ Space Beth) → 7 (+ Birdperson/Phoenixperson)** Dimension C-137 squad and Rick Prime full-viewport Portal Gun teleportation*
 
 </div>
 
@@ -34,11 +34,12 @@
 
 ## Highlights & Live Gallery
 
-- **4-Tier Reasoning Effort × Synced Rick & Morty Evolution**:
-  - `Off / Minimal / Low`: Drunk Flask Rick + Sleepy Morty
-  - `Medium`: Classic Scientist C-137 Rick + Classic Nervous Morty
-  - `High`: Cyber-Visor Rick + **Portal-Gun Morty** (double-click Morty to watch him accidentally warp himself into mid-air while Rick gets annoyed!)
-  - `XHigh / Max`: **Rick Prime** (black jacket, crimson eyes, 8×8 swirling portal) + **Evil Morty** (eyepatch, yellow presidential suit & red tie). Double-click Rick Prime to fire his Portal Gun and warp anywhere on screen, hover for 3 seconds, and gravity-drop back onto the composer!
+- **4-Tier Reasoning Effort × Escalating 5→6→7 Dimension C-137 Squad**:
+  - `Off / Minimal / Low` (**5 pets**): Drunk Flask Rick + Sleepy Morty + Pickle Rick, Mr. Meeseeks & Butter Bot
+  - `Medium` (**5 pets**): Classic Scientist C-137 Rick + Classic Nervous Morty
+  - `High` (**6 pets — + Space Beth warps in!**): Cyber-Visor Rick + **Portal-Gun Morty** + **Space Beth** (blonde ponytail, crimson rebel cape, space armor & glowing laser blaster). Double-click Morty to watch him accidentally warp himself into mid-air while Rick gets annoyed!
+  - `XHigh / Max` (**7 pets — + Birdperson / Phoenixperson warps in!**): **Rick Prime** + **Evil Morty** + **Space Beth** + **Birdperson / Phoenixperson** (wide outspread wings & glowing crimson cyber-visor). Double-click Rick Prime to fire his Portal Gun and warp anywhere on screen, hover for 3 seconds, and gravity-drop back onto the composer!
+  - **Live Evolution Preview in Model Menu**: All active pets remain full-body behind the model selector (`z-index: 8`, click-through) so you can watch them morph & warp in live as you drag the effort slider (with `0×0` lazy VRAM reclamation when bonus allies are dismissed).
 
 <p align="center">
   <img src="docs/media/c137-morty-misfire.gif" width="760" alt="High-Tier Portal-Gun Morty Accidental Misfire" /><br />

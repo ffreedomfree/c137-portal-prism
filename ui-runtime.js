@@ -582,7 +582,7 @@
     msLastHostSleep = false;
   };
 
-  const syncCrab = (activeCard, activeInfo, modelInfo, yieldMode = 'none') => {
+  const syncCrab = (activeCard, activeInfo, modelInfo, yieldMode = 'none', fullPeek = false) => {
     if (!isMascotEnabled()) return unmountCrab();
     const html = de();
     if (!activeCard) {
@@ -628,8 +628,11 @@
     if (html) setAttrIfChanged(html, 'data-ag-cs-has-crab', '1');
 
     const nextYield = yieldMode === 'peek' || yieldMode === 'leap' ? yieldMode : 'none';
+    const nextFullPeek = Boolean(nextYield === 'peek' && fullPeek);
     if (nextYield === 'peek') setAttrIfChanged(msRoot, 'data-ag-mascot-peek', '1');
     else if (ha(msRoot, 'data-ag-mascot-peek')) ra(msRoot, 'data-ag-mascot-peek');
+    if (nextFullPeek) setAttrIfChanged(msRoot, 'data-ag-mascot-full-peek', '1');
+    else if (ha(msRoot, 'data-ag-mascot-full-peek')) ra(msRoot, 'data-ag-mascot-full-peek');
 
     const camp = modelInfo?.camp || 'gemini';
     const isOrch = !!(modelInfo?.isOrchestrator);
@@ -655,6 +658,7 @@
       effortTier,
       hasError: !!(activeInfo?.hasError),
       yieldMode: nextYield,
+      fullPeek: nextFullPeek,
       leapOffsetY: 0,
       popoverRightWidth: 0,
       miniPileEnabled: cfg.mascot === 'minis' || cfg.mascot === 'rickmorty',
@@ -1374,15 +1378,19 @@
     syncQueuedPrismBoxes();
     latestPrimaryModelInfo = primaryModelInfo;
     const priPlan = primaryCard ? cPlan.byCard.get(primaryCard) : null;
-    const mascotShouldPeek = Boolean(
+    const hasBlockingCard = Boolean(
       cPlan.awaitingDecision ||
       priPlan?.mo ||
-      priPlan?.ops?.some(([, , on]) => on) ||
+      priPlan?.ops?.some(([, , on]) => on)
+    );
+    const hasModelMenu = Boolean(
       ha(de(), 'data-ag-cs-model-menu') ||
       qs(D, MODEL_PANEL_SEL)
     );
+    const mascotShouldPeek = hasBlockingCard || hasModelMenu;
+    const mascotFullPeek = hasModelMenu && !hasBlockingCard;
     const activeInfoForCrab = getLightweightActiveInfo(primaryCard);
-    syncCrab(primaryCard, activeInfoForCrab, primaryModelInfo, mascotShouldPeek ? 'peek' : 'none');
+    syncCrab(primaryCard, activeInfoForCrab, primaryModelInfo, mascotShouldPeek ? 'peek' : 'none', mascotFullPeek);
     syncConvAuraSemantics(activeInfoForCrab, cPlan.awaitingDecision);
     if (hs.pendingModelShiftNotify) {
       hs.pendingModelShiftNotify = false;

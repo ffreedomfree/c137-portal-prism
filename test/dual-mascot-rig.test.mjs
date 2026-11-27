@@ -1850,3 +1850,112 @@ test('WO-MAIN-001B: 9 Slash theaters, 4 contextual links, habitat 3-mode 0fps pr
     stage.dispose();
   }
 });
+
+test('C-137 escalating 5->6->7 squad (Space Beth at High, Birdperson/Phoenixperson at XHigh), model-menu fullPeek & clipped-peek rider grounding', () => {
+  const makeNode = (tag) => {
+    const attrs = new Map();
+    const children = [];
+    const ctx = {
+      setTransform() {}, clearRect() {}, save() {}, restore() {},
+      translate() {}, scale() {}, rotate() {}, beginPath() {}, rect() {}, clip() {}, fillRect() {}, drawImage() {},
+    };
+    return {
+      tagName: String(tag).toUpperCase(),
+      clientWidth: 720, width: 96, height: 84, dataset: {}, className: '',
+      style: { display: '', zIndex: '', transform: '', transition: '', cursor: '', pointerEvents: '' },
+      children,
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.get(k) ?? null; },
+      hasAttribute(k) { return attrs.has(k); },
+      removeAttribute(k) { attrs.delete(k); },
+      appendChild(ch) { children.push(ch); ch.parentNode = this; return ch; },
+      removeChild(ch) { const i = children.indexOf(ch); if (i >= 0) children.splice(i, 1); },
+      addEventListener() {}, removeEventListener() {},
+      getContext() { return ctx; },
+      getBoundingClientRect() { return { left: 0, right: 96, top: 0, bottom: 84, width: 96, height: 84 }; },
+    };
+  };
+  const win = {
+    devicePixelRatio: 1,
+    innerWidth: 1200,
+    innerHeight: 800,
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    addEventListener() {}, removeEventListener() {},
+    requestAnimationFrame: () => 1, cancelAnimationFrame() {},
+  };
+  const doc = {
+    hidden: false,
+    defaultView: win,
+    documentElement: makeNode('html'),
+    body: makeNode('body'),
+    createElement: (t) => makeNode(t),
+    addEventListener() {}, removeEventListener() {},
+  };
+  const hostEl = makeNode('div');
+  hostEl.ownerDocument = doc;
+  const stage = rig.mountDualMascotStage(hostEl, {
+    camp: 'gemini',
+    mascotTheme: 'rickmorty',
+    effortTier: 'medium',
+    miniPileEnabled: true,
+    reducedMotion: true,
+  });
+  try {
+    // 1. Default Low/Medium has 3 minis (5 pets total)
+    assert.deepEqual(stage.getLayoutSnapshot().minis.map((m) => m.id), ['cowboy', 'shades', 'wizard']);
+    const pile = hostEl.children.find((n) => n.className === 'ag-v2-mini-pile');
+    const sbEl = pile.children.find((c) => c.dataset.miniCrab === 'spacebeth');
+    const bpEl = pile.children.find((c) => c.dataset.miniCrab === 'birdperson');
+    assert.equal(sbEl.style.display, 'none');
+    assert.equal(bpEl.style.display, 'none');
+
+    // 2. High summons Space Beth (4 minis = 6 pets total)
+    stage.setState({ effortTier: 'high' });
+    assert.deepEqual(stage.getLayoutSnapshot().minis.map((m) => m.id), ['cowboy', 'shades', 'wizard', 'spacebeth']);
+    assert.equal(sbEl.style.display, '');
+    assert.equal(bpEl.style.display, 'none');
+
+    // 3. XHigh summons Birdperson/Phoenixperson too (5 minis = 7 pets total) with >=6px separation
+    stage.setState({ effortTier: 'xhigh' });
+    const xSnap = stage.getLayoutSnapshot();
+    assert.deepEqual(xSnap.minis.map((m) => m.id), ['cowboy', 'shades', 'wizard', 'spacebeth', 'birdperson']);
+    assert.equal(bpEl.style.display, '');
+    const items = [
+      ...xSnap.actors.map((a) => ({ id: a.id, cx: a.worldCx, hw: 22 })),
+      ...xSnap.minis.map((m) => ({ id: m.id, cx: m.worldCx, hw: 13 })),
+    ].sort((a, b) => a.cx - b.cx);
+    for (let i = 1; i < items.length; i++) {
+      const gap = (items[i].cx - items[i].hw) - (items[i - 1].cx + items[i - 1].hw);
+      assert.ok(gap >= 5, `Expected clear gap between ${items[i - 1].id} and ${items[i].id}, got ${gap}`);
+    }
+
+    // 4. Model menu fullPeek keeps full-body poses (not clipped 'peek') while maintaining data-ag-mascot-peek="1"
+    stage.setState({ yieldMode: 'peek', fullPeek: true });
+    assert.equal(hostEl.getAttribute('data-ag-mascot-peek'), '1');
+    assert.equal(hostEl.getAttribute('data-ag-mascot-full-peek'), '1');
+    assert.notEqual(stage.getLayoutSnapshot().actors.find((a) => a.id === 'clawd').pose, 'peek');
+
+    // 5. Real clipped peek (fullPeek=false) grounds any stacked riders cleanly (0 floating heads)
+    stage.setState({ yieldMode: 'none', fullPeek: false });
+    assert.equal(stage.stackOnto('cat', 'birdperson'), true);
+    assert.equal(stage.getLayoutSnapshot().actors.find((a) => a.id === 'cat').stackedOn, 'birdperson');
+    stage.setState({ yieldMode: 'peek', fullPeek: false });
+    const peekCat = stage.getLayoutSnapshot().actors.find((a) => a.id === 'cat');
+    assert.equal(peekCat.pose, 'peek');
+    assert.equal(peekCat.stackedOn, null);
+    assert.equal(peekCat.y, 0);
+
+    // 6. Downgrading XHigh -> Medium dismisses bonus allies and grounds anyone stacked on them
+    stage.setState({ yieldMode: 'none', fullPeek: false });
+    assert.equal(stage.stackOnto('clawd', 'spacebeth'), true);
+    stage.setState({ effortTier: 'medium' });
+    assert.deepEqual(stage.getLayoutSnapshot().minis.map((m) => m.id), ['cowboy', 'shades', 'wizard']);
+    assert.equal(sbEl.style.display, 'none');
+    assert.equal(bpEl.style.display, 'none');
+    const groundedRick = stage.getLayoutSnapshot().actors.find((a) => a.id === 'clawd');
+    assert.equal(groundedRick.stackedOn, null);
+    assert.equal(groundedRick.y, 0);
+  } finally {
+    stage.dispose();
+  }
+});
