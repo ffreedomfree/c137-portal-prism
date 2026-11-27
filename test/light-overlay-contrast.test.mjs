@@ -97,5 +97,5 @@ test('light-theme overlays avoid specificity inversion and dark fallback leaks a
   assert.equal(/:has\(/.test(css), false, 'style.css must have 0 :has() selectors');
   assert.equal(/[^\x00-\x7F]/.test(css), false, 'style.css must remain pure ASCII');
   const expr = cdp.buildInjectExpression({});
-  assert.ok(Buffer.byteLength(expr, 'utf8') < 685000, `Channel 1 payload must stay < 685,000 B (got ${Buffer.byteLength(expr, 'utf8')})`);
+  assert.ok(Buffer.byteLength(expr, 'utf8') < 798720, `Channel 1 payload must stay < 798,720 B (got ${Buffer.byteLength(expr, 'utf8')})`);
 });

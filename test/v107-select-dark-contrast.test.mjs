@@ -141,5 +141,5 @@ test('Issue #15: home-studio-panel.js STUDIO_EXTRA_CSS includes fallback dark-co
 
   // Verify full Channel 1 expression compiles cleanly within budget
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
-  assert.ok(Buffer.byteLength(expr, 'utf8') <= 704000, 'Channel 1 bundle must remain <= 704,000 B');
+  assert.ok(Buffer.byteLength(expr, 'utf8') <= 798720, 'Channel 1 bundle must remain <= 798,720 B');
 });

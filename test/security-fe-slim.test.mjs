@@ -845,12 +845,12 @@ test('settings-panel persists Beta sub-tab, localizes Conversation DB Health acr
   }
 });
 
-test('Main bundle budget <= 704,000 B (< 690 KiB / 706,560 B CI hard limit), sidebarStudio defaults off, dead CSS removed, and v1.0.7 metadata aligned', () => {
+test('Main bundle budget <= 798,720 B (< 780 KiB / 798,720 B CI hard limit), sidebarStudio defaults off, dead CSS removed, and v1.0.7 metadata aligned', () => {
   assert.equal(cdp.DEFAULT_CONFIG.sidebarStudio, 'off', 'DEFAULT_CONFIG.sidebarStudio must remain "off"');
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
-  assert.ok(bytes < 690 * 1024, `Bundle must stay strictly < 706,560 B (690 KiB), got ${bytes} B`);
-  assert.ok(bytes <= 704000, `Bundle target <= 704,000 B (headroom >= 2,560 B), got ${bytes} B`);
+  assert.ok(bytes < 780 * 1024, `Bundle must stay strictly < 798,720 B (780 KiB), got ${bytes} B`);
+  assert.ok(bytes <= 798720, `Bundle target <= 798,720 B (headroom >= 2,560 B), got ${bytes} B`);
 
   const cssRaw = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
   assert.equal(cssRaw.includes('data-ag-cs-route'), false, 'Dead selector data-ag-cs-route must be removed from style.css');

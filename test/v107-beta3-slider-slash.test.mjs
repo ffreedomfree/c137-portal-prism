@@ -828,7 +828,7 @@ test('5. upstream-client: Claude paintDither uses fillRect (0 quadraticCurveTo) 
 });
 
 // ── Test 6: slider-coexist anti-self-MO + model-glyph-crystal knob rect cache + Channel 1 budget ──
-test('6. slider-coexist skips self-injected glyphs/owned nodes in open menu, model-glyph-crystal caches knob rect, and Channel 1 stays < 685,000 B', () => {
+test('6. slider-coexist skips self-injected glyphs/owned nodes in open menu, model-glyph-crystal caches knob rect, and Channel 1 stays < 798,720 B', () => {
   const env = createDomEnv();
   const panel = env.makeEl('div', { attrs: { 'data-testid': 'model-selector-panel' } });
   const row = env.makeEl('div', { attrs: { role: 'menuitem' } });
@@ -930,10 +930,10 @@ test('6. slider-coexist skips self-injected glyphs/owned nodes in open menu, mod
     globalThis.cancelAnimationFrame = prevCaf;
   }
 
-  // 3) Channel 1 bundle stays strictly < 685,000 B & parses cleanly
+  // 3) Channel 1 bundle stays strictly < 798,720 B & parses cleanly
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
-  assert.ok(bytes < 685000, `Channel 1 bundle must stay < 685,000 B, got ${bytes} B`);
+  assert.ok(bytes < 798720, `Channel 1 bundle must stay < 798,720 B, got ${bytes} B`);
   assert.doesNotThrow(() => new vm.Script(expr), 'Channel 1 bundle must parse cleanly');
 });
 

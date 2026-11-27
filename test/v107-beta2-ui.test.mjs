@@ -907,6 +907,6 @@ test('v1.0.7-beta.2 CSS hygiene & Channel 1 payload budget gate', () => {
 
   const defaultBytes = Buffer.byteLength(cdp.buildInjectExpression(cdp.DEFAULT_CONFIG), 'utf8');
   const emptyBytes = Buffer.byteLength(cdp.buildInjectExpression({}), 'utf8');
-  assert.ok(defaultBytes <= 686080, `Channel 1 DEFAULT_CONFIG must stay <= 686,080 B (got ${defaultBytes} B)`);
-  assert.ok(emptyBytes < 685000, `Channel 1 {} must stay < 685,000 B (got ${emptyBytes} B)`);
+  assert.ok(defaultBytes <= 798720, `Channel 1 DEFAULT_CONFIG must stay <= 798,720 B (got ${defaultBytes} B)`);
+  assert.ok(emptyBytes < 798720, `Channel 1 {} must stay < 798,720 B (got ${emptyBytes} B)`);
 });

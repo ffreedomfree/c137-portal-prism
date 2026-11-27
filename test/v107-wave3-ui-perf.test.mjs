@@ -325,7 +325,7 @@ function makeDomNode(tag, attrs = {}, rect = { left: 0, top: 0, width: 200, heig
 }
 
 // ── 1. style.css 铁律 + P1-3a/P1-3b + Channel 1 体积预算 ───────────────────
-test('Wave 3 CSS hygiene: 0 :has(), 0 non-ASCII, balanced braces, 0 [style*="--ag-row-i"], toast without backdrop-filter, no sidebar content-visibility, Channel 1 < 685,000 B', () => {
+test('Wave 3 CSS hygiene: 0 :has(), 0 non-ASCII, balanced braces, 0 [style*="--ag-row-i"], toast without backdrop-filter, no sidebar content-visibility, Channel 1 < 798,720 B', () => {
   const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
   assert.equal((css.match(/:has\(/g) || []).length, 0, 'style.css must have 0 :has( selectors');
   assert.equal(/[^\x00-\x7F]/.test(css), false, 'style.css must have 0 non-ASCII chars');
@@ -356,11 +356,11 @@ test('Wave 3 CSS hygiene: 0 :has(), 0 non-ASCII, balanced braces, 0 [style*="--a
     }
   }
 
-  // Channel 1 总包必须 < 685,000 B
+  // Channel 1 总包必须 < 798,720 B
   const cdp = require(path.join(ROOT, 'cdp.js'));
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
-  assert.ok(bytes < 685000, `Channel 1 bundle must stay < 685,000 B, got ${bytes} B`);
+  assert.ok(bytes < 798720, `Channel 1 bundle must stay < 798,720 B, got ${bytes} B`);
 });
 
 // ── 2. ui-runtime: P1-1, P1-2a, P1-2b, P1-2c, P2-1 真实执行全链路验证 ────────

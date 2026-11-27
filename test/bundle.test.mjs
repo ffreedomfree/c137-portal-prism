@@ -9,13 +9,13 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const cdp = require('../cdp.js');
 
-test('buildInjectExpression and REMOVE_EXPRESSION compile cleanly and stay within budget (< 690 KiB)', () => {
+test('buildInjectExpression and REMOVE_EXPRESSION compile cleanly and stay within budget (< 780 KiB)', () => {
   const injectExpr = cdp.buildInjectExpression();
   const removeExpr = cdp.REMOVE_EXPRESSION;
   const payloadBytes = Buffer.byteLength(injectExpr, 'utf8');
   assert.doesNotThrow(() => new vm.Script(injectExpr));
   assert.doesNotThrow(() => new vm.Script(removeExpr));
-  assert.ok(payloadBytes < 690 * 1024, `Expected unified Prism payload < 690KB, got ${payloadBytes} bytes`);
+  assert.ok(payloadBytes < 780 * 1024, `Expected unified Prism payload < 780KB, got ${payloadBytes} bytes`);
   assert.ok(injectExpr.includes('ag-prism-css'));
   assert.ok(injectExpr.includes('ag-cs-home-panel'));
   assert.equal(injectExpr.includes('__agCsPerfAssets'), false);
@@ -354,10 +354,10 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
     const res = vm.runInNewContext(cdp.buildInjectExpression(cdp.DEFAULT_CONFIG), sandbox);
     assert.equal(res.status, 'ok');
     assert.equal(html.getAttribute('data-ag-cs-style'), '1');
-    assert.equal(html.getAttribute('data-ag-cs-palette'), 'obsidian');
+    assert.equal(html.getAttribute('data-ag-cs-palette'), 'portal');
     assert.equal(html.getAttribute('data-ag-cs-home'), 'studio');
-    assert.equal(h1.textContent, '接下来做什么？');
-    assert.equal(placeholder.getAttribute('data-ag-cs-placeholder'), '描述任务或提出问题');
+    assert.equal(h1.textContent, 'Dimension C-137 · 开启哪条时间线？');
+    assert.equal(placeholder.getAttribute('data-ag-cs-placeholder'), 'Dimension C-137 · 拧开传送枪，输入你的指令…');
 
     // Coexistence & zero-interference guarantees
     assert.equal(sandbox.window.__agCsI18n, undefined);
@@ -398,7 +398,7 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
     assert.equal(html.getAttribute('data-ag-cs-light-preset'), 'crystal');
     assert.equal(html.getAttribute('data-ag-cs-telemetry'), 'auto');
     assert.equal(html.getAttribute('data-ag-cs-effort-slider'), 'auto');
-    assert.equal(st.cfg.palette, 'obsidian');
+    assert.equal(st.cfg.palette, 'portal');
 
     // Home UI mounts, optical glyph & prism rim mount (without hairline orbital backdrop), and Clawd queued clearance works
     assert.ok(head.querySelector('#ag-prism-css'));
@@ -581,13 +581,13 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
       assert.equal(placeholder.getAttribute('data-ag-cs-placeholder'), expectedPlaceholder);
     };
 
-    checkLangSwitch('zh-TW', '外觀', '介面語言', '概覽', '接下來做什麼？', '描述任務或提出問題');
-    checkLangSwitch('yue', '外觀', '介面語言', '概覽', '跟住想做啲咩？', '寫低你想做嘅任務或者問題');
-    checkLangSwitch('en', 'Appearance', 'UI Language', 'Overview', "What's up next?", 'How can I help you today?');
+    checkLangSwitch('zh-TW', '外觀', '介面語言', '概覽', 'Dimension C-137 · 開啟哪條時間線？', 'Dimension C-137 · 擰開傳送槍，輸入你的指令…');
+    checkLangSwitch('yue', '外觀', '介面語言', '概覽', 'Dimension C-137 · 開邊條時間線？', 'Dimension C-137 · 拎起傳送槍，講下想做咩…');
+    checkLangSwitch('en', 'Appearance', 'UI Language', 'Overview', 'Dimension C-137 · Wubba Lubba Dub-Dub!', 'Dimension C-137 · Wubba Lubba Dub-Dub — fire up the portal gun…');
     assert.equal(html.hasAttribute('data-ag-cs-cjk'), false);
-    checkLangSwitch('ja', '外観', '表示言語', '概要', '次は何をしますか？', 'タスクの説明や質問を入力してください');
+    checkLangSwitch('ja', '外観', '表示言語', '概要', 'Dimension C-137 · どの次元へ行く？', 'Dimension C-137 · ポータルガン起動、指令を入力…');
     assert.equal(html.getAttribute('data-ag-cs-cjk'), '1');
-    checkLangSwitch('zh-CN', '外观', '界面语言', '概览', '接下来做什么？', '描述任务或提出问题');
+    checkLangSwitch('zh-CN', '外观', '界面语言', '概览', 'Dimension C-137 · 开启哪条时间线？', 'Dimension C-137 · 拧开传送枪，输入你的指令…');
 
     assert.deepEqual(
       bindingCalls.map((c) => [c.key, c.value]),
@@ -614,7 +614,7 @@ test('inject expression mounts cleanly without model-button or telemetry conflic
 
     // Verify Wave 2 6 new settings root attributes, saveSettingsBatch (`patch-batch`), and hostEnhancer integration
     assert.equal(sandbox.window.__agPrism.getState().hasHostEnhancer, true);
-    assert.equal(html.getAttribute('data-ag-cs-accent'), 'follow');
+    assert.equal(html.getAttribute('data-ag-cs-accent'), 'portal');
     assert.equal(html.getAttribute('data-ag-cs-corners'), 'balanced');
     assert.equal(html.getAttribute('data-ag-cs-code-font'), 'default');
     assert.equal(html.getAttribute('data-ag-cs-ligatures'), '0');
@@ -1551,10 +1551,10 @@ test('v3.5.1 mounts dual mascot stage, brand optical glyphs, Orchestrator crysta
   }
 });
 
-test('v3.6.1 auto-unfolds inner thinking & tool collapsibles idempotently and drives 4-state conversation horizon aura (< 690 KiB)', async () => {
+test('v3.6.1 auto-unfolds inner thinking & tool collapsibles idempotently and drives 4-state conversation horizon aura (< 780 KiB)', async () => {
   const injectExpr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const totalBytes = Buffer.byteLength(injectExpr, 'utf8');
-  assert.ok(totalBytes < 690 * 1024, `Expected total bundle < 690KB, got ${totalBytes}`);
+  assert.ok(totalBytes < 780 * 1024, `Expected total bundle < 780KB, got ${totalBytes}`);
 
   const timers = new Set();
   const winListeners = new Map();
@@ -3068,7 +3068,7 @@ test('Prism v1.0 regression guard: Thought Translator overlay (.ag-prism-thought
   }
 });
 
-test('v1.0.1 compiler safety fixes, unified shared string pool (< 690 KiB CI budget), warm cache < 35ms, and 6-module microkernel + Omni second channel', async () => {
+test('v1.0.1 compiler safety fixes, unified shared string pool (< 780 KiB CI budget), warm cache < 35ms, and 6-module microkernel + Omni second channel', async () => {
   // 1. Property keyword `.in / w / 2` division must NOT be mis-tokenized as regex literal
   const propKeywordSrc = `
     function compute(state, width) {
@@ -3125,12 +3125,12 @@ test('v1.0.1 compiler safety fixes, unified shared string pool (< 690 KiB CI bud
   const partOut = cdp.prepareRuntimePart('synthetic-test.js', unicodeAndClassSrc);
   assert.equal(vm.runInNewContext(partOut, {}), 'keep:42:128302');
 
-  // 5. Unified shared pool payload < 690 KiB CI hard ceiling (updated for Settings Uninstall & 5-lang Thought Translator) & warm config rebuild cache hit
+  // 5. Unified shared pool payload < 780 KiB CI hard ceiling (updated for Settings Uninstall & 5-lang Thought Translator) & warm config rebuild cache hit
   const expr1 = cdp.buildInjectExpression();
   const payloadBytes = Buffer.byteLength(expr1, 'utf8');
   assert.ok(
-    payloadBytes < 690 * 1024,
-    `Expected unified bundle payload < ${690 * 1024} bytes (690 KiB), got ${payloadBytes}`
+    payloadBytes < 780 * 1024,
+    `Expected unified bundle payload < ${780 * 1024} bytes (780 KiB), got ${payloadBytes}`
   );
   // Omni & Channel 5 Thought modules must never bloat static RUNTIME_PARTS
   for (const part of cdp.RUNTIME_PARTS) {

@@ -33,6 +33,7 @@ const ROOT_WATCH_FILES = [
   'style.css',
   'ui-runtime.js',
   'dual-mascot-rig.js',
+  'rm-cameo-theater.js',
   'host-workbench-enhancer.js',
   'stream-choreography.js',
   'pulse-vial-bridge.js',

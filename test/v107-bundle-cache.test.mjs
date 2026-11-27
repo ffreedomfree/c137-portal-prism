@@ -599,7 +599,7 @@ test('v107 A2-8: single-pass PrismDaemon.rebuildBundle cold hit parses .bundle-c
     // 3) Same-process same-length same-mtime tampering on .bundle-cache.json (WITHOUT resetBundleCacheStats) must NOT reuse stale cached root
     const stBefore = fs.statSync(cachePath);
     const rawBefore = fs.readFileSync(cachePath, 'utf8');
-    const tamperedRaw = rawBefore.replace('\\"obsidian\\"', '\\"Obsidian\\"');
+    const tamperedRaw = rawBefore.replace('\\"portal\\"', '\\"Portal\\"');
     assert.notEqual(tamperedRaw, rawBefore);
     assert.equal(Buffer.byteLength(tamperedRaw, 'utf8'), Buffer.byteLength(rawBefore, 'utf8'));
     fs.writeFileSync(cachePath, tamperedRaw, 'utf8');

@@ -72,3 +72,27 @@ Design & interaction inspiration is also gratefully credited to:
 Obsidian Prism is an independent open-source project and is not affiliated with
 or endorsed by Google LLC. "Antigravity" and "Google" are trademarks or product
 names of Google LLC, referenced solely to describe compatibility.
+
+================================================================================
+4. DERIVATIVE MODIFICATION NOTICE — Dimension C-137 · Portal Prism
+================================================================================
+
+This repository (https://github.com/ffreedomfree/c137-portal-prism) is an
+unofficial, community-maintained GPL-3.0 derivative of Obsidian Prism v1.0.7
+(Copyright (C) 2026 RMvdesi, https://github.com/RMvdesi/obsidian-prism).
+
+Modified by: ffreedomfree (2026-11-26 ~ 2026-11-27)
+Summary of modifications:
+  - Added Dimension C-137 ("portal") optical palette, accent tone, portal SVG
+    logo, WebGL2 Portal Fluid shaders, and animated portal effort slider.
+  - Redesigned the 512K physical vial into Rick's Microverse Battery with
+    metallic caps, containment bands, plasma arc, and C-137 lab KPI dashboard.
+  - Added 4-tier reasoning-effort evolving Rick & Morty pixel cast (Drunk ->
+    Classic -> Cyber/Portal-Gun Morty -> Rick Prime & Evil Morty), Rick's
+    House & Garage habitat prop, Portal Gun viewport teleportation, and
+    `rm-cameo-theater.js` (10 classic cameo scenes + 1-hour focus celebration).
+
+This derivative work is NOT official, endorsed by, or affiliated with RMvdesi,
+Google LLC, or Adult Swim / Warner Bros. Discovery. All pixel sprites and
+animations are original non-commercial fan-made code artwork released freely
+under GPL-3.0-only.

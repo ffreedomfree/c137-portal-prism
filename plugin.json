@@ -1,7 +1,7 @@
 {
   "name": "obsidian-prism",
-  "displayName": "Obsidian Prism · C-137",
-  "description": "Rick & Morty Dimension C-137 custom edition of Obsidian Prism — Portal Fluid 512K vial, Rick/Morty/Pickle Rick/Meeseeks/Butter Bot pixel mascots, and optical portal animations.",
+  "displayName": "Dimension C-137 · Portal Prism",
+  "description": "Rick & Morty Dimension C-137 edition (GPL-3.0 derivative of Obsidian Prism v1.0.7) — Microverse Battery 512K vial, C-137 lab dashboard, 4-tier evolving Rick & Morty pixel mascots, Portal Gun teleport, 10+1 cameo theaters, thought translator & host localization.",
   "version": "1.0.7",
   "logo": "assets/logo.svg"
 }

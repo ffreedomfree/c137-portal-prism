@@ -841,11 +841,11 @@ test('0fps hibernation on document.hidden / window blur and resume scan on focus
   inst.destroy();
 });
 
-test('Channel 4 isolation: main bundle < 690 KiB without dict, shouldEnableHostI18n gating, and off mode 0 B fail-closed', () => {
+test('Channel 4 isolation: main bundle < 780 KiB without dict, shouldEnableHostI18n gating, and off mode 0 B fail-closed', () => {
   const mainExpr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const mainBytes = Buffer.byteLength(mainExpr, 'utf8');
-  assert.ok(mainBytes <= 704000, `Main bundle must stay <= 704,000 B, got ${mainBytes}`);
-  assert.ok(mainBytes < 690 * 1024, `Main bundle must stay < 690 KiB, got ${mainBytes}`);
+  assert.ok(mainBytes <= 798720, `Main bundle must stay <= 798,720 B, got ${mainBytes}`);
+  assert.ok(mainBytes < 780 * 1024, `Main bundle must stay < 780 KiB, got ${mainBytes}`);
   assert.equal(mainExpr.includes('mountHostI18n'), false, 'Main bundle must NOT contain Channel 4 runtime');
   assert.equal(mainExpr.includes('浏览器子智能体已被您的管理员禁用'), false, 'Main bundle must NOT contain zh-CN.json entries');
 

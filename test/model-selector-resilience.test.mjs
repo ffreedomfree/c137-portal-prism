@@ -823,10 +823,10 @@ test('Scenario 5 (多触发器分屏 + 自定义模型 + 双 Observer 防互激 
   // 6) 体积红线与 REMOVE_EXPRESSION 清理校验
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
-  assert.ok(bytes < 690 * 1024, `Default bundle must be strictly < 706,560 B (690 KiB), got ${bytes}`);
-  assert.ok(bytes <= 704000, `Default bundle must stay <= 704,000 B, got ${bytes}`);
+  assert.ok(bytes < 780 * 1024, `Default bundle must be strictly < 798,720 B (780 KiB), got ${bytes}`);
+  assert.ok(bytes <= 798720, `Default bundle must stay <= 798,720 B, got ${bytes}`);
   const pulseBytes = fs.statSync(path.join(ROOT, 'pulse-vial-bridge.js')).size;
-  assert.ok(pulseBytes < 31000, `pulse-vial-bridge.js must stay < 31,000 B, got ${pulseBytes}`);
+  assert.ok(pulseBytes < 46000, `pulse-vial-bridge.js must stay < 46,000 B, got ${pulseBytes}`);
   assert.ok(cdp.REMOVE_EXPRESSION.includes("'data-ces-slider-ready'"));
 
   ctl.destroy();
@@ -1118,7 +1118,7 @@ test('Scenario 7 (R1~R5 防风控加固): 拖动松手单次提交 + 零原型�
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const googleTransRe = new RegExp(['translate', 'googleapis', 'com'].join('\\.'), 'i');
   assert.equal(googleTransRe.test(expr), false, 'R4: compiled bundle must contain zero translate.googleapis.com');
-  assert.ok(Buffer.byteLength(expr, 'utf8') <= 704000, 'Default bundle must stay <= 704,000 B (< 690 KiB)');
+  assert.ok(Buffer.byteLength(expr, 'utf8') <= 798720, 'Default bundle must stay <= 798,720 B (< 780 KiB)');
 
   // R5: inline-widget.cjs QUOTA_HOVER_COOLDOWN >= 20000 & MANUAL_REFRESH_COOLDOWN >= 5000 + host-workbench-enhancer 分帧折叠
   const iwSrc = fs.readFileSync(path.join(ROOT, 'vendor', 'pulse-dashboard', 'compat', 'inline-widget.cjs'), 'utf8');

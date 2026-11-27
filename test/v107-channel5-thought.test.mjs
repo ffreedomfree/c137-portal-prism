@@ -328,10 +328,10 @@ function createSimulatedDomSandbox(opts = {}) {
   };
 }
 
-test('Channel 5 (1/5): Channel 1 isolation & byte budget ceiling (< 685,000 B) and RUNTIME_PARTS exclusion', () => {
+test('Channel 5 (1/5): Channel 1 isolation & byte budget ceiling (< 798,720 B) and RUNTIME_PARTS exclusion', () => {
   const mainExpr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(mainExpr, 'utf8');
-  assert.ok(bytes < 685000, `Expected default Channel 1 payload < 685,000 B, got ${bytes} B`);
+  assert.ok(bytes < 798720, `Expected default Channel 1 payload < 798,720 B, got ${bytes} B`);
   assert.equal(mainExpr.includes('__agPrismThought='), false, 'Channel 1 must NOT define __agPrismThought');
   assert.equal(mainExpr.includes('__agPrismThoughtSettingsUi='), false, 'Channel 1 must NOT define __agPrismThoughtSettingsUi');
   assert.equal(

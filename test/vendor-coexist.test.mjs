@@ -244,14 +244,14 @@ function createLightweightDom() {
 
 test('Obsidian Prism brand compliance, GPL-3.0 LICENSE, NOTICE, CITATION.cff, THIRD_PARTY_NOTICES.md, plugin.json, and sidecar.json contract', () => {
   const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
-  assert.equal(pkgJson.name, 'obsidian-prism');
+  assert.equal(pkgJson.name, 'c137-portal-prism');
   assert.equal(pkgJson.version, '1.0.7');
   assert.equal(pkgJson.license, 'GPL-3.0-only');
 
   const pluginJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'plugin.json'), 'utf8'));
   assert.deepEqual(Object.keys(pluginJson).sort(), ['description', 'displayName', 'logo', 'name', 'version']);
   assert.equal(pluginJson.name, 'obsidian-prism');
-  assert.equal(pluginJson.displayName, 'Obsidian Prism');
+  assert.equal(pluginJson.displayName, 'Dimension C-137 · Portal Prism');
   assert.equal(pluginJson.version, '1.0.7');
   assert.equal(pluginJson.logo, 'assets/logo.svg');
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'logo.svg')));
@@ -1448,7 +1448,7 @@ test('PrismDaemon HS-1 & SEC-2: 68 rapid-fire setting updates, multi-window cros
     });
     await new Promise((r) => setTimeout(r, 60));
     const cfgAfterUntrusted = JSON.parse(fs.readFileSync(path.join(targetPluginDir, 'config.json'), 'utf8'));
-    assert.equal(cfgAfterUntrusted.palette, 'obsidian', 'SEC-2: Child iframe binding must never mutate config.json');
+    assert.equal(cfgAfterUntrusted.palette, 'portal', 'SEC-2: Child iframe binding must never mutate config.json');
     assert.equal(thoughtGetConfigCalls, 0, 'SEC-2: Child iframe & isolated world must never invoke THOUGHT_BINDING');
 
     // Main frame (ctx 1) binding call succeeds

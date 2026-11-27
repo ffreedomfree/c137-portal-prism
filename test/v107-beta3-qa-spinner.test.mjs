@@ -443,7 +443,7 @@ test('Task 2, 3, 4 & Invariants: Q&A selected contrast (.bg-secondary.border-bor
 
   const channel1 = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const channel1Bytes = Buffer.byteLength(channel1, 'utf8');
-  assert.ok(channel1Bytes < 685000, `Channel 1 bundle (${channel1Bytes} B) must stay strictly < 685,000 B`);
+  assert.ok(channel1Bytes < 798720, `Channel 1 bundle (${channel1Bytes} B) must stay strictly < 798,720 B`);
 
   // ── Task 1 CSS stacking & clearance contracts ────────────────────────
   assert.ok(

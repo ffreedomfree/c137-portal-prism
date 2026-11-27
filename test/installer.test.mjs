@@ -405,32 +405,32 @@ test('installer manifest validators match inject.js, cdp.js, and config.example.
   }
 
   assert.equal(cdp.STYLE_ID, 'ag-prism-css');
-  assert.equal(cdp.DEFAULT_CONFIG.palette, 'obsidian');
+  assert.equal(cdp.DEFAULT_CONFIG.palette, 'portal');
   assert.equal(cdp.DEFAULT_CONFIG.lightPreset, 'crystal');
   assert.equal(cdp.DEFAULT_CONFIG.motionLevel, 'ultra');
   assert.equal(cdp.DEFAULT_CONFIG.telemetryModule, 'auto');
   assert.equal(cdp.DEFAULT_CONFIG.effortSliderModule, 'auto');
 
-  assert.deepEqual(VALIDATORS.palette, ['host', 'obsidian', 'warm', 'claude']);
+  assert.deepEqual(VALIDATORS.palette, ['host', 'obsidian', 'warm', 'claude', 'portal']);
   assert.deepEqual(VALIDATORS.lightPreset, ['crystal', 'alabaster']);
   assert.deepEqual(VALIDATORS.motionLevel, ['off', 'subtle', 'standard', 'ultra']);
   assert.deepEqual(VALIDATORS.telemetryModule, ['auto', 'on', 'off']);
   assert.deepEqual(VALIDATORS.effortSliderModule, ['auto', 'on', 'off']);
 
-  assert.equal(exampleCfg.palette, 'obsidian');
+  assert.equal(exampleCfg.palette, 'portal');
   assert.equal(exampleCfg.lightPreset, 'crystal');
   assert.equal(exampleCfg.motionLevel, 'ultra');
   assert.equal(exampleCfg.telemetryModule, 'auto');
   assert.equal(exampleCfg.effortSliderModule, 'auto');
 
-  // Wave 2: 6 new settings + host-workbench-enhancer.js registration parity
-  assert.deepEqual(VALIDATORS.accentTone, ['follow', 'cobalt', 'iris', 'amber', 'mono']);
+  // Wave 2: 6 new settings + host-workbench-enhancer.js & rm-cameo-theater.js registration parity
+  assert.deepEqual(VALIDATORS.accentTone, ['follow', 'cobalt', 'iris', 'amber', 'mono', 'portal']);
   assert.deepEqual(VALIDATORS.cornerStyle, ['sharp', 'balanced', 'soft']);
   assert.deepEqual(VALIDATORS.codeFont, ['default', 'jetbrains', 'cascadia', 'sfmono']);
   assert.equal(VALIDATORS.codeLigatures, 'boolean');
   assert.deepEqual(VALIDATORS.ambientIntensity, ['0', '35', '70', '100']);
   assert.deepEqual(VALIDATORS.thoughtView, ['immersive', 'bilingual']);
-  assert.equal(exampleCfg.accentTone, 'follow');
+  assert.equal(exampleCfg.accentTone, 'portal');
   assert.equal(exampleCfg.cornerStyle, 'balanced');
   assert.equal(exampleCfg.codeFont, 'default');
   assert.equal(exampleCfg.codeLigatures, false);
@@ -438,6 +438,8 @@ test('installer manifest validators match inject.js, cdp.js, and config.example.
   assert.equal(exampleCfg.thoughtView, 'immersive');
   assert.ok(cdp.RUNTIME_PARTS.includes('host-workbench-enhancer.js'));
   assert.ok(cdp.SYNC_ROOT_FILES.includes('host-workbench-enhancer.js'));
+  assert.ok(cdp.RUNTIME_PARTS.includes('rm-cameo-theater.js'));
+  assert.ok(cdp.SYNC_ROOT_FILES.includes('rm-cameo-theater.js'));
 });
 
 test(

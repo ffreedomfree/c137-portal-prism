@@ -45,9 +45,9 @@
   const S_F = O.freeze(mkSp([true, false], false));
 
   const PRISM_SETTINGS_SCHEMA = O.freeze({
-    palette: mkSp(['obsidian', 'host', 'warm', 'portal'], null, { claude: 'warm' }),
+    palette: mkSp(['obsidian', 'host', 'warm', 'portal'], 'portal', { claude: 'warm' }),
     lightPreset: mkSp(['crystal', 'alabaster']),
-    accentTone: mkSp(['follow', 'cobalt', 'iris', 'amber', 'mono', 'portal']),
+    accentTone: mkSp(['follow', 'cobalt', 'iris', 'amber', 'mono', 'portal'], 'portal'),
     cornerStyle: mkSp(['sharp', 'balanced', 'soft'], 'balanced'),
     ambientIntensity: mkSp(['0', '35', '70', '100'], '100'),
     motionLevel: mkSp(['off', 'subtle', 'standard', 'ultra'], 'ultra'),
@@ -64,7 +64,7 @@
     contextMenu: S_T,
     codeFont: mkSp(['default', 'jetbrains', 'cascadia', 'sfmono']),
     codeLigatures: S_F,
-    mascot: mkSp(['crab', 'minis', 'rickmorty', 'off'], null, { dual: 'crab' }),
+    mascot: mkSp(['crab', 'minis', 'rickmorty', 'off'], 'rickmorty', { dual: 'crab' }),
     sidebarRestyle: S_T,
     sidebarCompact: S_F,
     sidebarNavFold: mkSp(['off', 'on']),
@@ -996,7 +996,7 @@
           ap(aboutBox, updNote, ap(mkEl('div', CARD_CLS), buildRow(rowDefs.autoUpdate), buildRow(rowDefs.updateChannel)));
 
           let updBusy = false;
-          const isSafeGhUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\/RMvdesi\/obsidian-prism(?:\/|$)/i.test(u.trim());
+          const isSafeGhUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\/(?:ffreedomfree\/c137-portal-prism|RMvdesi\/obsidian-prism)(?:\/|$)/i.test(u.trim());
           const applyUpdateView = (st) => {
             if (!updChip[K_IC] || !st || st.offline || st.timeout) return;
             const u = uiText(getLang()) || ui;

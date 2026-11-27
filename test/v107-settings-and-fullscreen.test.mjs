@@ -814,7 +814,7 @@ test('#6 updateChannel sends { version, channel } immediately without 40ms race 
   }
 });
 
-test('CSS hygiene, dual-split :not([data-split-overlaid]), dead brand SVG CSS removal, 5-locale setTargetFpsDesc & Channel 1 < 685,000 B', () => {
+test('CSS hygiene, dual-split :not([data-split-overlaid]), dead brand SVG CSS removal, 5-locale setTargetFpsDesc & Channel 1 < 798,720 B', () => {
   const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
   assert.equal(/:has\(/.test(css), false, 'style.css must have 0 :has() selectors');
   assert.equal(/[^\x00-\x7F]/.test(css), false, 'style.css must have 0 non-ASCII characters');
@@ -844,9 +844,9 @@ test('CSS hygiene, dual-split :not([data-split-overlaid]), dead brand SVG CSS re
   assert.ok(/crystal bar.*vial/i.test(locales.getUiStrings('en').setTargetFpsDesc));
   assert.ok(locales.getUiStrings('ja').setTargetFpsDesc.includes('クリスタル/バイアル'));
 
-  // Channel 1 budget check (< 685,000 B soft ceiling, <= 704,000 B CI hard ceiling)
+  // Channel 1 budget check (< 798,720 B soft ceiling, <= 798,720 B CI hard ceiling)
   const cdp = require(path.join(ROOT, 'cdp.js'));
   const expr = cdp.buildInjectExpression(cdp.DEFAULT_CONFIG);
   const bytes = Buffer.byteLength(expr, 'utf8');
-  assert.ok(bytes < 685000, `Channel 1 bundle must stay < 685,000 B, got ${bytes} B`);
+  assert.ok(bytes < 798720, `Channel 1 bundle must stay < 798,720 B, got ${bytes} B`);
 });

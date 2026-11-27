@@ -1,17 +1,17 @@
 {
-  "name": "obsidian-prism",
+  "name": "c137-portal-prism",
   "version": "1.0.7",
-  "description": "Obsidian Prism (黑曜棱镜) — Optical UI & Motion Suite for Antigravity. Unified 4-tier spring choreography, daylight crystal themes, 512K telemetry vial, reasoning effort slider, and dual-mode thought translator.",
+  "description": "Dimension C-137 · Portal Prism — Rick & Morty inspired optical UI suite for Google Antigravity (GPL-3.0 derivative of Obsidian Prism v1.0.7): 4-tier evolving Rick & Morty mascots, Microverse Battery 512K vial, C-137 lab dashboard, 10+1 cameo theaters, reasoning effort portal slider, thought translator & host localization.",
   "license": "GPL-3.0-only",
-  "author": "RMvdesi",
+  "author": "ffreedomfree (based on Obsidian Prism by RMvdesi)",
   "private": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RMvdesi/obsidian-prism.git"
+    "url": "git+https://github.com/ffreedomfree/c137-portal-prism.git"
   },
-  "homepage": "https://github.com/RMvdesi/obsidian-prism#readme",
+  "homepage": "https://github.com/ffreedomfree/c137-portal-prism#readme",
   "bugs": {
-    "url": "https://github.com/RMvdesi/obsidian-prism/issues"
+    "url": "https://github.com/ffreedomfree/c137-portal-prism/issues"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -19,6 +19,9 @@
   "keywords": [
     "antigravity",
     "theme",
+    "rick-and-morty",
+    "dimension-c137",
+    "portal",
     "optical-ui",
     "spring-motion",
     "webgl2",
