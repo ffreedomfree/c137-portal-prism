@@ -382,6 +382,33 @@
     },
   };
 
+  const RM_HOUSE_SPRITE = F([
+    '.....RR...........',
+    '..C.RRRR..........',
+    '..CRRRRRR......g..',
+    '.RRRRRRRRR.....M..',
+    'rrrrrrrrrrr..mMm..',
+    '.WWbBWWbBW.RRRRRR.',
+    '.WWBBWWBBWrrrrrrr.',
+    '.WWWWWWWWWwSSSSSw.',
+    '.WWDDWWbBWwsssssw.',
+    '.WWDDWWBBWwSSSSSw.',
+    '.WWDDWWWWWwGgggGw.',
+    'LLLLLLLLLLLgGGGgLL',
+  ]);
+  const RM_HOUSE_PAL_DAY = {
+    R: '#6B5E4E', r: '#4A4035', C: '#A85C48',
+    W: '#EAE3C4', w: '#CEC5A0', B: '#6EB6CC', b: '#B9E8F5',
+    D: '#7D4E32', S: '#DCE1E6', s: '#9BA5B2',
+    M: '#B8C4D0', m: '#73808F', g: '#39FF14', G: '#CCFF5E', L: '#4E943F',
+  };
+  const RM_HOUSE_PAL_NIGHT = {
+    ...RM_HOUSE_PAL_DAY,
+    R: '#463E35', r: '#2E2822', W: '#B8B296', w: '#8F8970',
+    B: '#F7C948', b: '#FFF0A8', S: '#9CA6B2', s: '#687382',
+    G: '#E6FF80', L: '#2E5E27',
+  };
+
   function buildRickMortyLayers(actorId, poseKey, tickIdx, opts = {}) {
     const isRick = actorId === 'clawd';
     const eff = normRmEffort(opts.effortTier);
@@ -2028,11 +2055,17 @@
     const renderHabitatProp = (force = false) => {
       if (isVramSleepState()) return;
       const mode = resolveHabitatMode();
-      const key = `${mode}:${dpr}`;
+      const isRmHouse = mascotTheme === 'rickmorty' && mode !== 'hourglass';
+      const key = `${mascotTheme}:${mode}:${dpr}`;
       if (!force && key === lastHabitatKey && habitatCanvas.width > 0 && habitatCanvas.height > 0) return;
       lastHabitatKey = key;
-      const cssW = 24;
-      const cssH = 30;
+      const cssW = isRmHouse ? 54 : 24;
+      const cssH = isRmHouse ? 36 : 30;
+      if (habitatCanvas.style) {
+        habitatCanvas.style.width = `${cssW}px`;
+        habitatCanvas.style.height = `${cssH}px`;
+        habitatCanvas.style.filter = isRmHouse ? (mode === 'lamp' ? 'drop-shadow(0 0 6px rgba(57,255,20,0.55))' : 'drop-shadow(0 0 3px rgba(57,255,20,0.28))') : '';
+      }
       habitatCanvas.width = Math.round(cssW * dpr);
       habitatCanvas.height = Math.round(cssH * dpr);
       const ctx = habitatCanvas._ctx || (habitatCanvas._ctx = habitatCanvas.getContext('2d'));
@@ -2040,10 +2073,15 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
       ctx.imageSmoothingEnabled = false;
+      const cell = 3;
+      if (isRmHouse) {
+        drawLayerSet(ctx, 0, 0, cell, mode === 'lamp' ? RM_HOUSE_PAL_NIGHT : RM_HOUSE_PAL_DAY, [RM_HOUSE_SPRITE]);
+        habitatCanvas.setAttribute('data-habitat-mode', mode);
+        return;
+      }
       const propKey = mode === 'lamp' ? 'habLamp' : mode === 'hourglass' ? 'habHourglass' : 'habCactus';
       const spr = PROPS[propKey];
       if (!spr) return;
-      const cell = 3;
       const hCells = spr.rows.length;
       const oy = Math.max(0, Math.floor(cssH / cell) - hCells);
       drawLayerSet(ctx, 0, oy, cell, PALETTES.clawd, [spr]);
@@ -5509,6 +5547,9 @@
 
         if (mascotTheme !== 'rickmorty' || (effortTier !== 'xhigh' && effortTier !== 'high') || reducedMotion) {
           cleanupPortalTeleport(true);
+        }
+        if (mascotTheme !== prevMascotTheme) {
+          renderHabitatProp(true);
         }
         if (effortTier !== prevEffortTier) {
           triggerEffortMorph(effortTier);
